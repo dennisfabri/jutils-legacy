@@ -17,9 +17,6 @@ import de.df.jutils.gui.util.WindowUtils;
  */
 public class JProgressDialog extends JDialog {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3256719593694181424L;
 
     private static final long DELAY = 500;
@@ -32,9 +29,15 @@ public class JProgressDialog extends JDialog {
         getContentPane().setLayout(new BorderLayout(5, 5));
         getContentPane().add(progress);
         setResizable(false);
+        WindowUtils.packWhenOpened(this);
         pack();
-        setSize(Math.max(200, getWidth()), getHeight());
         WindowUtils.center(this);
+    }
+
+    @Override
+    public void pack() {
+        super.pack();
+        setSize(Math.max(200, getWidth()), getHeight());
     }
 
     public long getDelay() {

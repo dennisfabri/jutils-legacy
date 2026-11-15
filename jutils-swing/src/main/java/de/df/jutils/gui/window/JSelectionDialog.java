@@ -74,6 +74,7 @@ public class JSelectionDialog extends JDialog {
 
         pack();
         setResizable(false);
+        WindowUtils.packWhenOpened(this);
         UIStateUtils.uistatemanage(this, "JSelectionDialog." + title);
         pack();
     }

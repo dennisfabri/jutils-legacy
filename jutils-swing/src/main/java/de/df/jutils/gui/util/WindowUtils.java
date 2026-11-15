@@ -6,6 +6,8 @@ package de.df.jutils.gui.util;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -100,6 +102,20 @@ public final class WindowUtils {
         public void actionPerformed(ActionEvent e) {
             executor.run();
         }
+    }
+
+    /**
+     * Packs the window again once it has been opened. On X11 the window manager reports the real frame insets only
+     * after the window is shown; until then pack() uses guessed insets, and a non-resizable window keeps that size, so
+     * a title bar higher than the guess cuts off the bottom of the content.
+     */
+    public static void packWhenOpened(Window window) {
+        window.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent e) {
+                window.pack();
+            }
+        });
     }
 
     public static void center(Window frame) {
