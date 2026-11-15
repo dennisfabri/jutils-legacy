@@ -13,6 +13,7 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.AIconBundle;
+import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.i18n.util.JUtilsI18n;
 
@@ -74,7 +75,7 @@ public class JSelectionDialog extends JDialog {
         pack();
         setResizable(false);
         WindowUtils.packWhenOpened(this);
-        WindowUtils.center(this, parent);
+        UIStateUtils.managePosition(parent, this, "JSelectionDialog." + title);
     }
 
     @Override
