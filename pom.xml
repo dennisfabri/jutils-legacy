@@ -58,6 +58,7 @@
         <module>jutils-wizard</module>
         <module>jutils-fontchooser</module>
         <module>jutils-i18n</module>
+        <module>jutils-demo</module>
     </modules>
     <dependencyManagement>
         <dependencies>
