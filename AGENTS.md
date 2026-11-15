@@ -50,7 +50,8 @@ Listed bottom-up; the order in `<modules>` of the root `pom.xml` does not follow
   every new key exists in both files.
 - A self-contained component may carry its own bundle next to its code, as `jutils-fontchooser` does
   (`fontchooser.properties` / `fontchooser_de.properties`). Both languages must have identical keys.
-- Never hardcode user-visible text in Java code. Properties files are UTF-8.
+- Never hardcode user-visible text in Java code. Properties files are UTF-8 without `\uXXXX` escapes;
+  `jutils.properties` and `jutils_de.properties` still have escapes until `docs/chores/properties-utf-8.md` is done.
 
 ## Exceptions
 
@@ -82,17 +83,20 @@ Listed bottom-up; the order in `<modules>` of the root `pom.xml` does not follow
 - `docs/issues/` tracks open findings from code work: one self-contained file per issue. When the issue is fixed and
   verified, delete its file — the commit that fixes it is the record.
 - A problem outside the scope of the current task becomes an issue there instead of being fixed in the same change.
+- `docs/chores/` tracks planned clean-ups that are not bugs, with the same rules: one file per chore, listed in
+  `docs/chores/README.md` with severity and size, deleted once done.
 
 ## Coding Standards
 
 - **Comments**: do not write a comment unless it provides benefit on its own — standing alone, with no other context,
   it must tell the reader something they could not already get from the code around it (names, types, structure, a
   nearby signature). A comment that restates what the code does, restates a parameter's name/type/default in prose, or
-  explains something inferable in a few seconds of reading does not clear this bar. The only comments that clear it: a
-  hidden constraint, a subtle invariant, or a workaround for a specific bug that isn't obvious from the code itself.
-  When in doubt, don't add the comment. This is a hard rule, not a default that yields to matching a file's existing
-  style — a comment already present in a file is not evidence it belongs there. Whenever you touch a file or area of
-  code, also remove any existing comment in that area that fails this test.
+  explains something inferable in a few seconds of reading does not clear this bar — do not write it. The only comments
+  that clear it: a hidden constraint, a subtle invariant, or a workaround for a specific bug that isn't obvious from the
+  code itself. When in doubt, don't add the comment. This is a hard rule, not a default that yields to convenience or to
+  matching a file's existing style — a comment already present in a file is not evidence it belongs there. Whenever you
+  touch a file or area of code, also remove any existing comment in that area that fails this test; do not leave it in
+  place because it predates this rule or because removing it feels out of scope.
 - **PTDD (Predictive TDD)**: follow Red-Green-Refactor, but make two predictions explicit. Before writing a test, state
   precisely what the code should do and how you'll observe it (e.g. Given-When-Then). Before running a newly written or
   adjusted test, predict exactly how it will fail; if the actual failure differs, or the test passes unexpectedly, stop
