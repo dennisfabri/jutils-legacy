@@ -81,10 +81,10 @@ public class JAboutDialog extends JDialog {
             count++;
 
             imageLabel = new JLabel(image);
-            imageLabel.setBackground(UIUtils.HEADER_BACKGROUND);
+            imageLabel.setBackground(Color.WHITE);
             imageLabel.setOpaque(true);
             imageLabel.setBorder(
-                    new CompoundBorder(new ExtendedLineBorder(UIUtils.HEADER_BORDERCOLOR, 0, 0, 1, 0),
+                    new CompoundBorder(new ExtendedLineBorder(UIUtils.headerBorderColor(), 0, 0, 1, 0),
                             new ExtendedLineBorder(Color.WHITE, 4, 0, 8, 0)));
         }
         if ((components != null) && (components.length > 0)) {
