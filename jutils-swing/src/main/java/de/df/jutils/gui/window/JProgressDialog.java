@@ -17,9 +17,6 @@ import de.df.jutils.gui.util.WindowUtils;
  */
 public class JProgressDialog extends JDialog {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3256719593694181424L;
 
     private static final long DELAY = 500;
