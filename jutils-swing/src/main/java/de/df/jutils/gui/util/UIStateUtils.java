@@ -41,7 +41,7 @@ public final class UIStateUtils {
         }
     }
 
-    private static boolean isOnScreen(Window window) {
+    static boolean isOnScreen(Window window) {
         java.awt.Rectangle windowSize = new java.awt.Rectangle(window.getX(), window.getY(), window.getWidth(),
                 window.getHeight());
         for (java.awt.GraphicsDevice screen : java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment()
@@ -65,6 +65,24 @@ public final class UIStateUtils {
 
     private static boolean oneDimensionalIntersect(double min1, double max1, double min2, double max2) {
         return min2 <= max1 && min1 <= max2;
+    }
+
+    /**
+     * Remembers only the position of a window with a fixed size; its size is always computed when it opens. Without a
+     * stored position, the window is centered on its parent, or keeps its current position if there is no parent.
+     */
+    public static void managePosition(Window parent, Window w, String name) {
+        Preferences prefs = UIStateManager.getPreferences().node("positions").node(positionNodeName(name));
+        EDTUtils.executeOnEDT(() -> new WindowPositionMemory(prefs).attach(w, parent));
+    }
+
+    static String positionNodeName(String name) {
+        String plain = name.replace('/', '_');
+        if (plain.length() <= Preferences.MAX_NAME_LENGTH) {
+            return plain;
+        }
+        String hash = Integer.toHexString(plain.hashCode());
+        return plain.substring(0, Preferences.MAX_NAME_LENGTH - hash.length() - 1) + "_" + hash;
     }
 
     public static void uistatemanage(Window parent, Window w, String name) {

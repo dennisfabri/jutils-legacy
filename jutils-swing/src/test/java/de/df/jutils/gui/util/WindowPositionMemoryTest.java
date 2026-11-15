@@ -1,0 +1,119 @@
+package de.df.jutils.gui.util;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
+
+import java.awt.Dimension;
+import java.awt.GraphicsEnvironment;
+import java.awt.Point;
+import java.util.prefs.Preferences;
+
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.SwingUtilities;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class WindowPositionMemoryTest {
+
+    private final Preferences prefs = new MemoryPreferences();
+
+    private JFrame parent;
+    private JDialog dialog;
+
+    @BeforeEach
+    void createWindows() throws Exception {
+        assumeFalse(GraphicsEnvironment.isHeadless());
+        SwingUtilities.invokeAndWait(() -> {
+            parent = new JFrame();
+            parent.setBounds(100, 100, 600, 400);
+            parent.setVisible(true);
+            dialog = new JDialog(parent);
+            dialog.add(new JLabel("Content of a fixed dialog"));
+            dialog.setResizable(false);
+            // No pack(): a dialog with a native peer may get its position reset asynchronously by the X server
+            dialog.setSize(300, 120);
+        });
+    }
+
+    @AfterEach
+    void dispose() throws Exception {
+        if (dialog != null) {
+            SwingUtilities.invokeAndWait(() -> {
+                dialog.dispose();
+                parent.dispose();
+            });
+        }
+    }
+
+    @Test
+    void storedPositionIsRestored() throws Exception {
+        prefs.putInt("x", 120);
+        prefs.putInt("y", 80);
+
+        SwingUtilities.invokeAndWait(() -> new WindowPositionMemory(prefs).attach(dialog, parent));
+
+        assertEquals(new Point(120, 80), onEdt(() -> dialog.getLocation()));
+    }
+
+    @Test
+    void storedSizeIsIgnored() throws Exception {
+        Dimension computed = onEdt(() -> dialog.getSize());
+        prefs.putInt("x", 120);
+        prefs.putInt("y", 80);
+        prefs.putInt("width", 20);
+        prefs.putInt("height", 10);
+
+        SwingUtilities.invokeAndWait(() -> new WindowPositionMemory(prefs).attach(dialog, parent));
+
+        assertEquals(computed, onEdt(() -> dialog.getSize()));
+    }
+
+    @Test
+    void withoutStoredPositionTheDialogIsCenteredOnItsParent() throws Exception {
+        SwingUtilities.invokeAndWait(() -> new WindowPositionMemory(prefs).attach(dialog, parent));
+
+        Point location = onEdt(() -> dialog.getLocation());
+        Dimension size = onEdt(() -> dialog.getSize());
+        assertEquals(100 + (600 - size.width) / 2, location.x, 1);
+        assertEquals(100 + (400 - size.height) / 2, location.y, 1);
+    }
+
+    @Test
+    void withoutParentTheDialogKeepsItsOwnDefaultPosition() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            dialog.setLocation(37, 41);
+            new WindowPositionMemory(prefs).attach(dialog, null);
+        });
+
+        assertEquals(new Point(37, 41), onEdt(() -> dialog.getLocation()));
+    }
+
+    @Test
+    void positionOfTheShownDialogIsStoredWhenItMoves() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            new WindowPositionMemory(prefs).attach(dialog, parent);
+            dialog.setVisible(true);
+        });
+
+        SwingUtilities.invokeAndWait(() -> dialog.setLocation(210, 160));
+        SwingUtilities.invokeAndWait(() -> {
+            // flushes the componentMoved event posted by setLocation
+        });
+
+        assertEquals(dialog.getX(), prefs.getInt("x", -1));
+        assertEquals(dialog.getY(), prefs.getInt("y", -1));
+        assertEquals(-1, prefs.getInt("width", -1));
+    }
+
+    private static <T> T onEdt(java.util.function.Supplier<T> supplier) throws Exception {
+        Object[] result = new Object[1];
+        SwingUtilities.invokeAndWait(() -> result[0] = supplier.get());
+        @SuppressWarnings("unchecked")
+        T value = (T) result[0];
+        return value;
+    }
+}
