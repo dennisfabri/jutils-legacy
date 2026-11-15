@@ -32,9 +32,15 @@ public class JProgressDialog extends JDialog {
         getContentPane().setLayout(new BorderLayout(5, 5));
         getContentPane().add(progress);
         setResizable(false);
+        WindowUtils.packWhenOpened(this);
         pack();
-        setSize(Math.max(200, getWidth()), getHeight());
         WindowUtils.center(this);
+    }
+
+    @Override
+    public void pack() {
+        super.pack();
+        setSize(Math.max(200, getWidth()), getHeight());
     }
 
     public long getDelay() {
