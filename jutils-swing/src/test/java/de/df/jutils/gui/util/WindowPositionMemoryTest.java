@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import java.awt.Dimension;
 import java.awt.GraphicsEnvironment;
 import java.awt.Point;
+import java.awt.Rectangle;
 import java.util.prefs.Preferences;
 
 import javax.swing.JDialog;
@@ -76,10 +77,12 @@ class WindowPositionMemoryTest {
     void withoutStoredPositionTheDialogIsCenteredOnItsParent() throws Exception {
         SwingUtilities.invokeAndWait(() -> new WindowPositionMemory(prefs).attach(dialog, parent));
 
+        // The window manager may place the parent elsewhere than requested
+        Rectangle parentBounds = onEdt(() -> new Rectangle(parent.getLocationOnScreen(), parent.getSize()));
         Point location = onEdt(() -> dialog.getLocation());
         Dimension size = onEdt(() -> dialog.getSize());
-        assertEquals(100 + (600 - size.width) / 2, location.x, 1);
-        assertEquals(100 + (400 - size.height) / 2, location.y, 1);
+        assertEquals(parentBounds.x + (parentBounds.width - size.width) / 2, location.x, 1);
+        assertEquals(parentBounds.y + (parentBounds.height - size.height) / 2, location.y, 1);
     }
 
     @Test
