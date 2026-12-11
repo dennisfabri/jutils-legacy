@@ -1,12 +1,5 @@
-/*
- * Created on 14.05.2004
- */
 package de.df.jutils.plugin;
 
-/**
- * @author Dennis Fabri
- * @date 14.05.2004
- */
 public class ANullPlugin extends APlugin {
 
     private static final PanelInfo[] NO_PANELS = new PanelInfo[0];
@@ -19,21 +12,11 @@ public class ANullPlugin extends APlugin {
         return NO_MENUES;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.dm.auswertung.gui.beta.plugin.AuswertungPlugIn#getPanels()
-     */
     @Override
     public PanelInfo[] getPanelInfos() {
         return NO_PANELS;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.dm.auswertung.gui.beta.plugin.AuswertungPlugIn#getQuickButtons()
-     */
     @Override
     public ButtonInfo[] getQuickButtons() {
         return NO_BUTTONS;

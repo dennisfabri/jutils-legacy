@@ -233,12 +233,6 @@ public final class StringTools {
 
     private static final String ALPHABET = "abcdefghijklmnopqrstuvwxyz";
 
-    /**
-     * Erzeugt aus einer Zahl den entsprechenden Buchstaben des Alphabets.
-     *
-     * @param zahl Nummer des Buchstaben im Alphabet
-     * @return Der zahl-te Buchstabe im Alphabet
-     */
     public static String characterString(final int zahl) {
         if (zahl < 1) {
             return "";
@@ -429,11 +423,7 @@ public final class StringTools {
     }
 
     /**
-     * Wandelt den in Sekunden gegebenen double in einen String vom Format mm:ss,ss
-     * um.
-     *
-     * @param zeit Enth\u00e4\u00fc00e4lt die Zeit in Hundertstel-Sekunden. @return
-     *             Liefert die Zeit im \u00fcblichen Format.
+     * @param zeit time in hundredths of a second
      */
     public static String zeitString(final long zeit) {
         return zeitString(zeit, ',');
@@ -458,13 +448,6 @@ public final class StringTools {
         return s.toString();
     }
 
-    /**
-     * Diese Methode wandelt eine Zahl (double) in die f\u00fcr Punkte korrekte
-     * Darstellen (2 Nachkommastellen) um.
-     *
-     * @param punkte Die Punkte die formatiert werden sollen @return Liefert einen
-     *               korrekt formatierten String f\u00fcr Punkte zur\u00fcck.
-     */
     public static String punkteString(final double punkte) {
         return punkteString(punkte, true);
     }

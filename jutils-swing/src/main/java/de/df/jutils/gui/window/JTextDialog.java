@@ -1,7 +1,3 @@
-/*
- * JTextDialog.java Created on 30. Oktober 2002, 16:15
- */
-
 package de.df.jutils.gui.window;
 
 import java.awt.Frame;
@@ -23,24 +19,15 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- */
 public final class JTextDialog extends JDialog {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3978985466349237809L;
-    /** A return status code - returned if Cancel button has been pressed */
     public static final int RET_CANCEL = 0;
-    /** A return status code - returned if OK button has been pressed */
     public static final int RET_OK = 1;
 
     private JTextField name;
     private int returnStatus = RET_CANCEL;
 
-    /** Creates new form JTextDialog */
     public JTextDialog(final Frame parent, final String title, final String angabe, int size) {
         super(parent, title, true);
         initComponents(angabe, size);

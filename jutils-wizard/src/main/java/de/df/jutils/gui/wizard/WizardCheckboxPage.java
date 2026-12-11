@@ -1,6 +1,3 @@
-/*
- * Created on 11.07.2004
- */
 package de.df.jutils.gui.wizard;
 
 import java.awt.BorderLayout;
@@ -15,10 +12,6 @@ import javax.swing.event.ChangeListener;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-/**
- * @author Dennis Fabri
- * @date 11.07.2004
- */
 public class WizardCheckboxPage extends AWizardPage implements UpdateListener {
 
     final class JWizardPanel extends JPanel {

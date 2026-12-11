@@ -1,6 +1,3 @@
-/*
- * Created on 02.11.2003
- */
 package de.df.jutils.gui;
 
 import java.awt.Color;
@@ -14,14 +11,8 @@ import javax.swing.JSeparator;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-/**
- * @author Dennis Fabri
- */
 public class JLabelSeparator extends JPanel {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3762530101090662449L;
 
     private final JLabel label;
@@ -91,25 +82,14 @@ public class JLabelSeparator extends JPanel {
         }
     }
 
-    /**
-     * @return
-     */
     public String getText() {
         return label.getText();
     }
 
-    /**
-     * @param text
-     */
     public void setText(final String text) {
         label.setText(text);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.awt.Component#paint(java.awt.Graphics)
-     */
     @Override
     public void paint(final Graphics g) {
         paintComponents(g);

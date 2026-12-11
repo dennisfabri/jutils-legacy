@@ -1,6 +1,3 @@
-/*
- * Created on 18.01.2005
- */
 package de.df.jutils.print.printables;
 
 import java.awt.Color;
@@ -20,9 +17,6 @@ import javax.swing.RepaintManager;
 import de.df.jutils.gui.JIcon;
 import de.df.jutils.gui.util.EDTUtils;
 
-/**
- * @author Dennis Fabri
- */
 public class ImageHeaderFooterPrintable implements Printable {
 
     private Font font;
@@ -143,12 +137,6 @@ public class ImageHeaderFooterPrintable implements Printable {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.awt.print.Printable#print(java.awt.Graphics,
-     * java.awt.print.PageFormat, int)
-     */
     @Override
     public int print(Graphics g, PageFormat pf, int index) throws PrinterException {
         if (init) {

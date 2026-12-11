@@ -1,12 +1,5 @@
-/*
- * Created on 14.05.2004
- */
 package de.df.jutils.plugin;
 
-/**
- * @author Dennis Fabri
- * @date 14.05.2004
- */
 public abstract class AFeature implements IFeature {
 
     private IPluginManager controller;
@@ -24,16 +17,10 @@ public abstract class AFeature implements IFeature {
         this.controller = plugincontroller;
     }
 
-    /**
-     * @return Returns the controller.
-     */
     protected IPluginManager getController() {
         return controller;
     }
 
-    /**
-     * @return Returns the uid.
-     */
     protected String getUid() {
         return uid;
     }

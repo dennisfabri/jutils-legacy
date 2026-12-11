@@ -1,6 +1,3 @@
-/*
- * Created on 29.11.2003
- */
 package de.df.jutils.resourcebundle;
 
 import java.util.ArrayList;
@@ -11,9 +8,6 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
-/**
- * @author Dennis Fabri
- */
 public final class MultipleResourceBundle extends ResourceBundle {
 
     private LinkedList<ResourceBundle> resourceBundles = new LinkedList<>();
@@ -24,11 +18,6 @@ public final class MultipleResourceBundle extends ResourceBundle {
         // Nothing to do
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.util.ResourceBundle#getKeys()
-     */
     @Override
     public Enumeration<String> getKeys() {
         if (resourceBundles.isEmpty()) {
@@ -54,11 +43,6 @@ public final class MultipleResourceBundle extends ResourceBundle {
         resourceBundles.addLast(rb);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.util.ResourceBundle#handleGetObject(java.lang.String)
-     */
     @Override
     protected Object handleGetObject(final String key) {
         ListIterator<ResourceBundle> li = resourceBundles.listIterator();

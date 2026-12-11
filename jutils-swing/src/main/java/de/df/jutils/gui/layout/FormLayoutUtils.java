@@ -1,6 +1,3 @@
-/*
- * Created on 19.12.2003
- */
 package de.df.jutils.gui.layout;
 
 import java.awt.Component;
@@ -13,9 +10,6 @@ import javax.swing.SwingConstants;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-/**
- * @author Dennis
- */
 public final class FormLayoutUtils {
 
     private FormLayoutUtils() {

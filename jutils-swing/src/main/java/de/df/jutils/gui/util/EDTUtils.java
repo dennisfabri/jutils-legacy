@@ -1,6 +1,3 @@
-/*
- * Created on 08.12.2005
- */
 package de.df.jutils.gui.util;
 
 import javax.swing.*;

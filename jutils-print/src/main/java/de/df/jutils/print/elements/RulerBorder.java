@@ -1,6 +1,3 @@
-/*
- * Created on 18.03.2007
- */
 package de.df.jutils.print.elements;
 
 import java.awt.Color;

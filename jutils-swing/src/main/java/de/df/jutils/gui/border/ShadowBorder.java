@@ -1,6 +1,3 @@
-/*
- * Created on 01.11.2003
- */
 package de.df.jutils.gui.border;
 
 import java.awt.Color;
@@ -14,14 +11,8 @@ import javax.swing.border.AbstractBorder;
 import de.df.jutils.graphics.ColorUtils;
 import de.df.jutils.gui.util.GraphicsUtils;
 
-/**
- * @author Dennis Fabri
- */
 public final class ShadowBorder extends AbstractBorder {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 4050768182447256377L;
     private final int size;
 

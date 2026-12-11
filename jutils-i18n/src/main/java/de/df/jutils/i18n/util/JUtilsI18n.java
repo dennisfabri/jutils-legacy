@@ -1,6 +1,3 @@
-/*
- * Created on 29.11.2003
- */
 package de.df.jutils.i18n.util;
 
 import java.util.Locale;
@@ -12,9 +9,6 @@ import de.df.jutils.resourcebundle.IdentityResourceBundle;
 import de.df.jutils.resourcebundle.MultipleResourceBundle;
 import de.df.jutils.resourcebundle.SafeResourceBundle;
 
-/**
- * @author Dennis Fabri
- */
 public final class JUtilsI18n {
 
     private JUtilsI18n() {

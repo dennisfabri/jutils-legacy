@@ -41,23 +41,14 @@ public class PluginData extends DefaultHandler {
         this.name = pluginname;
     }
 
-    /**
-     * @return Returns the description.
-     */
     public String getDescription() {
         return description;
     }
 
-    /**
-     * @param description The description to set.
-     */
     public void setDescription(String plugindescription) {
         this.description = plugindescription;
     }
 
-    /**
-     * @return Returns the name.
-     */
     public String getName() {
         return name;
     }
@@ -87,58 +78,34 @@ public class PluginData extends DefaultHandler {
         return sb.toString();
     }
 
-    /**
-     * @return Returns the source.
-     */
     public String getClassname() {
         return classname;
     }
 
-    /**
-     * @param source The source to set.
-     */
     public void setClassname(String source) {
         this.classname = source;
     }
 
-    /**
-     * @return Returns the id.
-     */
     public String getId() {
         return id;
     }
 
-    /**
-     * @param id The id to set.
-     */
     public void setId(String pluginid) {
         this.id = pluginid;
     }
 
-    /**
-     * @return Returns the api.
-     */
     public IFeature getPlugin() {
         return api;
     }
 
-    /**
-     * @param api The api to set.
-     */
     public void setPlugin(IFeature feature) {
         this.api = feature;
     }
 
-    /**
-     * @return Returns the uid.
-     */
     public String getUID() {
         return uid;
     }
 
-    /**
-     * @param uid The uid to set.
-     */
     public void setUID(String pluginuid) {
         this.uid = pluginuid;
     }

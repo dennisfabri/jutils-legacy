@@ -19,10 +19,6 @@ import java.util.stream.Collectors;
 
 import static java.util.Arrays.stream;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 public final class PrintManager {
 
     private static MessageFormat centerFooter;

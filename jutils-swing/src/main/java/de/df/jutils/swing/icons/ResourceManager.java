@@ -13,17 +13,11 @@ import javax.swing.ImageIcon;
  * Source:
  * https://naveedmurtuza.blogspot.com/2010/11/simple-swing-validation-using.html
  * Visited: 09.05.2021
- *
- * @author Naveed Quadri, Dennis Fabri
  */
 public class ResourceManager {
 
     private ResourceBundle properties;
 
-    /**
-     *
-     * @param propertiesFile
-     */
     public ResourceManager(String propertiesFile) {
         int index = propertiesFile.lastIndexOf(File.separator);
         if (index < 0) {
@@ -34,12 +28,6 @@ public class ResourceManager {
                 ResourceManager.class.getClassLoader());
     }
 
-    /**
-     * Reads int from the properties file
-     * 
-     * @param key
-     * @return
-     */
     public int readInteger(String key) {
         int val = 0;
         try {
@@ -61,12 +49,6 @@ public class ResourceManager {
         return val;
     }
 
-    /**
-     * Reads the string from the properties file
-     * 
-     * @param key
-     * @return
-     */
     public String readString(String key) {
         return properties.getString(key);
     }

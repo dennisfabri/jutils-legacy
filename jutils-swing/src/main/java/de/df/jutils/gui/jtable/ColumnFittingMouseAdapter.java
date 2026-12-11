@@ -13,8 +13,6 @@ import javax.swing.table.TableColumn;
  * Taken from Santhosh Kumar's Weblog
  * 
  * @url http://www.jroller.com/page/santhosh/20050523#fit_tablecolumns_on_demand
- * @author Santhosh Kumar
- * @date 23.05.2005
  */
 public class ColumnFittingMouseAdapter extends MouseAdapter {
 

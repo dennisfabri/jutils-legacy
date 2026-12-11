@@ -1,6 +1,3 @@
-/*
- * Created on 09.06.2005
- */
 package de.df.jutils.gui;
 
 import java.awt.Component;

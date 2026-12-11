@@ -1,6 +1,3 @@
-/*
- * Created on 28.11.2003
- */
 package de.df.jutils.i18n;
 
 import java.text.MessageFormat;
@@ -10,9 +7,6 @@ import java.util.ResourceBundle;
 
 import de.df.jutils.exception.ParserException;
 
-/**
- * @author Dennis Fabri
- */
 abstract class ATextProcessor {
 
     private static MessageFormat formatter = new MessageFormat("");

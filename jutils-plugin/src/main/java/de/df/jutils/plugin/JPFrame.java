@@ -36,15 +36,8 @@ import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.layout.RowLayout;
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- * @since 28.03.2004
- */
 public class JPFrame extends JGlassFrame {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     @Serial
     private static final long serialVersionUID = 3258125869083210547L;
 

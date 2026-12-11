@@ -1,7 +1,3 @@
-/*
- * JTimeField.java Created on 5. Februar 2003, 18:18
- */
-
 package de.df.jutils.gui;
 
 import java.awt.Color;
@@ -15,14 +11,8 @@ import javax.swing.event.DocumentListener;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-/**
- * @author Dennis Fabri
- */
 public final class JTimeField extends javax.swing.JPanel {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3257282517894771768L;
 
     public static final int MAX_TIME = 9996000;
@@ -39,7 +29,6 @@ public final class JTimeField extends javax.swing.JPanel {
     private int value;
     private Insets insets = new Insets(2, 2, 2, 2);
 
-    /** Creates new form JTimeField */
     public JTimeField(final JIntegerField jnf) {
         source = jnf;
         meinInit();

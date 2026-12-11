@@ -8,9 +8,6 @@ import java.awt.image.BufferedImage;
 /**
  * Taken from http://today.java.net/pub/a/today/2007/04/03/perils-of-image-
  * getscaledinstance.html
- * 
- * @author Chris Campbell
- * @date 03.04.2007
  */
 final class ImageScaler {
 

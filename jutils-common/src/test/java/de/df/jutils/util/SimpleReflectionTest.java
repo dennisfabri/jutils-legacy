@@ -1,6 +1,3 @@
-/*
- * Created on 13.01.2004
- */
 package de.df.jutils.util;
 
 import static org.junit.jupiter.api.Assertions.fail;
@@ -12,9 +9,6 @@ import org.junit.jupiter.api.Test;
 
 import de.df.jutils.reflection.ReflectionUtils;
 
-/**
- * @author Dennis
- */
 public class SimpleReflectionTest {
 
     private Object o;

@@ -1,15 +1,8 @@
-/*
- * Tag.java Created on 2. March 2002, 14:35
- */
-
 package de.df.jutils.plugin.io;
 
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-/**
- * @author dennis
- */
 class XMLTag {
 
     public static final String[] NAMEN = { "Nichts", "Anfang", "Ende  ", "Toggle", "Other ", "Info" };
@@ -26,8 +19,6 @@ class XMLTag {
 
     private final Object daten;
 
-    /** Creates a new instance of Tag */
-
     public XMLTag(int id, Object o) {
         if ((id < 1) || (id > TAG_MAX)) {
             id = 0;
@@ -41,16 +32,10 @@ class XMLTag {
         return "" + NAMEN[tagID] + ": " + getDetailedInfo(daten);
     }
 
-    /**
-     * @return Returns the daten.
-     */
     public Object getDaten() {
         return daten;
     }
 
-    /**
-     * @return Returns the tagID.
-     */
     public int getTagID() {
         return tagID;
     }

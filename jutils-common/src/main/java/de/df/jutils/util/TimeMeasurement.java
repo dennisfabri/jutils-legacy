@@ -1,6 +1,3 @@
-/*
- * Created on 24.05.2005
- */
 package de.df.jutils.util;
 
 import java.io.PrintStream;
@@ -24,28 +21,17 @@ public class TimeMeasurement {
         update();
     }
 
-    /**
-     * Starts the measuring of a new subtask. Increases the level of tasks.
-     * 
-     * @param task
-     */
     public void start(String task) {
         println(task + "...");
         start();
     }
 
-    /**
-     * Starts the measuring of a new subtask. Increases the level of tasks.
-     */
     private void start() {
         update();
         level++;
         update();
     }
 
-    /**
-     * Updates the current time
-     */
     private void update() {
         if (level >= 0) {
             ensureLevel();
@@ -62,8 +48,6 @@ public class TimeMeasurement {
     /**
      * Notifies that the current subtask has finished. Assumes that the next subtask
      * of the same level starts immediatly.
-     * 
-     * @param task
      */
     public void finish(String task) {
         double x = ((double) System.nanoTime() - nano[level]) / 1000000.0;
@@ -76,8 +60,6 @@ public class TimeMeasurement {
      * Notifies that that the task of the next higher level has finished. Reduces
      * the level of subtasks and assumes that the next subtast of the same level
      * starts immediatly.
-     * 
-     * @param task
      */
     public void quit(String task) {
         level--;

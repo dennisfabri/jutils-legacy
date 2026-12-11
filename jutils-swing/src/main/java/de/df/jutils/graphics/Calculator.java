@@ -1,11 +1,5 @@
-/*
- * Created on 01.11.2003
- */
 package de.df.jutils.graphics;
 
-/**
- * @author Dennis Fabri
- */
 final class Calculator {
 
     private Calculator() {

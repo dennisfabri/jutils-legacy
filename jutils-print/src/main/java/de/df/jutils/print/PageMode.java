@@ -1,6 +1,3 @@
-/**
- * 
- */
 package de.df.jutils.print;
 
 public enum PageMode {

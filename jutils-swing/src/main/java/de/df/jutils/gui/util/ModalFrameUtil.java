@@ -12,8 +12,6 @@ import java.awt.event.WindowEvent;
  * Based on code from "Santhosh Kumar T" posten on jroller. Modified by Dennis
  * Fabri.
  * 
- * @author Santhosh Kumar T
- * @author Dennis Fabri
  * @email santhosh@in.fiorano.com
  * @url http://jroller.com/page/santhosh/20050625#are_you_missing_maximize_button
  */

@@ -1,6 +1,3 @@
-/*
- * Created on 12.01.2005
- */
 package de.df.jutils.gui.window;
 
 import java.awt.BorderLayout;
@@ -12,9 +9,6 @@ import javax.swing.WindowConstants;
 
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- */
 public class JProgressDialog extends JDialog {
 
     private static final long serialVersionUID = 3256719593694181424L;
@@ -101,9 +95,6 @@ public class JProgressDialog extends JDialog {
         }
     }
 
-    /**
-     * @return Returns the finished.
-     */
     public boolean isFinished() {
         return finished;
     }

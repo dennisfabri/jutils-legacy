@@ -20,9 +20,6 @@ import de.df.jutils.gui.util.DesignInit;
 
 final class LabeledBorder extends AbstractBorder {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3762536715289768244L;
     private String name = "";
     private int hgap = 10;

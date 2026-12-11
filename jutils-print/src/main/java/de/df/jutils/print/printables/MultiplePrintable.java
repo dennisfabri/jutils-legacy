@@ -1,6 +1,3 @@
-/*
- * Created on 31.10.2004
- */
 package de.df.jutils.print.printables;
 
 import java.awt.Color;
@@ -15,27 +12,11 @@ import java.util.ListIterator;
 
 import de.df.jutils.gui.util.EDTUtils;
 
-/**
- * @author Dennis Fabri
- * @date 31.10.2004
- */
 public class MultiplePrintable implements Printable {
 
-    /**
-     * Holds the number of the last page given by print
-     */
     private int lastPage = -1;
-    /**
-     * Holds the pageIndex which was 0 of the current printable
-     */
     private int lastZeroPage = -1;
-    /**
-     * Stores all printables that may be used
-     */
     private LinkedList<Printable> printables = new LinkedList<>();
-    /**
-     * Holds the pointer to the currently used printable
-     */
     private ListIterator<Printable> iterator = printables.listIterator();
     private Printable printable;
 
@@ -75,12 +56,6 @@ public class MultiplePrintable implements Printable {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.awt.print.Printable#print(java.awt.Graphics,
-     * java.awt.print.PageFormat, int)
-     */
     @Override
     public int print(Graphics g, PageFormat pf, int pageIndex) throws PrinterException {
         EDTUtils.sleep();

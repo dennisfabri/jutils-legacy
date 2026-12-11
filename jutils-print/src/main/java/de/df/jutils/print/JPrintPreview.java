@@ -1,6 +1,3 @@
-/*
- * Created on 17.12.2004
- */
 package de.df.jutils.print;
 
 import java.awt.BorderLayout;
@@ -62,14 +59,8 @@ import de.df.jutils.print.PrintQueue.APrintCallback;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Dennis Fabri
- */
 class JPrintPreview extends JInfiniteProgressFrame {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3258129163256084278L;
 
     private static final int IMAGE_TYPE = BufferedImage.TYPE_BYTE_GRAY;
@@ -163,10 +154,6 @@ class JPrintPreview extends JInfiniteProgressFrame {
         PrintQueue.getInstance().addPrintCallback(printcallback);
     }
 
-    /**
-     * @param parent
-     * @param p
-     */
     private void init(Window c) {
         parent = c;
         if (parent != null) {
@@ -445,9 +432,6 @@ class JPrintPreview extends JInfiniteProgressFrame {
         }
     }
 
-    /**
-     * @param p
-     */
     private class PrintableToImages extends Thread {
 
         private Printable printer;

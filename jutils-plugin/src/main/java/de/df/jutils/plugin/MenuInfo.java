@@ -1,14 +1,7 @@
-/*
- * Created on 21.11.2004
- */
 package de.df.jutils.plugin;
 
 import javax.swing.JMenuItem;
 
-/**
- * @author Dennis Fabri
- * @date 21.11.2004
- */
 public class MenuInfo implements Comparable<MenuInfo> {
 
     private String menuname;

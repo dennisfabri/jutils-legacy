@@ -1,8 +1,3 @@
-/*
- * JSpinnerInt.java
- * Created on 23. March 2002, 20:59
- */
-
 package de.df.jutils.gui;
 
 import java.awt.event.FocusEvent;
@@ -12,15 +7,9 @@ import javax.swing.AbstractSpinnerModel;
 import javax.swing.JFormattedTextField;
 import javax.swing.JSpinner;
 
-/**
- * @author dennis
- */
 
 public final class JIntSpinner extends javax.swing.JSpinner {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 4049635689765287987L;
 
     public static final int NO_MIN = Integer.MIN_VALUE;
@@ -116,7 +105,6 @@ public final class JIntSpinner extends javax.swing.JSpinner {
         private int current;
         private int increment = 1;
 
-        /** Creates new IntSpinnerModel */
         public IntSpinnerModel(final int ismmin, final int ismmax, final int increment) {
             min = ismmin;
             max = ismmin;

@@ -1,6 +1,3 @@
-/*
- * Created on 01.11.2004
- */
 package de.df.jutils.print.printables;
 
 import java.awt.BorderLayout;
@@ -21,10 +18,6 @@ import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.util.EDTUtils;
 
-/**
- * @author Dennis Fabri
- * @date 01.11.2004
- */
 public class JTablePrintable implements Printable {
 
     public static final int OPT_NONE = 0;
@@ -80,12 +73,6 @@ public class JTablePrintable implements Printable {
 
     private boolean firstPage = true;
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.awt.print.Printable#print(java.awt.Graphics,
-     * java.awt.print.PageFormat, int)
-     */
     @Override
     public int print(Graphics g, PageFormat pf, int page) throws PrinterException {
         EDTUtils.sleep();

@@ -1,6 +1,3 @@
-/*
- * Created on 12.12.2005
- */
 package de.df.jutils.print;
 
 import java.awt.Graphics;

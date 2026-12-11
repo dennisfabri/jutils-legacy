@@ -64,12 +64,6 @@ public class ColumnGroup {
         text = t;
     }
 
-    /**
-     * *
-     * 
-     * @param c TableColumn *
-     * @param v ColumnGroups
-     */
     public Vector<Object> getColumnGroups(TableColumn c, Vector<Object> g) {
         g.addElement(this);
         if (v.contains(c)) {

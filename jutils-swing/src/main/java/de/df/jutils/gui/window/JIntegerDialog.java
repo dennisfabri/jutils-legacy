@@ -1,7 +1,3 @@
-/*
- * JTextDialog.java Created on 30. Oktober 2002, 16:15
- */
-
 package de.df.jutils.gui.window;
 
 import java.awt.Frame;
@@ -22,14 +18,8 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jutils.gui.JIntegerField;
 
-/**
- * @author Dennis Fabri
- */
 public final class JIntegerDialog extends JDialog {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3978985466349237809L;
     public static final int RET_CANCEL = 0;
     public static final int RET_OK = 1;

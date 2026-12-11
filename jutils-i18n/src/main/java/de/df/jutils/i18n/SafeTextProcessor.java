@@ -1,13 +1,7 @@
-/*
- * Created on 02.12.2003
- */
 package de.df.jutils.i18n;
 
 import java.util.ResourceBundle;
 
-/**
- * @author Dennis Fabri
- */
 public final class SafeTextProcessor extends ATextProcessor {
 
     public SafeTextProcessor(final ResourceBundle rb) {

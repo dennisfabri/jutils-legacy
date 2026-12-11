@@ -68,6 +68,9 @@ Listed bottom-up; the order in `<modules>` of the root `pom.xml` does not follow
 - Tests only: `mvn -pl <module> -am test`; one class / method: `-Dtest=ClassName` / `-Dtest=ClassName#method`
   (add `-Dsurefire.failIfNoSpecifiedTests=false` when `-am` pulls in modules without that test).
 - Full build with tests: `mvn clean verify`. When finishing a branch, a call to `mvn verify` is required.
+- The compiler checks the Javadoc of `de.df.*` with doclint (all groups except `missing`, including private members): a
+  `@param` for a parameter that does not exist, a broken `{@link}` or malformed HTML fails the build. Vendored code in
+  other packages is not checked.
 - Swing tests that need a display run under `xvfb-run -a mvn …`; prefer tests that work headless.
 - Version updates: `versions-maven-plugin` with `version-rules.xml`. After a version change in this project, the
   consumers (`jutils.version` in JAuswertung and AlphaServer) must follow.

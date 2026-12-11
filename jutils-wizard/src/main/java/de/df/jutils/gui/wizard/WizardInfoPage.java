@@ -1,6 +1,3 @@
-/*
- * Created on 11.07.2004
- */
 package de.df.jutils.gui.wizard;
 
 import javax.swing.JComponent;
@@ -10,10 +7,6 @@ import javax.swing.JPanel;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-/**
- * @author Dennis Fabri
- * @date 11.07.2004
- */
 public class WizardInfoPage extends AWizardPage {
 
     private JLabel[] texts;

@@ -1,13 +1,5 @@
-/*
- * Dialoge.java Created on 22. August 2001, 12:45
- */
-
 package de.df.jutils.gui.util;
 
-/**
- * @author Dennis Fabri
- * @version 1.0
- */
 
 import java.awt.Dimension;
 import java.awt.Window;
@@ -26,9 +18,6 @@ import de.df.jutils.gui.window.JIntegerDialog;
 import de.df.jutils.gui.window.JTextDialog;
 import de.df.jutils.i18n.util.JUtilsI18n;
 
-/**
- * Zeigt Java-Standard-Dialoge mit vereinfachter Syntax an.
- */
 public final class DialogUtils {
 
     private DialogUtils() {

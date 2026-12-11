@@ -1,6 +1,3 @@
-/*
- * Created on 23.10.2005
- */
 package de.df.jutils.gui;
 
 import java.awt.BorderLayout;
@@ -289,9 +286,6 @@ public class JUndoButton<T> extends JPanel {
 
     /**
      * This class is based on parts of DropDownButton.
-     * 
-     * @author santhosh kumar - santhosh@in.fiorano.com
-     * @since May 28 2005, 02:36:20
      */
     class ButtonChangeListener implements ChangeListener {
         @Override

@@ -1,13 +1,7 @@
-/*
- * Created on 08.12.2003
- */
 package de.df.jutils.graphics;
 
 import java.awt.Color;
 
-/**
- * @author Dennis
- */
 public final class ColorUtils {
 
     private ColorUtils() {

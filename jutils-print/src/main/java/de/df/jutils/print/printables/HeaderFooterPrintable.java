@@ -1,6 +1,3 @@
-/*
- * Created on 18.01.2005
- */
 package de.df.jutils.print.printables;
 
 import java.awt.Color;
@@ -17,9 +14,6 @@ import java.text.MessageFormat;
 import java.util.Date;
 import java.util.LinkedList;
 
-/**
- * @author Dennis Fabri
- */
 public class HeaderFooterPrintable implements Printable {
 
     private Font font;
@@ -32,9 +26,6 @@ public class HeaderFooterPrintable implements Printable {
     public static final int CENTER = 1;
     public static final int RIGHT = 2;
 
-    /**
-     * 
-     */
     public HeaderFooterPrintable(Printable main, MessageFormat header, MessageFormat footer, Font font) {
         if (main == null) {
             throw new NullPointerException();
@@ -168,12 +159,6 @@ public class HeaderFooterPrintable implements Printable {
         return print(g, pf, index, dynamic1, font, header, footer, null, null, null, null, source);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.awt.print.Printable#print(java.awt.Graphics,
-     * java.awt.print.PageFormat, int)
-     */
     public static int print(Graphics g, PageFormat pf, int index, Object[] dynamic1, Font font1,
             MessageFormat[] header1, MessageFormat[] footer1,
             Object[] dynamic2, Font font2, MessageFormat[] header2, MessageFormat[] footer2, Printable source)

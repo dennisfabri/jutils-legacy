@@ -23,8 +23,6 @@ import de.df.jutils.gui.border.ShadowBorder;
 
 /**
  * Metal implementation of the <code>JTaskPaneGroup</code> UI. <br>
- * 
- * @author <a href="mailto:fred@L2FProd.com">Frederic Lavigne</a>
  */
 public class GradientTaskPaneGroupUI extends BasicTaskPaneGroupUI {
 

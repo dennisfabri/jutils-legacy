@@ -1,6 +1,3 @@
-/*
- * Created on 16.01.2005
- */
 package de.df.jutils.gui.autocomplete;
 
 import java.awt.Component;
@@ -23,8 +20,6 @@ import de.df.jutils.gui.border.IconBorder;
 import de.df.jutils.swing.icons.Icons;
 
 /**
- * @author Dennis Fabri
- * @date 16.01.2005 Validation based on:
  *       https://github.com/aterai/java-swing-tips/blob/master/ComboBoxEditorVerifier/src/java/example/MainPanel.java
  */
 public class JCompletingComboBox<T extends Object> extends JComboBox<T> {
@@ -46,9 +41,6 @@ public class JCompletingComboBox<T extends Object> extends JComboBox<T> {
         }
     }
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3257005466784445492L;
 
     private boolean required;
@@ -63,25 +55,16 @@ public class JCompletingComboBox<T extends Object> extends JComboBox<T> {
         initialize();
     }
 
-    /**
-     * @param arg0
-     */
     public JCompletingComboBox(T[] arg0) {
         super(arg0);
         initialize();
     }
 
-    /**
-     * @param arg0
-     */
     public JCompletingComboBox(Vector<T> arg0) {
         super(arg0);
         initialize();
     }
 
-    /**
-     * @param arg0
-     */
     public JCompletingComboBox(ComboBoxModel<T> arg0) {
         super(arg0);
         initialize();

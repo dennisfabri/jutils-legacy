@@ -1,14 +1,8 @@
-/*
- * Created on 28.11.2003
- */
 package de.df.jutils.resourcebundle;
 
 import java.util.Enumeration;
 import java.util.ResourceBundle;
 
-/**
- * @author Dennis Fabri
- */
 public final class SafeResourceBundle extends ResourceBundle {
 
     private ResourceBundle parentBundle;
@@ -27,11 +21,6 @@ public final class SafeResourceBundle extends ResourceBundle {
         return parentBundle.getKeys();
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.util.ResourceBundle#handleGetObject(java.lang.String)
-     */
     @Override
     protected Object handleGetObject(final String id) {
         if (id == null) {
@@ -53,9 +42,6 @@ public final class SafeResourceBundle extends ResourceBundle {
         super.setParent(parentBundle);
     }
 
-    /**
-     * @return
-     */
     public ResourceBundle getParent() {
         return parentBundle;
     }

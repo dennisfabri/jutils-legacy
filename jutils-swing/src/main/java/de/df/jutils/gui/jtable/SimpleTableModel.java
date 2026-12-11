@@ -1,28 +1,13 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jutils.gui.jtable;
 
 import java.util.Vector;
 
 import javax.swing.table.DefaultTableModel;
 
-/**
- * @author Dennis Fabri
- * @date 05.04.2004
- */
 public class SimpleTableModel extends DefaultTableModel {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3256727260227908406L;
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.swing.table.TableModel#isCellEditable(int, int)
-     */
     @Override
     public boolean isCellEditable(int arg0, int arg1) {
         return false;
@@ -48,10 +33,6 @@ public class SimpleTableModel extends DefaultTableModel {
         removeColumn(getColumnCount() - 1);
     }
 
-    /**
-     * @param arg0
-     * @param arg1
-     */
     public SimpleTableModel(Object[][] arg0, Object[] arg1) {
         super(arg0, arg1);
     }

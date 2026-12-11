@@ -1,6 +1,3 @@
-/*
- * Created on 04.10.2004
- */
 package de.df.jutils.gui.jtable;
 
 import java.awt.Color;
@@ -27,7 +24,6 @@ import de.df.jutils.gui.util.EDTUtils;
 /**
  * Utilites for manipulating JTables. Note: This is a modified version!
  * 
- * @author Marc Hedlund
  *         <a href="mailto:marc@precipice.org">&lt;marc@precipice.org&gt; </a>
  */
 public final class JTableUtils {

@@ -1,7 +1,3 @@
-/*
- * Generator.java Created on 26. March 2002, 19:27
- */
-
 package de.df.jutils.plugin.io;
 
 import java.util.LinkedList;
@@ -10,9 +6,6 @@ import java.util.ListIterator;
 import de.df.jutils.plugin.data.PluginData;
 import de.df.jutils.plugin.exception.FormatErrorException;
 
-/**
- * @author dennis
- */
 final class Converter {
 
     private Converter() {

@@ -1,6 +1,3 @@
-/*
- * Created on 16.01.2005
- */
 package de.df.jutils.io;
 
 import java.awt.Graphics2D;
@@ -38,10 +35,6 @@ import org.openpdf.text.pdf.PdfWriter;
 import de.df.jutils.i18n.util.JUtilsI18n;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Dennis Fabri
- * @date 16.01.2005
- */
 public final class PdfOutput {
 
     private PdfOutput() {

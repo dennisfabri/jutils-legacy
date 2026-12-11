@@ -1,6 +1,3 @@
-/*
- * Created on 14.10.2005
- */
 package de.df.jutils.gui.border;
 
 import javax.swing.UIManager;

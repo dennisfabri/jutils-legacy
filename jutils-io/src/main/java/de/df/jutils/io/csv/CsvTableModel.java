@@ -1,6 +1,3 @@
-/*
- * Created on 28.02.2006
- */
 package de.df.jutils.io.csv;
 
 import javax.swing.table.DefaultTableModel;

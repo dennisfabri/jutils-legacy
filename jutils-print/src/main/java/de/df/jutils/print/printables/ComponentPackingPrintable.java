@@ -1,6 +1,3 @@
-/*
- * Created on 02.01.2005
- */
 package de.df.jutils.print.printables;
 
 import java.awt.BorderLayout;
@@ -68,9 +65,6 @@ public class ComponentPackingPrintable implements Printable {
         maxGapY = y;
     }
 
-    /**
-     * @param components
-     */
     private void init() {
         for (Component component1 : components) {
             component1.addNotify();
