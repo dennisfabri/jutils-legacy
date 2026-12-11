@@ -9,9 +9,6 @@ import javax.swing.table.TableModel;
 
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 
-/**
- * Created on 05.02.2006
- */
 public class CsvWriter {
 
     private final char separator;

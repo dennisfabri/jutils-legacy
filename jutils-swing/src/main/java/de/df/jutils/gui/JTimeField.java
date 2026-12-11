@@ -11,9 +11,6 @@ import javax.swing.event.DocumentListener;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-/**
- * @author Dennis Fabri
- */
 public final class JTimeField extends javax.swing.JPanel {
 
     /**

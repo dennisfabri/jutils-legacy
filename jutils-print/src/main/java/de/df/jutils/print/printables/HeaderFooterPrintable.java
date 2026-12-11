@@ -14,9 +14,6 @@ import java.text.MessageFormat;
 import java.util.Date;
 import java.util.LinkedList;
 
-/**
- * @author Dennis Fabri
- */
 public class HeaderFooterPrintable implements Printable {
 
     private Font font;

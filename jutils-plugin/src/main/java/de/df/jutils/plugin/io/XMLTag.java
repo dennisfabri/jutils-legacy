@@ -3,9 +3,6 @@ package de.df.jutils.plugin.io;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-/**
- * @author dennis
- */
 class XMLTag {
 
     public static final String[] NAMEN = { "Nichts", "Anfang", "Ende  ", "Toggle", "Other ", "Info" };

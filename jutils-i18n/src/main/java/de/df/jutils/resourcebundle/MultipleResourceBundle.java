@@ -8,9 +8,6 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
-/**
- * @author Dennis Fabri
- */
 public final class MultipleResourceBundle extends ResourceBundle {
 
     private LinkedList<ResourceBundle> resourceBundles = new LinkedList<>();

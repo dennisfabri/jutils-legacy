@@ -87,7 +87,6 @@ public class SimpleTableLayout implements LayoutManager, Serializable {
      * 
      * @return the horizontal gap between components
      * @see java.awt.LineLayout#setHgap
-     * @since JDK1.1
      */
     public int getHgap() {
         return hgap;
@@ -98,7 +97,6 @@ public class SimpleTableLayout implements LayoutManager, Serializable {
      * 
      * @param hgap the horizontal gap between components
      * @see java.awt.LineLayout#getHgap
-     * @since JDK1.1
      */
     public void setHgap(int hogap) {
         this.hgap = hogap;
@@ -109,7 +107,6 @@ public class SimpleTableLayout implements LayoutManager, Serializable {
      * 
      * @return the vertical gap between components
      * @see java.awt.LineLayout#setVgap
-     * @since JDK1.1
      */
     public int getVgap() {
         return vgap;
@@ -120,7 +117,6 @@ public class SimpleTableLayout implements LayoutManager, Serializable {
      * 
      * @param vgap the vertical gap between components
      * @see java.awt.LineLayout#getVgap
-     * @since JDK1.1
      */
     public void setVgap(int vegap) {
         this.vgap = vegap;

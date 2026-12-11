@@ -3,9 +3,6 @@ package de.df.jutils.resourcebundle;
 import java.util.Enumeration;
 import java.util.ResourceBundle;
 
-/**
- * @author Dennis Fabri
- */
 public final class SafeResourceBundle extends ResourceBundle {
 
     private ResourceBundle parentBundle;

@@ -6,7 +6,6 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
 
 /**
- * @author Santhosh Kumar T
  * @email santhosh@in.fiorano.com
  * @link http://jroller.com/page/santhosh/20050620#file_path_autocompletion
  */

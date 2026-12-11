@@ -5,10 +5,6 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.TableModel;
 import java.io.Serial;
 
-/**
- * @author Dennis Fabri
- * Created on 17.10.2004
- */
 public class JGroupableTable extends JTable {
 
     @Serial

@@ -11,9 +11,6 @@ import javax.swing.border.AbstractBorder;
 import de.df.jutils.graphics.ColorUtils;
 import de.df.jutils.gui.util.GraphicsUtils;
 
-/**
- * @author Dennis Fabri
- */
 public final class ShadowBorder extends AbstractBorder {
 
     /**

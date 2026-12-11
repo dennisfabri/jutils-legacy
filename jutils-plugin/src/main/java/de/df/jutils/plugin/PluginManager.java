@@ -23,10 +23,6 @@ import de.df.jutils.plugin.io.PluginXMLReader;
 import de.df.jutils.reflection.ReflectionUtils;
 import de.df.jutils.util.TimeMeasurement;
 
-/**
- * @author Dennis Fabri
- * @date 28.03.2004
- */
 public class PluginManager implements IPluginManager {
 
     private JPFrame gui;

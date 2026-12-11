@@ -13,8 +13,6 @@ import javax.swing.ImageIcon;
  * Source:
  * https://naveedmurtuza.blogspot.com/2010/11/simple-swing-validation-using.html
  * Visited: 09.05.2021
- *
- * @author Naveed Quadri, Dennis Fabri
  */
 public class ResourceManager {
 

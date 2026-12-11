@@ -1,8 +1,5 @@
 package de.df.jutils.exception;
 
-/**
- * @author Dennis Fabri
- */
 public class ParserException extends Exception {
 
     /**

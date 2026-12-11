@@ -1,9 +1,5 @@
 package de.df.jutils.plugin;
 
-/**
- * @author Dennis Fabri
- * @date 21.11.2004
- */
 public class ActionInfo {
 
     private final Runnable action;

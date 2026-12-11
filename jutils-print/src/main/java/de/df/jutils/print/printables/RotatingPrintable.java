@@ -6,10 +6,6 @@ import java.awt.print.PageFormat;
 import java.awt.print.Printable;
 import java.awt.print.PrinterException;
 
-/**
- * @author Dennis Fabri
- * @date 31.10.2004
- */
 public class RotatingPrintable implements Printable {
 
     private final Printable printable;

@@ -1,8 +1,5 @@
 package de.df.jutils.graphics;
 
-/**
- * @author Dennis Fabri
- */
 final class Calculator {
 
     private Calculator() {

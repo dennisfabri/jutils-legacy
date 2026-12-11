@@ -1,9 +1,5 @@
 package de.df.jutils.plugin;
 
-/**
- * @author Dennis Fabri
- * @date 14.05.2004
- */
 public class ANullPlugin extends APlugin {
 
     private static final PanelInfo[] NO_PANELS = new PanelInfo[0];

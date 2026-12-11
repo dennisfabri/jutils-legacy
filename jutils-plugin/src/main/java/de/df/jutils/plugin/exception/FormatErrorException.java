@@ -1,8 +1,5 @@
 package de.df.jutils.plugin.exception;
 
-/**
- * @author dennis
- */
 public class FormatErrorException extends java.lang.Exception {
 
     /**

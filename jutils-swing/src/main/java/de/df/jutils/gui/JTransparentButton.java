@@ -6,9 +6,6 @@ import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.JButton;
 
-/**
- * @author Dennis Fabri
- */
 public class JTransparentButton extends JButton {
 
     /**

@@ -18,10 +18,6 @@ import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.util.EDTUtils;
 
-/**
- * @author Dennis Fabri
- * @date 01.11.2004
- */
 public class JTablePrintable implements Printable {
 
     public static final int OPT_NONE = 0;

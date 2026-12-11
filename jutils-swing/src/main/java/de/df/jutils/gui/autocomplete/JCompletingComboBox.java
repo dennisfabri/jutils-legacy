@@ -20,8 +20,6 @@ import de.df.jutils.gui.border.IconBorder;
 import de.df.jutils.swing.icons.Icons;
 
 /**
- * @author Dennis Fabri
- * @date 16.01.2005 Validation based on:
  *       https://github.com/aterai/java-swing-tips/blob/master/ComboBoxEditorVerifier/src/java/example/MainPanel.java
  */
 public class JCompletingComboBox<T extends Object> extends JComboBox<T> {

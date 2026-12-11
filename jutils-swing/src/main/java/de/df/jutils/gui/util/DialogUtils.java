@@ -1,9 +1,5 @@
 package de.df.jutils.gui.util;
 
-/**
- * @author Dennis Fabri
- * @version 1.0
- */
 
 import java.awt.Dimension;
 import java.awt.Window;

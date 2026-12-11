@@ -7,9 +7,6 @@ import java.util.ResourceBundle;
 
 import de.df.jutils.exception.ParserException;
 
-/**
- * @author Dennis Fabri
- */
 abstract class ATextProcessor {
 
     private static MessageFormat formatter = new MessageFormat("");

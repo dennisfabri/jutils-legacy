@@ -2,10 +2,6 @@ package de.df.jutils.plugin;
 
 import javax.swing.JComponent;
 
-/**
- * @author Dennis Fabri
- * @date 21.11.2004
- */
 public class ButtonInfo implements Comparable<ButtonInfo> {
 
     private int priotity;

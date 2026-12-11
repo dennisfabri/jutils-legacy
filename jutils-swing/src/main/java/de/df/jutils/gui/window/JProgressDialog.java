@@ -9,9 +9,6 @@ import javax.swing.WindowConstants;
 
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- */
 public class JProgressDialog extends JDialog {
 
     private static final long serialVersionUID = 3256719593694181424L;

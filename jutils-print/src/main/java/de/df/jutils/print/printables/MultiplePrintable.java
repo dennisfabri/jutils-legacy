@@ -12,10 +12,6 @@ import java.util.ListIterator;
 
 import de.df.jutils.gui.util.EDTUtils;
 
-/**
- * @author Dennis Fabri
- * @date 31.10.2004
- */
 public class MultiplePrintable implements Printable {
 
     /**

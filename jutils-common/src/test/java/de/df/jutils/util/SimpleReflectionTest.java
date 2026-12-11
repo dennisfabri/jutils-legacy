@@ -9,9 +9,6 @@ import org.junit.jupiter.api.Test;
 
 import de.df.jutils.reflection.ReflectionUtils;
 
-/**
- * @author Dennis
- */
 public class SimpleReflectionTest {
 
     private Object o;

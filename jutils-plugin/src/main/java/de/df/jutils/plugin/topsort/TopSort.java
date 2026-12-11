@@ -4,10 +4,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
-/**
- * @author Dennis Fabri
- * @date 21.11.2004
- */
 public final class TopSort {
 
     private TopSort() {

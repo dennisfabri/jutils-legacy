@@ -10,9 +10,6 @@ import javax.swing.SwingConstants;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-/**
- * @author Dennis
- */
 public final class FormLayoutUtils {
 
     private FormLayoutUtils() {

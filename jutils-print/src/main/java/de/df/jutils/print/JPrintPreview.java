@@ -59,9 +59,6 @@ import de.df.jutils.print.PrintQueue.APrintCallback;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Dennis Fabri
- */
 class JPrintPreview extends JInfiniteProgressFrame {
 
     /**

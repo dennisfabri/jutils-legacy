@@ -21,9 +21,6 @@ import javax.swing.border.EmptyBorder;
  *           --------------------
  *   where * is the position of the icon
  * </pre>
- * 
- * @version 1b
- * @author Naveed Quadri
  */
 public class IconBorder extends AbstractBorder {
 

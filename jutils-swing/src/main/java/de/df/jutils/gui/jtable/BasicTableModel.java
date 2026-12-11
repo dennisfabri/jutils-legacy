@@ -1,9 +1,5 @@
 package de.df.jutils.gui.jtable;
 
-/**
- * @author Dennis Fabri
- * @date 01.10.2004
- */
 public class BasicTableModel extends SimpleTableModel {
 
     /**

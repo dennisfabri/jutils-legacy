@@ -19,9 +19,6 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- */
 public final class JTextDialog extends JDialog {
 
     /**

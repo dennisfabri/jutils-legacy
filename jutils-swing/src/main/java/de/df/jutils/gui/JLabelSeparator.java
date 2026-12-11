@@ -11,9 +11,6 @@ import javax.swing.JSeparator;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-/**
- * @author Dennis Fabri
- */
 public class JLabelSeparator extends JPanel {
 
     /**

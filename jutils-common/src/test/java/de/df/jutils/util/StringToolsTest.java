@@ -6,9 +6,6 @@ import java.io.File;
 
 import org.junit.jupiter.api.Test;
 
-/**
- * @author Dennis
- */
 public class StringToolsTest {
 
     private final char[] chars = new char[] { '\'', 'a', 'b', '\'', ' ', 'd' };

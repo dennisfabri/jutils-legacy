@@ -6,9 +6,6 @@ import java.util.ListIterator;
 import de.df.jutils.plugin.data.PluginData;
 import de.df.jutils.plugin.exception.FormatErrorException;
 
-/**
- * @author dennis
- */
 final class Converter {
 
     private Converter() {

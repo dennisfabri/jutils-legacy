@@ -11,10 +11,6 @@ import org.xml.sax.helpers.DefaultHandler;
 import de.df.jutils.plugin.data.PluginData;
 import de.df.jutils.plugin.exception.FormatErrorException;
 
-/**
- * @author Dennis Fabri
- * @date 09.05.2004
- */
 public final class PluginXMLReader {
 
     private PluginXMLReader() {

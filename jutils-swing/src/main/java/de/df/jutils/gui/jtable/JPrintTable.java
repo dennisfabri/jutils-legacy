@@ -15,13 +15,7 @@ import de.df.jutils.gui.border.InsetsBorder;
 import de.df.jutils.gui.renderer.PrintHeaderRenderer;
 import de.df.jutils.gui.util.EDTUtils;
 
-/*
- * Created on Oct 19, 2004
- */
 
-/**
- * @author Dennis Fabri
- */
 public class JPrintTable extends JTable {
 
     /**

@@ -13,9 +13,6 @@ import javax.swing.JPanel;
  * Based on the article "Create stylish glass pane on long GUI-blocking
  * operations"published at:
  * http://jroller.com/page/javaproxy/20050221#create_stylish_glass_pane_on
- * 
- * @author Kirill
- * @date 23.02.2005
  */
 public class JGlassPane extends JPanel {
 

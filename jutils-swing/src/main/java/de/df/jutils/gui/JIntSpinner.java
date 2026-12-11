@@ -7,9 +7,6 @@ import javax.swing.AbstractSpinnerModel;
 import javax.swing.JFormattedTextField;
 import javax.swing.JSpinner;
 
-/**
- * @author dennis
- */
 
 public final class JIntSpinner extends javax.swing.JSpinner {
 
