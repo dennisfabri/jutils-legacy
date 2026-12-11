@@ -1,8 +1,3 @@
-/*
- * JSpinnerInt.java
- * Created on 23. March 2002, 20:59
- */
-
 package de.df.jutils.gui;
 
 import java.awt.event.FocusEvent;

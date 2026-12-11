@@ -1,7 +1,3 @@
-/*
- * Dialoge.java Created on 22. August 2001, 12:45
- */
-
 package de.df.jutils.gui.util;
 
 /**

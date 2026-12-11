@@ -1,7 +1,3 @@
-/*
- * JTextDialog.java Created on 30. Oktober 2002, 16:15
- */
-
 package de.df.jutils.gui.window;
 
 import java.awt.Frame;

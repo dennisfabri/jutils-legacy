@@ -1,6 +1,3 @@
-/*
- * Created on 05.02.2006
- */
 package de.df.jutils.io.csv;
 
 public class CsvSimpleIntegerConverter implements CsvDataWriter {

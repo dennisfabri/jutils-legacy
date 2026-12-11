@@ -1,6 +1,3 @@
-/*
- * Created on 28.11.2003
- */
 package de.df.jutils.resourcebundle;
 
 import java.util.Enumeration;

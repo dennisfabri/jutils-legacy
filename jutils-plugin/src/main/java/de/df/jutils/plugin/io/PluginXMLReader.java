@@ -1,6 +1,3 @@
-/*
- * Created on 09.05.2004
- */
 package de.df.jutils.plugin.io;
 
 import java.io.File;

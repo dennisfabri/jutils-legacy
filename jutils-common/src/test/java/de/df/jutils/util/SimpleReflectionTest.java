@@ -1,6 +1,3 @@
-/*
- * Created on 13.01.2004
- */
 package de.df.jutils.util;
 
 import static org.junit.jupiter.api.Assertions.fail;

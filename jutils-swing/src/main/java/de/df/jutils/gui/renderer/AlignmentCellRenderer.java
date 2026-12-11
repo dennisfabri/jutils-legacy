@@ -1,6 +1,3 @@
-/*
- * Created on 20.01.2005
- */
 package de.df.jutils.gui.renderer;
 
 import java.awt.Color;

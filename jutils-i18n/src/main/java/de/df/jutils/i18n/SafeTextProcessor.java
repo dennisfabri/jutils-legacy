@@ -1,6 +1,3 @@
-/*
- * Created on 02.12.2003
- */
 package de.df.jutils.i18n;
 
 import java.util.ResourceBundle;

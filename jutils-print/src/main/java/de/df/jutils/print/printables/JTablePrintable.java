@@ -1,6 +1,3 @@
-/*
- * Created on 01.11.2004
- */
 package de.df.jutils.print.printables;
 
 import java.awt.BorderLayout;

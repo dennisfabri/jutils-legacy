@@ -1,7 +1,3 @@
-/*
- * Generator.java Created on 26. March 2002, 19:27
- */
-
 package de.df.jutils.plugin.io;
 
 import java.util.LinkedList;

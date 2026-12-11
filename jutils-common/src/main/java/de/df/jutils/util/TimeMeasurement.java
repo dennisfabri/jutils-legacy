@@ -1,6 +1,3 @@
-/*
- * Created on 24.05.2005
- */
 package de.df.jutils.util;
 
 import java.io.PrintStream;

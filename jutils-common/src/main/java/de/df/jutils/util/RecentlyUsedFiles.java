@@ -1,6 +1,3 @@
-/*
- * Created on 10.12.2004
- */
 package de.df.jutils.util;
 
 import java.util.LinkedList;

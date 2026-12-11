@@ -1,6 +1,3 @@
-/*
- * Created on 01.11.2003
- */
 package de.df.jutils.graphics;
 
 /**

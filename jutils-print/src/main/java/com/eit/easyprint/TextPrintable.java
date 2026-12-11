@@ -1,6 +1,3 @@
-/*
- * Created on 24.02.2006
- */
 package com.eit.easyprint;
 
 import java.awt.Font;

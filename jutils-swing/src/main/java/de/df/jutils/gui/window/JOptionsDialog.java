@@ -1,6 +1,3 @@
-/*
- * Created on 02.05.2005
- */
 package de.df.jutils.gui.window;
 
 import java.awt.event.ActionEvent;

@@ -1,6 +1,3 @@
-/*
- * Created on 01.10.2004
- */
 package de.df.jutils.gui.jtable;
 
 /**

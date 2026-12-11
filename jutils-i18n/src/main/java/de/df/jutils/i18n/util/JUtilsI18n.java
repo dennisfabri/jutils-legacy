@@ -1,6 +1,3 @@
-/*
- * Created on 29.11.2003
- */
 package de.df.jutils.i18n.util;
 
 import java.util.Locale;

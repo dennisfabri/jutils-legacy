@@ -1,6 +1,3 @@
-/*
- * Created on 24.01.2006
- */
 package de.df.jutils.gui.util;
 
 public final class ThreadUtils {

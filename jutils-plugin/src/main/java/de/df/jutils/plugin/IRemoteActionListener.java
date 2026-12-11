@@ -1,6 +1,3 @@
-/*
- * Created on 29.04.2005
- */
 package de.df.jutils.plugin;
 
 public interface IRemoteActionListener {

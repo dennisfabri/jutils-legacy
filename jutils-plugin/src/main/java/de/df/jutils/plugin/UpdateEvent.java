@@ -1,6 +1,3 @@
-/*
- * Created on 26.03.2004
- */
 package de.df.jutils.plugin;
 
 public class UpdateEvent {

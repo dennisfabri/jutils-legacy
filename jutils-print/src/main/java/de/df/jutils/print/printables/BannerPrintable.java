@@ -1,6 +1,3 @@
-/**
- * 
- */
 package de.df.jutils.print.printables;
 
 import java.awt.Graphics;

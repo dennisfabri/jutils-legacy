@@ -1,7 +1,3 @@
-/*
- * Tag.java Created on 2. March 2002, 14:35
- */
-
 package de.df.jutils.plugin.io;
 
 import java.util.LinkedList;

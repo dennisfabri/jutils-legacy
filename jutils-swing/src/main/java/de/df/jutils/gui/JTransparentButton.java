@@ -1,6 +1,3 @@
-/*
- * Created on 17.02.2005
- */
 package de.df.jutils.gui;
 
 import java.awt.Insets;

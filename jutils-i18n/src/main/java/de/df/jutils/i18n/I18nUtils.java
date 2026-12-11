@@ -1,6 +1,3 @@
-/*
- * Created on 19.04.2005
- */
 package de.df.jutils.i18n;
 
 import java.io.File;

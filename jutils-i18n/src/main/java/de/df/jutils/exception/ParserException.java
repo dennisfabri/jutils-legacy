@@ -1,6 +1,3 @@
-/*
- * Created on 01.12.2003
- */
 package de.df.jutils.exception;
 
 /**

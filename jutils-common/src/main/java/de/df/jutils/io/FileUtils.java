@@ -1,6 +1,3 @@
-/*
- * Created on 28.02.2006
- */
 package de.df.jutils.io;
 
 import java.io.BufferedReader;

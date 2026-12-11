@@ -1,6 +1,3 @@
-/*
- * Created on 16.01.2005
- */
 package de.df.jutils.io;
 
 import java.awt.Graphics2D;

@@ -1,6 +1,3 @@
-/*
- * Created on 03.02.2006
- */
 package de.df.jutils.gui.util;
 
 import java.util.Hashtable;

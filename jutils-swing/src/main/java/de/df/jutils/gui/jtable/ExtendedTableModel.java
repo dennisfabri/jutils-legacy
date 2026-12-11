@@ -1,6 +1,3 @@
-/*
- * Created on 01.04.2006
- */
 package de.df.jutils.gui.jtable;
 
 import java.awt.Dimension;

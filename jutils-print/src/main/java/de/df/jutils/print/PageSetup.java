@@ -1,7 +1,3 @@
-/*
- * jPageSetup.java Created on 23. Oktober 2001, 22:19
- */
-
 package de.df.jutils.print;
 
 import java.awt.Graphics;

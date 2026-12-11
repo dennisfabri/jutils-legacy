@@ -1,7 +1,3 @@
-/*
- * JTimeField.java Created on 5. Februar 2003, 18:18
- */
-
 package de.df.jutils.gui;
 
 import java.awt.Color;

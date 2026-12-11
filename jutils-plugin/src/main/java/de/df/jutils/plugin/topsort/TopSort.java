@@ -1,6 +1,3 @@
-/*
- * Created on 21.11.2004
- */
 package de.df.jutils.plugin.topsort;
 
 import java.util.LinkedList;

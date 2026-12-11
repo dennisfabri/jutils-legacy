@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jutils.gui.jtable;
 
 import java.util.Vector;

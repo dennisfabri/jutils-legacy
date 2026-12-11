@@ -1,6 +1,3 @@
-/*
- * Created on 23.05.2004
- */
 package de.df.jutils.plugin;
 
 /**

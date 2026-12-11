@@ -1,6 +1,3 @@
-/*
- * Created on 23.10.2005
- */
 package de.df.jutils.gui.jlist;
 
 import java.util.Arrays;

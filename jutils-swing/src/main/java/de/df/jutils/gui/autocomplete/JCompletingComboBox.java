@@ -1,6 +1,3 @@
-/*
- * Created on 16.01.2005
- */
 package de.df.jutils.gui.autocomplete;
 
 import java.awt.Component;
