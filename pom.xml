@@ -23,7 +23,6 @@
         <openpdf.version>3.0.5</openpdf.version>
         <commons-lang3.version>3.21.0</commons-lang3.version>
         <jgoodies-forms.version>1.9.0</jgoodies-forms.version>
-        <radiance-substance.version>4.5.0</radiance-substance.version>
         <l2fprod.version>7.4.0-SNAPSHOT</l2fprod.version>
         <filechooser.version>1.0.0-SNAPSHOT</filechooser.version>
         <uistate.version>0.6.0-SNAPSHOT</uistate.version>
@@ -117,11 +116,6 @@
                 <groupId>com.jgoodies</groupId>
                 <artifactId>jgoodies-forms</artifactId>
                 <version>${jgoodies-forms.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.pushing-pixels</groupId>
-                <artifactId>radiance-substance</artifactId>
-                <version>${radiance-substance.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.lisasp.legacy</groupId>
