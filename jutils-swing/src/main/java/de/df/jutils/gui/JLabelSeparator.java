@@ -99,11 +99,6 @@ public class JLabelSeparator extends JPanel {
         label.setText(text);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.awt.Component#paint(java.awt.Graphics)
-     */
     @Override
     public void paint(final Graphics g) {
         paintComponents(g);

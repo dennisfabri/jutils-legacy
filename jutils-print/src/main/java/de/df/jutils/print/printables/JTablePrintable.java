@@ -73,12 +73,6 @@ public class JTablePrintable implements Printable {
 
     private boolean firstPage = true;
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.awt.print.Printable#print(java.awt.Graphics,
-     * java.awt.print.PageFormat, int)
-     */
     @Override
     public int print(Graphics g, PageFormat pf, int page) throws PrinterException {
         EDTUtils.sleep();

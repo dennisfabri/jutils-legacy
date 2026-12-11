@@ -32,12 +32,6 @@ public final class InsetsBorder extends AbstractBorder {
         right = r;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.swing.border.Border#paintBorder(java.awt.Component,
-     * java.awt.Graphics, int, int, int, int)
-     */
     @Override
     public void paintBorder(final Component c, final Graphics g, final int x, final int y, final int width,
             final int height) {
@@ -67,11 +61,6 @@ public final class InsetsBorder extends AbstractBorder {
         return insets;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.swing.border.Border#getBorderInsets(java.awt.Component)
-     */
     @Override
     public Insets getBorderInsets(final Component c) {
         return new Insets(top, left, bottom, right);

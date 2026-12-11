@@ -21,11 +21,6 @@ public final class SafeResourceBundle extends ResourceBundle {
         return parentBundle.getKeys();
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.util.ResourceBundle#handleGetObject(java.lang.String)
-     */
     @Override
     protected Object handleGetObject(final String id) {
         if (id == null) {

@@ -12,21 +12,11 @@ public class ANullPlugin extends APlugin {
         return NO_MENUES;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.dm.auswertung.gui.beta.plugin.AuswertungPlugIn#getPanels()
-     */
     @Override
     public PanelInfo[] getPanelInfos() {
         return NO_PANELS;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.dm.auswertung.gui.beta.plugin.AuswertungPlugIn#getQuickButtons()
-     */
     @Override
     public ButtonInfo[] getQuickButtons() {
         return NO_BUTTONS;

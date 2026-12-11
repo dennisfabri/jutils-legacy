@@ -162,12 +162,6 @@ public class HeaderFooterPrintable implements Printable {
         return print(g, pf, index, dynamic1, font, header, footer, null, null, null, null, source);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.awt.print.Printable#print(java.awt.Graphics,
-     * java.awt.print.PageFormat, int)
-     */
     public static int print(Graphics g, PageFormat pf, int index, Object[] dynamic1, Font font1,
             MessageFormat[] header1, MessageFormat[] footer1,
             Object[] dynamic2, Font font2, MessageFormat[] header2, MessageFormat[] footer2, Printable source)

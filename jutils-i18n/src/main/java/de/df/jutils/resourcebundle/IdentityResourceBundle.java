@@ -5,21 +5,11 @@ import java.util.ResourceBundle;
 
 public final class IdentityResourceBundle extends ResourceBundle {
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.util.ResourceBundle#getKeys()
-     */
     @Override
     public Enumeration<String> getKeys() {
         return null;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.util.ResourceBundle#handleGetObject(java.lang.String)
-     */
     @Override
     protected Object handleGetObject(final String id) {
         if (id == null) {

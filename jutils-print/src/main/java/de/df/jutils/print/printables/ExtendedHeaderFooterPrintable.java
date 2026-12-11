@@ -215,12 +215,6 @@ public class ExtendedHeaderFooterPrintable implements Printable {
         return ranged;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.awt.print.Printable#print(java.awt.Graphics,
-     * java.awt.print.PageFormat, int)
-     */
     @Override
     public int print(Graphics g, PageFormat pf, int index) throws PrinterException {
         // EDTUtils.sleep();

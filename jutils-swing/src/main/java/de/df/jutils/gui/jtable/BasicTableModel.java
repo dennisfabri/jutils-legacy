@@ -14,11 +14,6 @@ public class BasicTableModel extends SimpleTableModel {
         types = ctypes;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.swing.table.TableModel#getColumnClass(int)
-     */
     @Override
     public Class<?> getColumnClass(int arg0) {
         return types[arg0];

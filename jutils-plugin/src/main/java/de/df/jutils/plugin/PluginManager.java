@@ -381,11 +381,6 @@ public class PluginManager implements IPluginManager {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.dm.auswertung.gui.beta.plugin.Controller#getParent()
-     */
     @Override
     public JPFrame getWindow() {
         if (gui == null) {

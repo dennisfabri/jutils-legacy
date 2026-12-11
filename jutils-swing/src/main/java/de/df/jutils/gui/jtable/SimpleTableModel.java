@@ -11,11 +11,6 @@ public class SimpleTableModel extends DefaultTableModel {
      */
     private static final long serialVersionUID = 3256727260227908406L;
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.swing.table.TableModel#isCellEditable(int, int)
-     */
     @Override
     public boolean isCellEditable(int arg0, int arg1) {
         return false;

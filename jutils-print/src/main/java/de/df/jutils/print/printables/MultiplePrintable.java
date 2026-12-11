@@ -68,12 +68,6 @@ public class MultiplePrintable implements Printable {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.awt.print.Printable#print(java.awt.Graphics,
-     * java.awt.print.PageFormat, int)
-     */
     @Override
     public int print(Graphics g, PageFormat pf, int pageIndex) throws PrinterException {
         EDTUtils.sleep();

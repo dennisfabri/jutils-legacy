@@ -18,11 +18,6 @@ public final class MultipleResourceBundle extends ResourceBundle {
         // Nothing to do
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.util.ResourceBundle#getKeys()
-     */
     @Override
     public Enumeration<String> getKeys() {
         if (resourceBundles.isEmpty()) {
@@ -48,11 +43,6 @@ public final class MultipleResourceBundle extends ResourceBundle {
         resourceBundles.addLast(rb);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.util.ResourceBundle#handleGetObject(java.lang.String)
-     */
     @Override
     protected Object handleGetObject(final String key) {
         ListIterator<ResourceBundle> li = resourceBundles.listIterator();
