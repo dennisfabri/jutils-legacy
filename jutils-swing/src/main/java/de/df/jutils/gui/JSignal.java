@@ -13,8 +13,6 @@ import java.util.Map;
 import javax.swing.JComponent;
 import javax.swing.UIManager;
 
-import com.formdev.flatlaf.util.UIScale;
-
 import de.df.jutils.graphics.ColorUtils;
 
 /**
@@ -25,8 +23,6 @@ import de.df.jutils.graphics.ColorUtils;
 public class JSignal extends JComponent {
 
     private static final long serialVersionUID = -3054469719654737514L;
-
-    private static final int DEFAULT_ARC = 6;
 
     private String text = "";
     private Color basecolor;
@@ -71,7 +67,7 @@ public class JSignal extends JComponent {
             }
 
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            float arc = Math.min(arc(), height);
+            float arc = Math.min(width, height) / 2f;
             RoundRectangle2D shape = new RoundRectangle2D.Float(i.left + 0.5f, i.top + 0.5f, width - 1f, height - 1f,
                     arc, arc);
 
@@ -106,11 +102,6 @@ public class JSignal extends JComponent {
         int textX = x + (width - fm.stringWidth(text)) / 2;
         int textY = y + (height - fm.getHeight()) / 2 + fm.getAscent();
         g2.drawString(text, textX, textY);
-    }
-
-    private static int arc() {
-        int arc = UIManager.getInt("Component.arc");
-        return UIScale.scale(arc > 0 ? arc : DEFAULT_ARC);
     }
 
     private static Color uiColor(String key, Color fallback) {
