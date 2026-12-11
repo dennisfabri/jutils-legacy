@@ -7,8 +7,6 @@ import java.awt.GraphicsConfiguration;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
 
-import net.java.swingfx.waitwithstyle.InfiniteProgressPanel;
-
 public class JInfiniteProgressDialog extends JDialog {
 
     private static final long serialVersionUID = 4050486728878141494L;
@@ -71,7 +69,7 @@ public class JInfiniteProgressDialog extends JDialog {
     }
 
     private void init() {
-        glass = new InfiniteProgressPanel("");
+        glass = new BusyOverlay();
         setGlassPane(glass);
     }
 
@@ -93,7 +91,7 @@ public class JInfiniteProgressDialog extends JDialog {
             stopProgress();
 
             if (a) {
-                glass = new InfiniteProgressPanel("");
+                glass = new BusyOverlay();
             } else {
                 glass = new JGlassPane();
             }
@@ -112,8 +110,8 @@ public class JInfiniteProgressDialog extends JDialog {
 
     public synchronized void stopProgress() {
         glass.setVisible(false);
-        if (glass instanceof InfiniteProgressPanel) {
-            ((InfiniteProgressPanel) glass).interrupt();
+        if (glass instanceof BusyOverlay) {
+            ((BusyOverlay) glass).interrupt();
         }
         running = false;
     }
@@ -122,15 +120,15 @@ public class JInfiniteProgressDialog extends JDialog {
         if (!running) {
             glass.setVisible(true);
             running = true;
-            if (glass instanceof InfiniteProgressPanel) {
-                ((InfiniteProgressPanel) glass).start();
+            if (glass instanceof BusyOverlay) {
+                ((BusyOverlay) glass).start();
             }
         }
     }
 
     public void setText(String text) {
-        if (glass instanceof InfiniteProgressPanel) {
-            ((InfiniteProgressPanel) glass).setText(text);
+        if (glass instanceof BusyOverlay) {
+            ((BusyOverlay) glass).setText(text);
         }
     }
 }

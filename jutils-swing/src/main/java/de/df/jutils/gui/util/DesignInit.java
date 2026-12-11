@@ -18,7 +18,6 @@ import com.formdev.flatlaf.FlatLightLaf;
 import com.jthemedetecor.OsThemeDetector;
 
 import de.df.jutils.util.OSUtils;
-import net.java.swingfx.waitwithstyle.InfiniteProgressPanel;
 
 public final class DesignInit {
 
@@ -54,13 +53,7 @@ public final class DesignInit {
             applyRenderingSettings(uimode);
             applyLaFTweaks();
             initializeLaF(enableSystemLookAndFeel);
-            applyUIColors();
         }
-    }
-
-    private static void applyUIColors() {
-        InfiniteProgressPanel.setColorFocus(UIManager.getColor("Button.focusedBorderColor"));
-        InfiniteProgressPanel.setColorNormal(UIManager.getColor("Label.disabledShadow"));
     }
 
     private static void applyLaFTweaks() {
