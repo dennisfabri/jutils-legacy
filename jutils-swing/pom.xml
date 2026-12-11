@@ -37,10 +37,6 @@
             <groupId>org.lisasp.legacy</groupId>
             <artifactId>uistate</artifactId>
         </dependency>
-        <dependency>
-            <groupId>net.java.swingfx</groupId>
-            <artifactId>swingfx</artifactId>
-        </dependency>
 
         <dependency>
             <groupId>com.formdev</groupId>
