@@ -20,10 +20,6 @@
             <artifactId>radiance-substance</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.oxbow</groupId>
-            <artifactId>swingbits</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.lisasp.legacy</groupId>
             <artifactId>l2fprod-common-tasks</artifactId>
         </dependency>
