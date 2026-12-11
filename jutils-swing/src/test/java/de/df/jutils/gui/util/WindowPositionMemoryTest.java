@@ -30,7 +30,9 @@ class WindowPositionMemoryTest {
         assumeFalse(GraphicsEnvironment.isHeadless());
         SwingUtilities.invokeAndWait(() -> {
             parent = new JFrame();
-            parent.setBounds(100, 100, 600, 400);
+            // setLocationRelativeTo clamps the dialog to the parent's screen, which need not contain (100, 100)
+            Rectangle screen = parent.getGraphicsConfiguration().getBounds();
+            parent.setBounds(screen.x + 100, screen.y + 100, 600, 400);
             parent.setVisible(true);
             dialog = new JDialog(parent);
             dialog.add(new JLabel("Content of a fixed dialog"));
@@ -77,7 +79,6 @@ class WindowPositionMemoryTest {
     void withoutStoredPositionTheDialogIsCenteredOnItsParent() throws Exception {
         SwingUtilities.invokeAndWait(() -> new WindowPositionMemory(prefs).attach(dialog, parent));
 
-        // The window manager may place the parent elsewhere than requested
         Rectangle parentBounds = onEdt(() -> new Rectangle(parent.getLocationOnScreen(), parent.getSize()));
         Point location = onEdt(() -> dialog.getLocation());
         Dimension size = onEdt(() -> dialog.getSize());
