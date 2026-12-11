@@ -332,10 +332,6 @@ public class PluginManager implements IPluginManager {
         }
     }
 
-    /**
-     * @param plugin
-     * @param due
-     */
     private static void sendDataUpdateEventToPlugin(IFeature plugin, UpdateEvent due) {
         synchronized (UPDATER) {
             UPDATER.set(plugin, due);

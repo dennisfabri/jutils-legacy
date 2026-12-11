@@ -85,16 +85,10 @@ public class JLabelSeparator extends JPanel {
         }
     }
 
-    /**
-     * @return
-     */
     public String getText() {
         return label.getText();
     }
 
-    /**
-     * @param text
-     */
     public void setText(final String text) {
         label.setText(text);
     }

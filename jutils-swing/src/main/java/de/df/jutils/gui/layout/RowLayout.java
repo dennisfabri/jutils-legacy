@@ -160,12 +160,6 @@ public class RowLayout implements LayoutManager, Serializable {
         }
     }
 
-    /**
-     * @param sp
-     * @param min
-     * @param max
-     * @return
-     */
     private int determineMaxHeight(Container target) {
         synchronized (target.getTreeLock()) {
             int height = 0;

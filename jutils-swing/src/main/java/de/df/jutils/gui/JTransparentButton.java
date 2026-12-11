@@ -15,42 +15,26 @@ public class JTransparentButton extends JButton {
 
     private static final Insets NO_INSETS = new Insets(0, 0, 0, 0);
 
-    /**
-     * 
-     */
     public JTransparentButton() {
         super();
         changeToTransparent();
     }
 
-    /**
-     * @param arg0
-     */
     public JTransparentButton(Icon arg0) {
         super(arg0);
         changeToTransparent();
     }
 
-    /**
-     * @param arg0
-     */
     public JTransparentButton(String arg0) {
         super(arg0);
         changeToTransparent();
     }
 
-    /**
-     * @param arg0
-     */
     public JTransparentButton(Action arg0) {
         super(arg0);
         changeToTransparent();
     }
 
-    /**
-     * @param arg0
-     * @param arg1
-     */
     public JTransparentButton(String arg0, Icon arg1) {
         super(arg0, arg1);
         changeToTransparent();

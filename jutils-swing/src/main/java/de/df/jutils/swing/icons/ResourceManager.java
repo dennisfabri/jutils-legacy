@@ -18,10 +18,6 @@ public class ResourceManager {
 
     private ResourceBundle properties;
 
-    /**
-     *
-     * @param propertiesFile
-     */
     public ResourceManager(String propertiesFile) {
         int index = propertiesFile.lastIndexOf(File.separator);
         if (index < 0) {
@@ -34,9 +30,6 @@ public class ResourceManager {
 
     /**
      * Reads int from the properties file
-     * 
-     * @param key
-     * @return
      */
     public int readInteger(String key) {
         int val = 0;
@@ -61,9 +54,6 @@ public class ResourceManager {
 
     /**
      * Reads the string from the properties file
-     * 
-     * @param key
-     * @return
      */
     public String readString(String key) {
         return properties.getString(key);

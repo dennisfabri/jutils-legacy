@@ -26,9 +26,6 @@ public class HeaderFooterPrintable implements Printable {
     public static final int CENTER = 1;
     public static final int RIGHT = 2;
 
-    /**
-     * 
-     */
     public HeaderFooterPrintable(Printable main, MessageFormat header, MessageFormat footer, Font font) {
         if (main == null) {
             throw new NullPointerException();

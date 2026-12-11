@@ -36,10 +36,6 @@ public class SimpleTableModel extends DefaultTableModel {
         removeColumn(getColumnCount() - 1);
     }
 
-    /**
-     * @param arg0
-     * @param arg1
-     */
     public SimpleTableModel(Object[][] arg0, Object[] arg1) {
         super(arg0, arg1);
     }

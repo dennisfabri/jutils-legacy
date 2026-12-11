@@ -48,63 +48,37 @@ public class JPrintTable extends JTable {
         return evencolor;
     }
 
-    /**
-     */
     public JPrintTable() {
         super();
         init();
     }
 
-    /**
-     * @param numRows
-     * @param numColumns
-     */
     public JPrintTable(int numRows, int numColumns) {
         super(numRows, numColumns);
         init();
     }
 
-    /**
-     * @param rowData
-     * @param columnNames
-     */
     public JPrintTable(Object[][] rowData, Object[] columnNames) {
         super(rowData, columnNames);
         init();
     }
 
-    /**
-     * @param rowData
-     * @param columnNames
-     */
     @SuppressWarnings("rawtypes")
     public JPrintTable(Vector<? extends Vector> rowData, Vector<?> columnNames) {
         super(rowData, columnNames);
         init();
     }
 
-    /**
-     * @param dm
-     */
     public JPrintTable(TableModel dm) {
         super(dm);
         init();
     }
 
-    /**
-     * @param dm
-     * @param cm
-     */
     public JPrintTable(TableModel dm, TableColumnModel cm) {
         super(dm, cm);
         init();
     }
 
-    /**
-     * @param tm
-     * @param tcm
-     * @param lsm
-     */
     public JPrintTable(TableModel tm, TableColumnModel tcm, ListSelectionModel lsm) {
         super(tm, tcm, lsm);
         init();

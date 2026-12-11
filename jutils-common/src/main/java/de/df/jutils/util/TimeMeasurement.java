@@ -23,8 +23,6 @@ public class TimeMeasurement {
 
     /**
      * Starts the measuring of a new subtask. Increases the level of tasks.
-     * 
-     * @param task
      */
     public void start(String task) {
         println(task + "...");
@@ -59,8 +57,6 @@ public class TimeMeasurement {
     /**
      * Notifies that the current subtask has finished. Assumes that the next subtask
      * of the same level starts immediatly.
-     * 
-     * @param task
      */
     public void finish(String task) {
         double x = ((double) System.nanoTime() - nano[level]) / 1000000.0;
@@ -73,8 +69,6 @@ public class TimeMeasurement {
      * Notifies that that the task of the next higher level has finished. Reduces
      * the level of subtasks and assumes that the next subtast of the same level
      * starts immediatly.
-     * 
-     * @param task
      */
     public void quit(String task) {
         level--;

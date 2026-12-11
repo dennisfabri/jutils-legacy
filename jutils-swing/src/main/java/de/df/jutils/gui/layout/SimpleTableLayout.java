@@ -295,12 +295,6 @@ public class SimpleTableLayout implements LayoutManager, Serializable {
         }
     }
 
-    /**
-     * @param sp
-     * @param min
-     * @param max
-     * @return
-     */
     private int determineMinMaxWidthAndMaxHeight(LinkedList<Component>[] sp, int[] min, int[] max) {
         for (int x = 0; x < spalten; x++) {
             max[x] = 0;
@@ -337,11 +331,6 @@ public class SimpleTableLayout implements LayoutManager, Serializable {
         return height;
     }
 
-    /**
-     * @param target
-     * @param nmembers
-     * @return
-     */
     @SuppressWarnings({ "unchecked", "cast" })
     private LinkedList<Component>[] separateIntoColumns(Container target, int nmembers) {
         List<LinkedList<Component>> sp = new ArrayList<>(spalten);

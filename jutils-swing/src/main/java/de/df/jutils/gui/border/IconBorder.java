@@ -54,9 +54,6 @@ public class IconBorder extends AbstractBorder {
     /**
      * Reads the icon from the specified URL and creates an Icon Border from the
      * read Icon
-     * 
-     * @param imageURL
-     * @param originalBorder
      */
     public IconBorder(URL imageURL, Border originalBorder) {
         this(new ImageIcon(java.awt.Toolkit.getDefaultToolkit().createImage(imageURL)), originalBorder);

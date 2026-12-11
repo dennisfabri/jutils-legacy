@@ -77,9 +77,6 @@ public class ComponentListPrintable implements Printable {
         border = b;
     }
 
-    /**
-     * @param components
-     */
     private void init() {
         SimpleListBuilder slb = new SimpleListBuilder(1);
         Frame f = new Frame();
@@ -159,11 +156,6 @@ public class ComponentListPrintable implements Printable {
         }
     }
 
-    /**
-     * @param g
-     * @param pageFormat
-     * @param offset
-     */
     void printPage(Graphics g, PageFormat pageFormat, int offset) {
         // Without this the Component will not be printed
         JPanel panel = new JPanel(new GridLayout(amountY, 1, 0, gapY));

@@ -65,9 +65,6 @@ public class ComponentPackingPrintable implements Printable {
         maxGapY = y;
     }
 
-    /**
-     * @param components
-     */
     private void init() {
         for (Component component1 : components) {
             component1.addNotify();

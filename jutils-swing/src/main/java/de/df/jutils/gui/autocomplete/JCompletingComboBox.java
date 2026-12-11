@@ -58,25 +58,16 @@ public class JCompletingComboBox<T extends Object> extends JComboBox<T> {
         initialize();
     }
 
-    /**
-     * @param arg0
-     */
     public JCompletingComboBox(T[] arg0) {
         super(arg0);
         initialize();
     }
 
-    /**
-     * @param arg0
-     */
     public JCompletingComboBox(Vector<T> arg0) {
         super(arg0);
         initialize();
     }
 
-    /**
-     * @param arg0
-     */
     public JCompletingComboBox(ComboBoxModel<T> arg0) {
         super(arg0);
         initialize();

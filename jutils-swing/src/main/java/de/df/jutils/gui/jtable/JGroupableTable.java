@@ -10,9 +10,6 @@ public class JGroupableTable extends JTable {
     @Serial
     private static final long serialVersionUID = 3977296633635747637L;
 
-    /**
-     * 
-     */
     public JGroupableTable() {
         super();
         pack();

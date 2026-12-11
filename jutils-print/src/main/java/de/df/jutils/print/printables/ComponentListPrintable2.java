@@ -117,11 +117,6 @@ public class ComponentListPrintable2 implements Printable {
         }
     }
 
-    /**
-     * @param g
-     * @param pageFormat
-     * @param offset
-     */
     void printPage(Graphics g, PageFormat pageFormat) {
         Dimension pagesize = new Dimension((int) pageFormat.getImageableWidth(), (int) pageFormat.getImageableHeight());
 

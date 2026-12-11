@@ -183,9 +183,6 @@ public class JPanelContainer extends JComponent {
         return single;
     }
 
-    /**
-     * @param panelinfos
-     */
     private void addPanels(List<PanelInfo> panels) {
         Collections.sort(panels);
         ListIterator<PanelInfo> li = panels.listIterator();

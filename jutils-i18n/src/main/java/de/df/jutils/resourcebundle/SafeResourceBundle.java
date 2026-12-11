@@ -42,9 +42,6 @@ public final class SafeResourceBundle extends ResourceBundle {
         super.setParent(parentBundle);
     }
 
-    /**
-     * @return
-     */
     public ResourceBundle getParent() {
         return parentBundle;
     }

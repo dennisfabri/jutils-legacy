@@ -13,9 +13,6 @@ import java.io.Serializable;
 
 public class CenterLayout implements LayoutManager, Serializable {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 3546358444190937657L;
 
     /**

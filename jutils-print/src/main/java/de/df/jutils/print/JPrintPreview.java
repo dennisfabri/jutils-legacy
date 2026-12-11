@@ -157,10 +157,6 @@ class JPrintPreview extends JInfiniteProgressFrame {
         PrintQueue.getInstance().addPrintCallback(printcallback);
     }
 
-    /**
-     * @param parent
-     * @param p
-     */
     private void init(Window c) {
         parent = c;
         if (parent != null) {
@@ -439,9 +435,6 @@ class JPrintPreview extends JInfiniteProgressFrame {
         }
     }
 
-    /**
-     * @param p
-     */
     private class PrintableToImages extends Thread {
 
         private Printable printer;

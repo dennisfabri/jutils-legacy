@@ -153,12 +153,6 @@ public class ListLayout implements LayoutManager, Serializable {
         }
     }
 
-    /**
-     * @param sp
-     * @param min
-     * @param max
-     * @return
-     */
     private Dimension determineMinMaxWidthAndMaxHeight(Container target) {
         synchronized (target.getTreeLock()) {
             Dimension dim = new Dimension(0, 0);
