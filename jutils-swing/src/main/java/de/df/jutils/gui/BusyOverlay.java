@@ -141,7 +141,7 @@ final class BusyOverlay extends JComponent {
 
     private Font font() {
         Font base = getFont() != null ? getFont() : UIManager.getFont("Label.font");
-        return base.deriveFont(base.getSize2D() + 2f);
+        return base.deriveFont(base.getSize2D() + 1f);
     }
 
     private static Color uiColor(String key, Color fallback) {
