@@ -12,9 +12,6 @@ import javax.swing.table.JTableHeader;
 
 public class PrintHeaderRenderer extends DefaultTableCellRenderer {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3978993167141778745L;
 
     private final Color background;

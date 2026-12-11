@@ -28,9 +28,6 @@ public class ResourceManager {
                 ResourceManager.class.getClassLoader());
     }
 
-    /**
-     * Reads int from the properties file
-     */
     public int readInteger(String key) {
         int val = 0;
         try {
@@ -52,9 +49,6 @@ public class ResourceManager {
         return val;
     }
 
-    /**
-     * Reads the string from the properties file
-     */
     public String readString(String key) {
         return properties.getString(key);
     }

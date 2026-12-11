@@ -26,35 +26,17 @@ public class IconBorder extends AbstractBorder {
 
     private static final long serialVersionUID = -4478916266780178839L;
 
-    /**
-     * icon to draw
-     */
     private ImageIcon icon;
 
     private Image smallImage;
 
-    /**
-     * The actual border of the component. Draws any component decorations you may
-     * have and then adds the icon
-     */
     private Border originalBorder;
 
-    /**
-     * Creates an Icon Border with the specified icon
-     * 
-     * @param icon           icon to draw
-     * @param originalBorder The actual border of the component. Draws any component
-     *                       decorations you may have and then adds the icon
-     */
     public IconBorder(ImageIcon icon, Border originalBorder) {
         this.icon = icon;
         this.originalBorder = originalBorder != null ? originalBorder : new EmptyBorder(0, 0, 0, 0);
     }
 
-    /**
-     * Reads the icon from the specified URL and creates an Icon Border from the
-     * read Icon
-     */
     public IconBorder(URL imageURL, Border originalBorder) {
         this(new ImageIcon(java.awt.Toolkit.getDefaultToolkit().createImage(imageURL)), originalBorder);
     }
@@ -80,19 +62,11 @@ public class IconBorder extends AbstractBorder {
         }
     }
 
-    /**
-     * Returns the insets of the border.
-     * 
-     * @param c the component for which this border insets value applies
-     */
     @Override
     public Insets getBorderInsets(Component c) {
         return originalBorder.getBorderInsets(c);
     }
 
-    /**
-     * Returns whether or not the border is opaque.
-     */
     @Override
     public boolean isBorderOpaque() {
         return false;

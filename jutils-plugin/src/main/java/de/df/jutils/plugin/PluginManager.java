@@ -291,11 +291,8 @@ public class PluginManager implements IPluginManager {
     private final LinkedList<UpdateEvent> events = new LinkedList<>();
 
     /**
-     * This method is more compilicated as it seems, but we have to make sure, that
-     * all events are processed and we do not get into a recursion. These are mainly
-     * swing-thread issues that we have to deal with.
-     * 
-     * @param due Update event
+     * More complicated than it seems: every event must be processed without running into a recursion. These are
+     * mainly issues of the Swing thread.
      */
     private void sendDataUpdateEventInternal(UpdateEvent due) {
         if (due == null) {

@@ -6,9 +6,6 @@ import javax.swing.table.DefaultTableModel;
 
 public class SimpleTableModel extends DefaultTableModel {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3256727260227908406L;
 
     @Override

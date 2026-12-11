@@ -13,9 +13,6 @@ import com.jgoodies.forms.layout.FormLayout;
 
 public class JLabelSeparator extends JPanel {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3762530101090662449L;
 
     private final JLabel label;

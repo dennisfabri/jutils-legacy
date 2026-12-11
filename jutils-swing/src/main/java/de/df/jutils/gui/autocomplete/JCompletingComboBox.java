@@ -41,9 +41,6 @@ public class JCompletingComboBox<T extends Object> extends JComboBox<T> {
         }
     }
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3257005466784445492L;
 
     private boolean required;

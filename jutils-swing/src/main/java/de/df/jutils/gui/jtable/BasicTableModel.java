@@ -2,9 +2,6 @@ package de.df.jutils.gui.jtable;
 
 public class BasicTableModel extends SimpleTableModel {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3760562001079775794L;
 
     private Class<?>[] types;

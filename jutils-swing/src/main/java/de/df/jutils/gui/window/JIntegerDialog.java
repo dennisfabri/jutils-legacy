@@ -20,9 +20,6 @@ import de.df.jutils.gui.JIntegerField;
 
 public final class JIntegerDialog extends JDialog {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3978985466349237809L;
     public static final int RET_CANCEL = 0;
     public static final int RET_OK = 1;

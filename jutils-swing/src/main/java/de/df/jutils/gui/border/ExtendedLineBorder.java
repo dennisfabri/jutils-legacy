@@ -10,9 +10,6 @@ import javax.swing.border.AbstractBorder;
 
 public final class ExtendedLineBorder extends AbstractBorder {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3256438127291086130L;
 
     private int top = 1;

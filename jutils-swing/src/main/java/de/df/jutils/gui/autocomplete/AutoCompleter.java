@@ -23,8 +23,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
 
 /**
- * @email santhosh@in.fiorano.com
- * @link http://jroller.com/page/santhosh/20050620#file_path_autocompletion
+ * Based on code by Santhosh Kumar: http://jroller.com/page/santhosh/20050620#file_path_autocompletion
  */
 abstract class AutoCompleter {
 
@@ -117,10 +116,6 @@ abstract class AutoCompleter {
         }
     }
 
-    /**
-     * Selects the next item in the list. It won't change the selection if the
-     * currently selected item is already the last item.
-     */
     protected void selectNextPossibleValue() {
         int si = list.getSelectedIndex();
 
@@ -130,10 +125,6 @@ abstract class AutoCompleter {
         }
     }
 
-    /**
-     * Selects the previous item in the list. It won't change the selection if the
-     * currently selected item is already the first item.
-     */
     protected void selectPreviousPossibleValue() {
         int si = list.getSelectedIndex();
 

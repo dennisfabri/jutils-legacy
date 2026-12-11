@@ -13,9 +13,6 @@ import com.jgoodies.forms.layout.FormLayout;
 
 public final class JTimeField extends javax.swing.JPanel {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3257282517894771768L;
 
     public static final int MAX_TIME = 9996000;
@@ -32,7 +29,6 @@ public final class JTimeField extends javax.swing.JPanel {
     private int value;
     private Insets insets = new Insets(2, 2, 2, 2);
 
-    /** Creates new form JTimeField */
     public JTimeField(final JIntegerField jnf) {
         source = jnf;
         meinInit();

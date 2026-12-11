@@ -38,9 +38,6 @@ import de.df.jutils.gui.util.WindowUtils;
 
 public class JPFrame extends JGlassFrame {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     @Serial
     private static final long serialVersionUID = 3258125869083210547L;
 

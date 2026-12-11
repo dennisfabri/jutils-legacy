@@ -10,9 +10,6 @@ import javax.swing.JSpinner;
 
 public final class JIntSpinner extends javax.swing.JSpinner {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 4049635689765287987L;
 
     public static final int NO_MIN = Integer.MIN_VALUE;
@@ -108,7 +105,6 @@ public final class JIntSpinner extends javax.swing.JSpinner {
         private int current;
         private int increment = 1;
 
-        /** Creates new IntSpinnerModel */
         public IntSpinnerModel(final int ismmin, final int ismmax, final int increment) {
             min = ismmin;
             max = ismmin;

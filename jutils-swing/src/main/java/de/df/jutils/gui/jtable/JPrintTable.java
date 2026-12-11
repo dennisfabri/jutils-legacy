@@ -18,9 +18,6 @@ import de.df.jutils.gui.util.EDTUtils;
 
 public class JPrintTable extends JTable {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3832617391833299257L;
 
     private static int value = 230;

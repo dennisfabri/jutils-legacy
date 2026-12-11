@@ -61,9 +61,6 @@ import de.df.jutils.util.Feedback;
 
 class JPrintPreview extends JInfiniteProgressFrame {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3258129163256084278L;
 
     private static final int IMAGE_TYPE = BufferedImage.TYPE_BYTE_GRAY;

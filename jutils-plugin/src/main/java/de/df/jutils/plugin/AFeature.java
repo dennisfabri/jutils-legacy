@@ -17,16 +17,10 @@ public abstract class AFeature implements IFeature {
         this.controller = plugincontroller;
     }
 
-    /**
-     * @return Returns the controller.
-     */
     protected IPluginManager getController() {
         return controller;
     }
 
-    /**
-     * @return Returns the uid.
-     */
     protected String getUid() {
         return uid;
     }

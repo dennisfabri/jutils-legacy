@@ -19,8 +19,6 @@ class XMLTag {
 
     private final Object daten;
 
-    /** Creates a new instance of Tag */
-
     public XMLTag(int id, Object o) {
         if ((id < 1) || (id > TAG_MAX)) {
             id = 0;
@@ -34,16 +32,10 @@ class XMLTag {
         return "" + NAMEN[tagID] + ": " + getDetailedInfo(daten);
     }
 
-    /**
-     * @return Returns the daten.
-     */
     public Object getDaten() {
         return daten;
     }
 
-    /**
-     * @return Returns the tagID.
-     */
     public int getTagID() {
         return tagID;
     }

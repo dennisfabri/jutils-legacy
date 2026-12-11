@@ -14,9 +14,6 @@ import java.awt.geom.AffineTransform;
 
 public final class ProgressSplashWindow extends Dialog {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3834593201360154935L;
 
     public static final String[] DOTS = new String[] { " .", " ..", " ..." };
@@ -31,14 +28,6 @@ public final class ProgressSplashWindow extends Dialog {
     private int number;
     private boolean autoclose = true;
 
-    /**
-     * @param icon       mainimage
-     * @param foreground foregroundcolor
-     * @param background backgroundcolor
-     * @param steps      count of statusmessages
-     * @param autoclose  close if steps has been reached
-     * @throws java.awt.HeadlessException see JDialog
-     */
     public ProgressSplashWindow(final Image bufferedImage, final int steps, boolean autoclose) {
         super(new Frame());
         setUndecorated(true);
@@ -93,9 +82,6 @@ public final class ProgressSplashWindow extends Dialog {
         textLabel.setForeground(c);
     }
 
-    /**
-     * @param status statusinformation
-     */
     public void setStatus(final String newStatus) {
         setVisible(true);
         statusText = newStatus;

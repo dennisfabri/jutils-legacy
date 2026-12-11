@@ -93,7 +93,6 @@ public final class PageSetup {
         defaultPageFormat = pras;
     }
 
-    /** Creates new jPageSetup */
     private PageSetup() {
         // never used
     }

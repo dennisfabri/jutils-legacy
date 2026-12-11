@@ -15,9 +15,6 @@ import de.df.jutils.swing.icons.Icons;
 
 public class JWarningTextField extends JTextField {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3906081243996173875L;
 
     public static final int EMPTY_FIELD = -1;

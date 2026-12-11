@@ -13,9 +13,6 @@ import de.df.jutils.gui.util.GraphicsUtils;
 
 public final class ShadowBorder extends AbstractBorder {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 4050768182447256377L;
     private final int size;
 

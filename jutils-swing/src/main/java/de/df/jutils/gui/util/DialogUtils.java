@@ -18,9 +18,6 @@ import de.df.jutils.gui.window.JIntegerDialog;
 import de.df.jutils.gui.window.JTextDialog;
 import de.df.jutils.i18n.util.JUtilsI18n;
 
-/**
- * Zeigt Java-Standard-Dialoge mit vereinfachter Syntax an.
- */
 public final class DialogUtils {
 
     private DialogUtils() {

@@ -102,11 +102,7 @@ public final class GraphicsUtils {
     }
 
     /**
-     * Based on code from Jon Lipskys Weblog
-     * 
-     * @url http://blog.elevenworks.com/?p=2 @param g2 @param x @param y @param
-     *      width @param height @param text @param foreground @param gstart @param
-     *      gend
+     * Based on code from Jon Lipsky's weblog: http://blog.elevenworks.com/?p=2
      */
     private static Color paintAquaGradient(Graphics2D g2, int x, int y, int width, int height, Color start, Color end) {
         if ((width <= 0) || (height <= 0)) {
@@ -160,11 +156,7 @@ public final class GraphicsUtils {
     }
 
     /**
-     * Based on code from Jon Lipskys Weblog
-     * 
-     * @url http://blog.elevenworks.com/?p=2 @param g2 @param x @param y @param
-     *      width @param height @param text @param foreground @param gstart @param
-     *      gend
+     * Based on code from Jon Lipsky's weblog: http://blog.elevenworks.com/?p=2
      */
     public static Color paintOceanGradient(Graphics2D g2, int x, int y, int width, int height, Color start, Color end) {
         if ((width <= 0) || (height <= 0)) {

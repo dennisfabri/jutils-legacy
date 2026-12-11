@@ -9,9 +9,6 @@ import javax.swing.border.AbstractBorder;
 
 public final class InsetsBorder extends AbstractBorder {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
     private static final long serialVersionUID = 3258413949668898869L;
     private int top = 1;
     private int left = 1;

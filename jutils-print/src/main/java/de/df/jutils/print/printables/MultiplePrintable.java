@@ -14,21 +14,9 @@ import de.df.jutils.gui.util.EDTUtils;
 
 public class MultiplePrintable implements Printable {
 
-    /**
-     * Holds the number of the last page given by print
-     */
     private int lastPage = -1;
-    /**
-     * Holds the pageIndex which was 0 of the current printable
-     */
     private int lastZeroPage = -1;
-    /**
-     * Stores all printables that may be used
-     */
     private LinkedList<Printable> printables = new LinkedList<>();
-    /**
-     * Holds the pointer to the currently used printable
-     */
     private ListIterator<Printable> iterator = printables.listIterator();
     private Printable printable;
 

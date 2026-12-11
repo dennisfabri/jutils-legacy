@@ -95,9 +95,6 @@ public class JProgressDialog extends JDialog {
         }
     }
 
-    /**
-     * @return Returns the finished.
-     */
     public boolean isFinished() {
         return finished;
     }

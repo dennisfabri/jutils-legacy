@@ -21,26 +21,17 @@ public class TimeMeasurement {
         update();
     }
 
-    /**
-     * Starts the measuring of a new subtask. Increases the level of tasks.
-     */
     public void start(String task) {
         println(task + "...");
         start();
     }
 
-    /**
-     * Starts the measuring of a new subtask. Increases the level of tasks.
-     */
     private void start() {
         update();
         level++;
         update();
     }
 
-    /**
-     * Updates the current time
-     */
     private void update() {
         if (level >= 0) {
             ensureLevel();
