@@ -1,19 +1,11 @@
 package de.df.jutils.gui.util;
 
 
-import java.awt.Dimension;
 import java.awt.Window;
 
 import javax.swing.JFrame;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-import javax.swing.UIManager;
 
-import org.oxbow.swingbits.dialog.task.TaskDialog;
-import org.oxbow.swingbits.dialog.task.TaskDialog.StandardCommand;
-import org.oxbow.swingbits.dialog.task.TaskDialogs;
-import org.oxbow.swingbits.util.Strings;
-
+import de.df.jutils.gui.dialog.TaskDialogs;
 import de.df.jutils.gui.window.JIntegerDialog;
 import de.df.jutils.gui.window.JTextDialog;
 import de.df.jutils.i18n.util.JUtilsI18n;
@@ -47,7 +39,7 @@ public final class DialogUtils {
     }
 
     public static boolean askAndWarn(final Window parent, final String question, final String note) {
-        return TaskDialogs.isConfirmed(parent, question, note != null ? note : "");
+        return TaskDialogs.confirm(parent, question, note != null ? note : "");
     }
 
     public static boolean askAndWarn(final Window parent, final String title, final String question,
@@ -81,31 +73,7 @@ public final class DialogUtils {
 
     public static void showException(final Window parent, final String title, final String meldung, final String note,
             Exception ex) {
-        TaskDialog dlg = new TaskDialog(parent, title == null ? TaskDialog.makeKey("Exception") : title);
-
-        String msg = ex.getMessage();
-        String className = ex.getClass().getName();
-        boolean noMessage = Strings.isEmpty(msg);
-
-        dlg.setInstruction(noMessage ? className : msg);
-        dlg.setText(noMessage ? "" : className);
-
-        dlg.setIcon(TaskDialog.StandardIcon.ERROR);
-        dlg.setCommands(StandardCommand.CANCEL.derive(TaskDialog.makeKey("Close")));
-
-        JTextArea text = new JTextArea();
-        text.setEditable(false);
-        text.setFont(UIManager.getFont("Label.font"));
-        text.setText(Strings.stackStraceAsString(ex));
-        text.setCaretPosition(0);
-
-        JScrollPane scroller = new JScrollPane(text);
-        scroller.setPreferredSize(new Dimension(400, 200));
-        dlg.getDetails().setExpandableComponent(scroller);
-        dlg.getDetails().setExpanded(noMessage);
-
-        dlg.setResizable(true);
-        dlg.setVisible(true);
+        TaskDialogs.showException(parent, title, ex);
     }
 
     public static int askForNumber(JFrame parent, String question, String note, int min, int max) {
