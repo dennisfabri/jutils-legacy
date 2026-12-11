@@ -8,12 +8,11 @@ import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.datatransfer.Transferable;
 import java.util.Map;
-import java.util.Timer;
-import java.util.TimerTask;
 import java.util.TreeMap;
 
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
+import javax.swing.Timer;
 
 /**
  * This decorator completely over-paints the target JList, optionally painting a
@@ -27,7 +26,6 @@ abstract class ADropSmoother<T> extends AbstractComponentDecorator {
      * Changed by Dennis Fabri: Rate doubled
      */
     private static final int INTERVAL = 1000 / 24 / 2;
-    private Timer timer = new Timer(true);
 
     /** Simple decorator to provide the ghosted drag image. */
     private final class GhostedDragImage extends AbstractComponentDecorator {
@@ -75,18 +73,6 @@ abstract class ADropSmoother<T> extends AbstractComponentDecorator {
         }
     }
 
-    final class Counter extends TimerTask {
-        @Override
-        public void run() {
-            synchronized (ADropSmoother.this) {
-                if (reposition()) {
-                    repaint();
-                }
-            }
-        }
-    }
-
-    private Counter counter;
     /** Index of insertion point. */
     private int insertionIndex = -1;
     /** Index of object being dragged, if any. */
@@ -100,8 +86,12 @@ abstract class ADropSmoother<T> extends AbstractComponentDecorator {
     protected ADropSmoother(final JList<T> list) {
         super(list);
         this.list = list;
-        counter = new Counter();
-        timer.schedule(counter, INTERVAL, INTERVAL);
+        Timer timer = new Timer(INTERVAL, e -> {
+            if (reposition()) {
+                repaint();
+            }
+        });
+        timer.start();
     }
 
     protected abstract void move(int fromIndex, int toIndex, int amount);
