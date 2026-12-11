@@ -1,6 +1,5 @@
 package de.df.jutils.print;
 
-import java.awt.Component;
 import java.awt.Font;
 import java.awt.print.Printable;
 import java.text.MessageFormat;
@@ -11,6 +10,7 @@ import javax.swing.table.TableModel;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.util.EDTUtils;
+import de.df.jutils.print.blocks.PrintBlock;
 import de.df.jutils.print.printables.ExtendedHeaderFooterPrintable;
 import de.df.jutils.print.printables.HeaderFooterPrintable;
 import de.df.jutils.print.printables.JTablePrintable;
@@ -44,11 +44,11 @@ public final class PrintUtils {
         return mp;
     }
 
-    public static Printable getPrintable(JTable table, Component title, int optimize, boolean shrink, boolean enlarge,
+    public static Printable getPrintable(JTable table, PrintBlock title, int optimize, boolean shrink, boolean enlarge,
             Font font) {
         GetPrintable gp = new GetPrintable(table, null, optimize, shrink, enlarge, font);
         EDTUtils.executeOnEDT(gp);
-        return new ExtendedHeaderFooterPrintable(gp.printable, title, null, PrintManager.getFont());
+        return new ExtendedHeaderFooterPrintable(gp.printable, title, null);
     }
 
     public static Printable getPrintable(JTable table, String title, int optimize, boolean shrink, boolean enlarge,
@@ -58,7 +58,7 @@ public final class PrintUtils {
         return gp.printable;
     }
 
-    public static Printable getPrintable(JTable[] tm, Component[] title, int optimize, boolean shrink, boolean enlarge,
+    public static Printable getPrintable(JTable[] tm, PrintBlock[] title, int optimize, boolean shrink, boolean enlarge,
             Font font) {
         MultiplePrintable mp = new MultiplePrintable();
         for (int x = 0; x < tm.length; x++) {

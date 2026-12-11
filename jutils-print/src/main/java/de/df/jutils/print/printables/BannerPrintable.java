@@ -6,9 +6,7 @@ import java.awt.print.PageFormat;
 import java.awt.print.Printable;
 import java.awt.print.PrinterException;
 
-import javax.swing.SwingConstants;
-
-import de.df.jutils.print.PrintManager;
+import de.df.jutils.print.blocks.ImageBlock;
 
 public class BannerPrintable implements Printable {
 
@@ -17,7 +15,7 @@ public class BannerPrintable implements Printable {
     private BufferedImage iltop;
     private BufferedImage ilbottom;
 
-    private ImageHeaderFooterPrintable ehfp;
+    private ExtendedHeaderFooterPrintable ehfp;
     private PageFormat pageformat;
 
     private Printable inner;
@@ -44,8 +42,8 @@ public class BannerPrintable implements Printable {
         }
 
         if ((ehfp == null) || (!pageformat.equals(pf))) {
-            ehfp = new ImageHeaderFooterPrintable(inner, top, bottom, SwingConstants.CENTER, SwingConstants.CENTER,
-                    PrintManager.getFont());
+            ehfp = new ExtendedHeaderFooterPrintable(inner, top == null ? null : new ImageBlock(top),
+                    bottom == null ? null : new ImageBlock(bottom));
             pageformat = pf;
         }
 
