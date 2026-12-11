@@ -67,6 +67,25 @@ public final class ColorUtils {
         return Color.WHITE;
     }
 
+    /**
+     * Black or white, whichever has the higher WCAG contrast ratio against the given background.
+     */
+    public static Color readableTextColor(Color background) {
+        double luminance = relativeLuminance(background);
+        double contrastWithBlack = (luminance + 0.05) / 0.05;
+        double contrastWithWhite = 1.05 / (luminance + 0.05);
+        return contrastWithBlack >= contrastWithWhite ? Color.BLACK : Color.WHITE;
+    }
+
+    private static double relativeLuminance(Color color) {
+        return 0.2126 * linear(color.getRed()) + 0.7152 * linear(color.getGreen()) + 0.0722 * linear(color.getBlue());
+    }
+
+    private static double linear(int channel) {
+        double c = channel / 255.0;
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+
     private static double rx = 0.7;
     private static double gx = 1.0;
     private static double bx = 0.4;
