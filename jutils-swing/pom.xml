@@ -16,10 +16,6 @@
             <artifactId>jgoodies-forms</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.pushing-pixels</groupId>
-            <artifactId>radiance-substance</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.lisasp.legacy</groupId>
             <artifactId>l2fprod-common-tasks</artifactId>
         </dependency>
