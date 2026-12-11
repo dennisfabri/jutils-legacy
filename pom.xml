@@ -26,7 +26,6 @@
         <l2fprod.version>7.4.0-SNAPSHOT</l2fprod.version>
         <filechooser.version>1.0.0-SNAPSHOT</filechooser.version>
         <uistate.version>0.6.0-SNAPSHOT</uistate.version>
-        <swingfx.version>1.0.0-SNAPSHOT</swingfx.version>
         <flatlaf.version>3.7.2</flatlaf.version>
         <jSystemThemeDetector.version>3.9</jSystemThemeDetector.version>
 
@@ -131,11 +130,6 @@
                 <groupId>org.lisasp.legacy</groupId>
                 <artifactId>uistate</artifactId>
                 <version>${uistate.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>net.java.swingfx</groupId>
-                <artifactId>swingfx</artifactId>
-                <version>${swingfx.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.commons</groupId>
