@@ -2,7 +2,6 @@ package de.df.jutils.plugin;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.Frame;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.event.WindowAdapter;
@@ -152,7 +151,7 @@ public class JPFrame extends JGlassFrame {
         // pack
         WindowUtils.setSize(this, 1000, 700);
         WindowUtils.center(this);
-        setExtendedState(Frame.MAXIMIZED_BOTH);
+        WindowUtils.maximize(this);
 
         panelcontainer.resetSplitPane();
     }

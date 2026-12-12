@@ -13,8 +13,11 @@ import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.KeyStroke;
+import javax.swing.Timer;
 
 public final class WindowUtils {
+
+    private static final String X11_TOOLKIT = "sun.awt.X11.XToolkit";
 
     private WindowUtils() {
         // Hide
@@ -157,5 +160,59 @@ public final class WindowUtils {
 
     public static void maximize(Frame f) {
         f.setExtendedState(Frame.MAXIMIZED_BOTH);
+        if (X11_TOOLKIT.equals(Toolkit.getDefaultToolkit().getClass().getName())) {
+            f.addWindowListener(new MaximizedLocationRefresher(f));
+        }
+    }
+
+    /**
+     * Makes AWT read the location of a maximized frame again whenever its insets change shortly after opening. On X11
+     * the window manager may report the location before the real insets. AWT then calculates the location with guessed
+     * insets and, for maximized frames only, does not correct it later: popups open at an offset and mouse events
+     * miss the component under the pointer, so menus close when the button is released.
+     */
+    private static final class MaximizedLocationRefresher extends WindowAdapter {
+
+        private static final int INTERVAL_MILLIS = 100;
+        private static final int CHECKS = 30;
+
+        private final Frame frame;
+        private Insets knownInsets;
+        private int remainingChecks = CHECKS;
+
+        private MaximizedLocationRefresher(Frame frame) {
+            this.frame = frame;
+        }
+
+        @Override
+        public void windowOpened(WindowEvent e) {
+            frame.removeWindowListener(this);
+            new Timer(INTERVAL_MILLIS, this::check).start();
+        }
+
+        private void check(ActionEvent e) {
+            Insets insets = frame.getInsets();
+            if (isMaximized() && !insets.equals(knownInsets)) {
+                knownInsets = insets;
+                refreshLocation();
+            }
+            remainingChecks--;
+            if (remainingChecks == 0 || !frame.isDisplayable()) {
+                ((Timer) e.getSource()).stop();
+            }
+        }
+
+        private boolean isMaximized() {
+            return (frame.getExtendedState() & Frame.MAXIMIZED_BOTH) == Frame.MAXIMIZED_BOTH;
+        }
+
+        /**
+         * The window manager refuses to move a maximized frame, but answers each request with the actual location.
+         */
+        private void refreshLocation() {
+            Point location = frame.getLocation();
+            frame.setLocation(location.x, location.y + 1);
+            frame.setLocation(location);
+        }
     }
 }
