@@ -87,7 +87,6 @@ public class ComponentPagePrintable implements Printable {
 
         component.addNotify();
         component.setSize(d);
-        // component.doLayout();
         component.validate();
         return scale;
     }

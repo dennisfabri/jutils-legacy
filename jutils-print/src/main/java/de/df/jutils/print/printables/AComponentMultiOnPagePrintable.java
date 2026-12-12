@@ -79,7 +79,6 @@ public abstract class AComponentMultiOnPagePrintable implements Printable {
         }
 
         JPanel page = new JPanel(layout);
-        // JPanel page = new FormDebugPanel(layout);
         page.setBackground(Color.BLACK);
         page.setForeground(Color.WHITE);
 

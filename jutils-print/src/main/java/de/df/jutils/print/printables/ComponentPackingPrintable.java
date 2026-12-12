@@ -148,9 +148,7 @@ public class ComponentPackingPrintable implements Printable {
     }
 
     private void printPage(int offset, Dimension size, Graphics2D g2d) {
-        // Without this the Component will not be printed
         JPanel panel = new JPanel(new GridLayout(amountY, amountX, gapX, gapY));
-        // panel.setBorder(new EmptyBorder(gapY, gapX, gapY, gapX));
         panel.setBackground(Color.WHITE);
         panel.setForeground(Color.BLACK);
 
