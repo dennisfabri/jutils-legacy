@@ -38,39 +38,11 @@ public abstract class AComponentMultiOnPagePrintable implements Printable {
         }
     }
 
-    private static JPanel getWhitePanel() {
-        return EDTUtils.executeOnEDTwithReturn(AComponentMultiOnPagePrintable::getWhitePanelI);
-    }
-
     protected static JPanel getWhitePanelI() {
         JPanel p = new JPanel();
         p.setOpaque(true);
         p.setBackground(Color.WHITE);
         return p;
-    }
-
-    private JPanel createPage(PageFormat pf) {
-        return EDTUtils.executeOnEDTwithReturn(() -> createPageI(pf));
-    }
-
-    private static final class AddingRunnable implements Runnable {
-
-        private final JPanel page;
-        private final JComponent p;
-        private final int posx;
-        private final int posy;
-
-        public AddingRunnable(JPanel page, JComponent p, int posx, int posy) {
-            this.page = page;
-            this.p = p;
-            this.posx = posx;
-            this.posy = posy;
-        }
-
-        @Override
-        public void run() {
-            page.add(p, CC.xy(posx, posy));
-        }
     }
 
     JPanel createPageI(PageFormat pf) {
@@ -143,32 +115,30 @@ public abstract class AComponentMultiOnPagePrintable implements Printable {
 
     public abstract boolean pageExists(int page);
 
-    private static void add(JPanel page, JComponent p, int posx, int posy) {
-        EDTUtils.executeOnEDT(new AddingRunnable(page, p, posx, posy));
-    }
-
     @Override
     public int print(Graphics g, PageFormat pf, int index) throws PrinterException {
         if (!pageExists(index)) {
             return NO_SUCH_PAGE;
         }
 
-        JPanel page = createPage(pf);
+        JPanel page = EDTUtils.executeOnEDTwithReturn(() -> assemblePage(pf, index));
+        ComponentPagePrintable.printComponent(page, g, pf);
+        EDTUtils.executeOnEDT(page::removeAll);
+        return PAGE_EXISTS;
+    }
 
+    private JPanel assemblePage(PageFormat pf, int index) {
+        JPanel page = createPageI(pf);
         int amount = getPagesPerPage();
         for (int x = 0; x < amount; x++) {
             JComponent p = getPanel(index, x);
             if (p == null) {
-                p = getWhitePanel();
+                p = getWhitePanelI();
             }
             int posx = 1 + (x % 2 > 0 ? 4 : 0);
             int posy = 1 + (x / 2 > 0 ? 4 : 0);
-
-            add(page, p, posx, posy);
+            page.add(p, CC.xy(posx, posy));
         }
-        ComponentPagePrintable.printComponent(page, g, pf);
-        page.removeAll();
-        page = null;
-        return PAGE_EXISTS;
+        return page;
     }
 }

@@ -57,7 +57,7 @@ public class ComponentPackingPrintable implements Printable {
         this.border = border;
         this.components = components;
         setMaxGap(mGapX, mGapY);
-        init();
+        EDTUtils.executeOnEDT(this::init);
     }
 
     public void setMaxGap(int x, int y) {
@@ -136,6 +136,18 @@ public class ComponentPackingPrintable implements Printable {
             return NO_SUCH_PAGE;
         }
 
+        Dimension size = new Dimension((int) pageFormat.getImageableWidth(), (int) pageFormat.getImageableHeight());
+        Graphics2D g2d = (Graphics2D) g.create();
+        g2d.translate(pageFormat.getImageableX(), pageFormat.getImageableY());
+        g2d.setClip(0, 0, size.width, size.height);
+
+        EDTUtils.executeOnEDT(() -> printPage(offset, size, g2d));
+        EDTUtils.sleep();
+
+        return PAGE_EXISTS;
+    }
+
+    private void printPage(int offset, Dimension size, Graphics2D g2d) {
         // Without this the Component will not be printed
         JPanel panel = new JPanel(new GridLayout(amountY, amountX, gapX, gapY));
         // panel.setBorder(new EmptyBorder(gapY, gapX, gapY, gapX));
@@ -167,25 +179,18 @@ public class ComponentPackingPrintable implements Printable {
             }
         }
 
-        Dimension size = new Dimension((int) pageFormat.getImageableWidth(), (int) pageFormat.getImageableHeight());
         panel.setSize(size);
         panel.setMaximumSize(size);
         panel.setPreferredSize(size);
         panel.setMinimumSize(size);
-
-        Graphics2D g2d = (Graphics2D) g.create();
-        g2d.translate(pageFormat.getImageableX(), pageFormat.getImageableY());
-        g2d.setClip(0, 0, size.width, size.height);
 
         panel.addNotify();
         panel.setPreferredSize(panel.getPreferredSize());
         panel.validate();
 
         disableDoubleBuffering(panel);
-        EDTUtils.print(panel, g2d);
+        panel.print(g2d);
         enableDoubleBuffering(panel);
-
-        return PAGE_EXISTS;
     }
 
     private static void disableDoubleBuffering(Component c) {
