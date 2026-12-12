@@ -5,6 +5,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -160,9 +161,19 @@ public final class WindowUtils {
 
     public static void maximize(Frame f) {
         f.setExtendedState(Frame.MAXIMIZED_BOTH);
-        if (X11_TOOLKIT.equals(Toolkit.getDefaultToolkit().getClass().getName())) {
-            f.addWindowListener(new MaximizedLocationRefresher(f));
+        refreshLocationWhenMaximized(f);
+    }
+
+    static void refreshLocationWhenMaximized(Frame f) {
+        if (!X11_TOOLKIT.equals(Toolkit.getDefaultToolkit().getClass().getName())) {
+            return;
         }
+        for (WindowListener listener : f.getWindowListeners()) {
+            if (listener instanceof MaximizedLocationRefresher) {
+                return;
+            }
+        }
+        f.addWindowListener(new MaximizedLocationRefresher(f));
     }
 
     /**
@@ -192,9 +203,13 @@ public final class WindowUtils {
 
         private void check(ActionEvent e) {
             Insets insets = frame.getInsets();
-            if (isMaximized() && !insets.equals(knownInsets)) {
-                knownInsets = insets;
-                refreshLocation();
+            if (isMaximized() && frame.isShowing()) {
+                if (!insets.equals(knownInsets)) {
+                    knownInsets = insets;
+                    requestLocation();
+                } else if (!frame.getLocation().equals(frame.getLocationOnScreen())) {
+                    frame.setLocation(frame.getLocationOnScreen());
+                }
             }
             remainingChecks--;
             if (remainingChecks == 0 || !frame.isDisplayable()) {
@@ -207,12 +222,11 @@ public final class WindowUtils {
         }
 
         /**
-         * The window manager refuses to move a maximized frame, but answers each request with the actual location.
+         * The window manager refuses to move a maximized frame, but answers each request with the actual location. AWT
+         * then knows it, but {@link Frame#getLocation()} may keep the requested one and has to be aligned afterwards.
          */
-        private void refreshLocation() {
-            Point location = frame.getLocation();
-            frame.setLocation(location.x, location.y + 1);
-            frame.setLocation(location);
+        private void requestLocation() {
+            frame.setLocation(frame.getX(), frame.getY() + 1);
         }
     }
 }

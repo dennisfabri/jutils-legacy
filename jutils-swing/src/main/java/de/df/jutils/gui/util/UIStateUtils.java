@@ -1,5 +1,6 @@
 package de.df.jutils.gui.util;
 
+import java.awt.Frame;
 import java.awt.Window;
 import java.io.PrintStream;
 import java.util.List;
@@ -37,6 +38,9 @@ public final class UIStateUtils {
             WindowUtils.checkMinimumSize(window);
             if (!isOnScreen(window)) {
                 WindowUtils.center(window, parent);
+            }
+            if (window instanceof Frame frame) {
+                WindowUtils.refreshLocationWhenMaximized(frame);
             }
         }
     }
