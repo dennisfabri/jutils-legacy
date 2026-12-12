@@ -17,6 +17,7 @@ import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class WindowUtilsPackWhenOpenedTest {
@@ -31,6 +32,7 @@ class WindowUtilsPackWhenOpenedTest {
     }
 
     @Test
+    @Disabled("Fails intermittently on X11, see docs/issues/flaky-window-tests-on-x11.md")
     void openedDialogIsPackedAgain() throws Exception {
         assumeFalse(GraphicsEnvironment.isHeadless());
         CountDownLatch opened = new CountDownLatch(1);

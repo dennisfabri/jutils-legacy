@@ -16,6 +16,7 @@ import javax.swing.SwingUtilities;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class WindowPositionMemoryTest {
@@ -97,6 +98,7 @@ class WindowPositionMemoryTest {
     }
 
     @Test
+    @Disabled("Fails intermittently on X11, see docs/issues/flaky-window-tests-on-x11.md")
     void positionOfTheShownDialogIsStoredWhenItMoves() throws Exception {
         SwingUtilities.invokeAndWait(() -> {
             new WindowPositionMemory(prefs).attach(dialog, parent);

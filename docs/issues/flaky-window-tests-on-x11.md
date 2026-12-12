@@ -8,7 +8,11 @@ On GNOME with XWayland, these tests in `jutils-swing` fail in some runs and pass
   expected 42×34, actual 42×71. 37 px is the height guessed by AWT for the title bar on Mutter.
 - `WindowPositionMemoryTest.positionOfTheShownDialogIsStoredWhenItMoves`: the stored position is missing (`-1`).
 
-A failure breaks `mvn verify`, which is required before a branch is finished.
+`WindowPositionMemoryTest.withoutStoredPositionTheDialogIsCenteredOnItsParent` failed once as well (expected 277, actual
+240, again 37 px) but not in 25 further runs of the module. It is still enabled.
+
+The first two tests are disabled with `@Disabled` because a failure breaks `mvn verify`, which is required before a branch is
+finished.
 
 ## Likely cause
 
@@ -18,5 +22,5 @@ packs once when the window is opened, which can be before the real insets are kn
 
 ## Acceptance criteria
 
-- Both tests pass in 50 consecutive runs on a GNOME/XWayland desktop.
+- Both tests are enabled again and pass in 50 consecutive runs on a GNOME/XWayland desktop.
 - It is clarified whether `packWhenOpened` has to react to insets that arrive after `windowOpened`.
