@@ -1,6 +1,7 @@
 package de.df.jutils.print;
 
 import de.df.jutils.gui.jtable.ExtendedTableModel;
+import de.df.jutils.print.blocks.PrintBlock;
 import de.df.jutils.print.printables.BannerPrintable;
 import de.df.jutils.print.printables.HeaderFooterPrintable;
 import de.df.jutils.util.StringTools;
@@ -211,13 +212,6 @@ public final class PrintManager {
         return hfp;
     }
 
-    public static JLabel getPrintLabel(String text) {
-        JLabel l = new JLabel(text);
-        l.setFont(getFont());
-        l.setForeground(Color.BLACK);
-        return l;
-    }
-
     public static String getDate() {
         return date;
     }
@@ -264,7 +258,7 @@ public final class PrintManager {
         return PrintUtils.getHeaderPrintable(printable, title, getFont());
     }
 
-    public static Printable getPrintable(JTable[] tables, Component[] titles, int optimize, boolean shrink, boolean enlarge) {
+    public static Printable getPrintable(JTable[] tables, PrintBlock[] titles, int optimize, boolean shrink, boolean enlarge) {
         return PrintUtils.getPrintable(tables, titles, optimize, shrink, enlarge, getFont());
     }
 

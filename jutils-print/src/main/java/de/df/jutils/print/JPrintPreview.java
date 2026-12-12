@@ -311,19 +311,23 @@ class JPrintPreview extends JInfiniteProgressFrame {
     }
 
     protected void updateButtons() {
+        EDTUtils.executeOnEDT(this::updateButtonsOnEdt);
+    }
+
+    private void updateButtonsOnEdt() {
         while (pageNumber.getItemCount() < pages1.size()) {
-            EDTUtils.addItem(pageNumber, "" + (pageNumber.getItemCount() + 1));
+            pageNumber.addItem("" + (pageNumber.getItemCount() + 1));
         }
         if (pageNumber.getSelectedIndex() < 0) {
             try {
-                EDTUtils.setSelctedIndex(pageNumber, 0);
+                pageNumber.setSelectedIndex(0);
             } catch (RuntimeException re) {
                 // Nothing to do
             }
         }
-        EDTUtils.setEnabled(previous, pageNumber.getSelectedIndex() > 0);
-        EDTUtils.setEnabled(next, pageNumber.getSelectedIndex() + 1 < pageNumber.getItemCount());
-        EDTUtils.setEnabled(pageNumber, pageNumber.getItemCount() > 1);
+        previous.setEnabled(pageNumber.getSelectedIndex() > 0);
+        next.setEnabled(pageNumber.getSelectedIndex() + 1 < pageNumber.getItemCount());
+        pageNumber.setEnabled(pageNumber.getItemCount() > 1);
     }
 
     @Override

@@ -38,9 +38,26 @@ public class TextTablePrintable implements Printable {
 
     @Override
     public int print(Graphics g, PageFormat pf, int page) throws PrinterException {
+        PrinterException[] error = new PrinterException[1];
+        int result = EDTUtils.executeOnEDTwithReturn(() -> {
+            try {
+                return printOnEdt(g, pf, page);
+            } catch (PrinterException e) {
+                error[0] = e;
+                return NO_SUCH_PAGE;
+            }
+        });
+        EDTUtils.sleep();
+        if (error[0] != null) {
+            throw error[0];
+        }
+        return result;
+    }
+
+    private int printOnEdt(Graphics g, PageFormat pf, int page) throws PrinterException {
         if (printable == null) {
             TableColumn c = table.getColumnModel().getColumn(1);
-            EDTUtils.setWidth(c, (int) pf.getImageableWidth() - table.getWidth() + c.getWidth());
+            c.setWidth((int) pf.getImageableWidth() - table.getWidth() + c.getWidth());
             JTableUtils.setPreferredRowHeights(table);
             printable = new TablePrintable(table, JTable.PrintMode.FIT_WIDTH, null, null);
         }

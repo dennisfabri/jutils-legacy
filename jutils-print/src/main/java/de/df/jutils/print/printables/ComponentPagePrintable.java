@@ -41,12 +41,30 @@ public class ComponentPagePrintable implements Printable {
     }
 
     public static void printComponent(Component component, Graphics g, PageFormat pageFormat, boolean scaleDown) {
-
-        double x = pageFormat.getImageableX();
-        double y = pageFormat.getImageableY();
         int width = (int) pageFormat.getImageableWidth();
         int height = (int) pageFormat.getImageableHeight();
+        double scale = EDTUtils.executeOnEDTwithReturn(() -> layout(component, width, height, scaleDown));
 
+        Graphics2D g2d = (Graphics2D) g.create();
+        g2d.translate(pageFormat.getImageableX(), pageFormat.getImageableY());
+        if (scale > 1.0) {
+            g2d.scale(1.0 / scale, 1.0 / scale);
+        }
+
+        // Wait for all events in the EDT to be executed
+        EDTUtils.sleep();
+
+        EDTUtils.executeOnEDT(() -> {
+            disableDoubleBuffering(component);
+            component.print(g2d);
+            enableDoubleBuffering(component);
+        });
+        EDTUtils.sleep();
+
+        Runtime.getRuntime().gc();
+    }
+
+    private static double layout(Component component, int width, int height, boolean scaleDown) {
         Dimension d = new Dimension(width, height);
 
         component.setMinimumSize(d);
@@ -67,25 +85,10 @@ public class ComponentPagePrintable implements Printable {
         component.setPreferredSize(d);
         component.setMaximumSize(d);
 
-        Graphics2D g2d = (Graphics2D) g.create();
-        g2d.translate(x, y);
-        if (scale > 1.0) {
-            g2d.scale(1.0 / scale, 1.0 / scale);
-        }
-
         component.addNotify();
         component.setSize(d);
-        // component.doLayout();
         component.validate();
-
-        // Wait for all events in the EDT to be executed
-        EDTUtils.sleep();
-
-        disableDoubleBuffering(component);
-        EDTUtils.print(component, g2d);
-        enableDoubleBuffering(component);
-
-        Runtime.getRuntime().gc();
+        return scale;
     }
 
     @Override

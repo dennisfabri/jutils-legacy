@@ -12,6 +12,8 @@ import javax.swing.text.Document;
 import javax.swing.text.EditorKit;
 import javax.swing.text.StyledEditorKit;
 
+import de.df.jutils.gui.util.EDTUtils;
+
 public class TextPrintable implements Printable {
 
     private final String text;
@@ -25,6 +27,23 @@ public class TextPrintable implements Printable {
 
     @Override
     public int print(Graphics g, PageFormat pf, int index) throws PrinterException {
+        PrinterException[] error = new PrinterException[1];
+        int result = EDTUtils.executeOnEDTwithReturn(() -> {
+            try {
+                return printOnEdt(g, pf, index);
+            } catch (PrinterException e) {
+                error[0] = e;
+                return NO_SUCH_PAGE;
+            }
+        });
+        EDTUtils.sleep();
+        if (error[0] != null) {
+            throw error[0];
+        }
+        return result;
+    }
+
+    private int printOnEdt(Graphics g, PageFormat pf, int index) throws PrinterException {
         if (pages == null) {
             pages = createPlainPageable(text, pf, font);
         }
