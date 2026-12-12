@@ -31,6 +31,8 @@ class WindowPositionMemoryTest {
         assumeFalse(GraphicsEnvironment.isHeadless());
         SwingUtilities.invokeAndWait(() -> {
             parent = new JFrame();
+            // Without decorations the window manager reports no late insets that would shift the parent during a test
+            parent.setUndecorated(true);
             // setLocationRelativeTo clamps the dialog to the parent's screen, which need not contain (100, 100)
             Rectangle screen = parent.getGraphicsConfiguration().getBounds();
             parent.setBounds(screen.x + 100, screen.y + 100, 600, 400);

@@ -8,10 +8,7 @@ On GNOME with XWayland, these tests in `jutils-swing` fail in some runs and pass
   expected 42×34, actual 42×71. 37 px is the height guessed by AWT for the title bar on Mutter.
 - `WindowPositionMemoryTest.positionOfTheShownDialogIsStoredWhenItMoves`: the stored position is missing (`-1`).
 
-`WindowPositionMemoryTest.withoutStoredPositionTheDialogIsCenteredOnItsParent` fails as well, but rarely: in 2 of 130
-runs of the module on `main` (expected 277 or 259, actual 240). It is still enabled.
-
-The first two tests are disabled with `@Disabled` because a failure breaks `mvn verify`, which is required before a branch is
+Both tests are disabled with `@Disabled` because a failure breaks `mvn verify`, which is required before a branch is
 finished.
 
 ## Likely cause
