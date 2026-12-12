@@ -1,6 +1,7 @@
 package de.df.jutils.gui.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 import java.awt.Dimension;
@@ -16,7 +17,6 @@ import javax.swing.SwingUtilities;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class WindowPositionMemoryTest {
@@ -100,7 +100,6 @@ class WindowPositionMemoryTest {
     }
 
     @Test
-    @Disabled("Fails intermittently on X11, see docs/issues/flaky-window-tests-on-x11.md")
     void positionOfTheShownDialogIsStoredWhenItMoves() throws Exception {
         SwingUtilities.invokeAndWait(() -> {
             new WindowPositionMemory(prefs).attach(dialog, parent);
@@ -108,12 +107,10 @@ class WindowPositionMemoryTest {
         });
 
         SwingUtilities.invokeAndWait(() -> dialog.setLocation(210, 160));
-        SwingUtilities.invokeAndWait(() -> {
-            // flushes the componentMoved event posted by setLocation
-        });
 
-        assertEquals(dialog.getX(), prefs.getInt("x", -1));
-        assertEquals(dialog.getY(), prefs.getInt("y", -1));
+        assertTrue(WindowSettling.becomesStable(
+                () -> dialog.getX() == prefs.getInt("x", -1) && dialog.getY() == prefs.getInt("y", -1)),
+                () -> "location " + dialog.getLocation() + ", stored " + prefs.getInt("x", -1) + "," + prefs.getInt("y", -1));
         assertEquals(-1, prefs.getInt("width", -1));
     }
 
