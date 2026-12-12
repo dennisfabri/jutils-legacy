@@ -106,17 +106,58 @@ public final class WindowUtils {
     }
 
     /**
-     * Packs the window again once it has been opened. On X11 the window manager reports the real frame insets only
-     * after the window is shown; until then pack() uses guessed insets, and a non-resizable window keeps that size, so
-     * a title bar higher than the guess cuts off the bottom of the content.
+     * Packs the window again once it has been opened, and keeps its packed size while it settles. On X11 the window
+     * manager reports the real frame insets only after the window is shown; until then pack() uses guessed insets, and
+     * a non-resizable window keeps that size, so a title bar higher than the guess cuts off the bottom of the content.
      */
     public static void packWhenOpened(Window window) {
         window.addWindowListener(new WindowAdapter() {
             @Override
             public void windowOpened(WindowEvent e) {
                 window.pack();
+                if (isX11()) {
+                    new PackedSizeKeeper(window).start();
+                }
             }
         });
+    }
+
+    private static boolean isX11() {
+        return X11_TOOLKIT.equals(Toolkit.getDefaultToolkit().getClass().getName());
+    }
+
+    /**
+     * Packs a window that has just been opened until its size and insets stay the same. On X11 the window manager may
+     * still report outdated sizes and insets after the window is opened; they replace the packed size and cut off the
+     * content.
+     */
+    private static final class PackedSizeKeeper {
+
+        private static final int INTERVAL_MILLIS = 50;
+        private static final int STABLE_CHECKS = 10;
+        private static final int MAX_CHECKS = 60;
+
+        private final Window window;
+        private int checks;
+        private int stableChecks;
+
+        private PackedSizeKeeper(Window window) {
+            this.window = window;
+        }
+
+        private void start() {
+            new Timer(INTERVAL_MILLIS, this::check).start();
+        }
+
+        private void check(ActionEvent e) {
+            Dimension size = window.getSize();
+            window.pack();
+            stableChecks = size.equals(window.getSize()) ? stableChecks + 1 : 0;
+            checks++;
+            if (stableChecks == STABLE_CHECKS || checks == MAX_CHECKS || !window.isShowing()) {
+                ((Timer) e.getSource()).stop();
+            }
+        }
     }
 
     public static void center(Window frame) {
@@ -165,7 +206,7 @@ public final class WindowUtils {
     }
 
     static void refreshLocationWhenMaximized(Frame f) {
-        if (!X11_TOOLKIT.equals(Toolkit.getDefaultToolkit().getClass().getName())) {
+        if (!isX11()) {
             return;
         }
         for (WindowListener listener : f.getWindowListeners()) {

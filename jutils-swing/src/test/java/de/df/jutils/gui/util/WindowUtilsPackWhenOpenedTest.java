@@ -1,11 +1,11 @@
 package de.df.jutils.gui.util;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
-import java.awt.Dimension;
 import java.awt.GraphicsEnvironment;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.concurrent.CountDownLatch;
@@ -17,7 +17,6 @@ import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class WindowUtilsPackWhenOpenedTest {
@@ -32,7 +31,6 @@ class WindowUtilsPackWhenOpenedTest {
     }
 
     @Test
-    @Disabled("Fails intermittently on X11, see docs/issues/flaky-window-tests-on-x11.md")
     void openedDialogIsPackedAgain() throws Exception {
         assumeFalse(GraphicsEnvironment.isHeadless());
         CountDownLatch opened = new CountDownLatch(1);
@@ -46,6 +44,13 @@ class WindowUtilsPackWhenOpenedTest {
             dialog.add(new JLabel("second"));
 
             WindowUtils.packWhenOpened(dialog);
+            dialog.addComponentListener(new ComponentAdapter() {
+                @Override
+                public void componentResized(ComponentEvent e) {
+                    // Slows down event handling enough for an outdated size report to arrive after the first pack()
+                    dialog.getPreferredSize();
+                }
+            });
             dialog.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowOpened(WindowEvent e) {
@@ -56,11 +61,7 @@ class WindowUtilsPackWhenOpenedTest {
         });
 
         assertTrue(opened.await(5, TimeUnit.SECONDS));
-        Dimension[] sizes = new Dimension[2];
-        SwingUtilities.invokeAndWait(() -> {
-            sizes[0] = dialog.getPreferredSize();
-            sizes[1] = dialog.getSize();
-        });
-        assertEquals(sizes[0], sizes[1]);
+        assertTrue(WindowSettling.becomesStable(() -> dialog.getSize().equals(dialog.getPreferredSize())),
+                () -> "size " + dialog.getSize() + ", preferred " + dialog.getPreferredSize());
     }
 }
