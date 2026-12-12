@@ -212,13 +212,6 @@ public final class PrintManager {
         return hfp;
     }
 
-    public static JLabel getPrintLabel(String text) {
-        JLabel l = new JLabel(text);
-        l.setFont(getFont());
-        l.setForeground(Color.BLACK);
-        return l;
-    }
-
     public static String getDate() {
         return date;
     }
