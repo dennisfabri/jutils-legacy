@@ -1,6 +1,7 @@
 package de.df.jutils.gui.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 import java.awt.Dimension;
@@ -30,6 +31,8 @@ class WindowPositionMemoryTest {
         assumeFalse(GraphicsEnvironment.isHeadless());
         SwingUtilities.invokeAndWait(() -> {
             parent = new JFrame();
+            // Without decorations the window manager reports no late insets that would shift the parent during a test
+            parent.setUndecorated(true);
             // setLocationRelativeTo clamps the dialog to the parent's screen, which need not contain (100, 100)
             Rectangle screen = parent.getGraphicsConfiguration().getBounds();
             parent.setBounds(screen.x + 100, screen.y + 100, 600, 400);
@@ -104,12 +107,10 @@ class WindowPositionMemoryTest {
         });
 
         SwingUtilities.invokeAndWait(() -> dialog.setLocation(210, 160));
-        SwingUtilities.invokeAndWait(() -> {
-            // flushes the componentMoved event posted by setLocation
-        });
 
-        assertEquals(dialog.getX(), prefs.getInt("x", -1));
-        assertEquals(dialog.getY(), prefs.getInt("y", -1));
+        assertTrue(WindowSettling.becomesStable(
+                () -> dialog.getX() == prefs.getInt("x", -1) && dialog.getY() == prefs.getInt("y", -1)),
+                () -> "location " + dialog.getLocation() + ", stored " + prefs.getInt("x", -1) + "," + prefs.getInt("y", -1));
         assertEquals(-1, prefs.getInt("width", -1));
     }
 
