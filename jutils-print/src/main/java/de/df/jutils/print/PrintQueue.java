@@ -13,7 +13,7 @@ import de.df.jutils.i18n.util.JUtilsI18n;
 
 public final class PrintQueue {
 
-    private static Logger log = LoggerFactory.getLogger(PrintQueue.class);
+    private static final Logger log = LoggerFactory.getLogger(PrintQueue.class);
 
     private static PrintQueue instance;
 
