@@ -9,6 +9,7 @@ import java.awt.GraphicsConfiguration;
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
+import java.util.function.BooleanSupplier;
 
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -125,11 +126,24 @@ class WindowUtilsFitToScreenTest {
             dialog.setUndecorated(true);
             dialog.setBounds(usable.x + usable.width - 100, usable.y + usable.height - 50, 300, 200);
             dialog.setVisible(true);
-            WindowUtils.fitToScreen(dialog);
         });
+        assertTrue(WindowSettling.becomesStable(boundsUnchanged()));
+
+        SwingUtilities.invokeAndWait(() -> WindowUtils.fitToScreen(dialog));
+        assertTrue(WindowSettling.becomesStable(boundsUnchanged()));
 
         assertEquals(new Rectangle(usable.x + usable.width - 300, usable.y + usable.height - 200, 300, 200),
                 onEdt(() -> dialog.getBounds()));
+    }
+
+    private BooleanSupplier boundsUnchanged() {
+        Rectangle[] last = new Rectangle[1];
+        return () -> {
+            Rectangle bounds = dialog.getBounds();
+            boolean unchanged = dialog.isShowing() && bounds.equals(last[0]);
+            last[0] = bounds;
+            return unchanged;
+        };
     }
 
     @Test
