@@ -5,10 +5,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+import java.awt.Dialog;
 import java.awt.Dimension;
 import java.awt.GraphicsConfiguration;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.util.function.BooleanSupplier;
@@ -164,6 +166,24 @@ class WindowUtilsFitToScreenTest {
         Dimension expected = ScreenFit.limit(ScreenFit.referenceSize(packed[0], 300, 200, screen[0]), usable);
         assertEquals(expected, onEdt(() -> dialog.getSize()));
         assertInsideUsableArea();
+    }
+
+    @Test
+    void centerWithoutParentPlacesAHiddenOwnerlessWindowOnTheScreenItIsFittedTo() throws Exception {
+        GraphicsDevice other = otherScreenOfDifferentSize();
+        Rectangle[] screen = new Rectangle[1];
+
+        SwingUtilities.invokeAndWait(() -> {
+            dialog.dispose();
+            dialog = new JDialog(null, "", Dialog.ModalityType.MODELESS, other.getDefaultConfiguration());
+            dialog.setSize(300, 200);
+            screen[0] = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice()
+                    .getDefaultConfiguration().getBounds();
+            WindowUtils.center(dialog);
+        });
+
+        assertEquals(new Point(screen[0].x + (screen[0].width - 300) / 2, screen[0].y + (screen[0].height - 200) / 2),
+                onEdt(() -> dialog.getLocation()));
     }
 
     @Test

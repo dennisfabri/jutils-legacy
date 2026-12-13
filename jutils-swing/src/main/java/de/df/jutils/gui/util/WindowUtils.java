@@ -167,8 +167,9 @@ public final class WindowUtils {
     }
 
     public static void center(Window frame, Window parent) {
+        GraphicsConfiguration screen = targetScreen(frame, parent);
         if (parent == null) {
-            Rectangle r = getVirtualScreenBounds(frame);
+            Rectangle r = screen.getBounds();
 
             int x = (int) (r.getX() + Math.max(0, (r.getWidth() - frame.getWidth()) / 2));
             int y = (int) (r.getY() + Math.max(0, (r.getHeight() - frame.getHeight()) / 2));
@@ -177,11 +178,7 @@ public final class WindowUtils {
         } else {
             frame.setLocationRelativeTo(parent);
         }
-        fitToScreen(frame, targetScreen(frame, parent));
-    }
-
-    private static Rectangle getVirtualScreenBounds(Window w) {
-        return w.getGraphicsConfiguration().getDevice().getDefaultConfiguration().getBounds();
+        fitToScreen(frame, screen);
     }
 
     public static void safePack(Window window) {
