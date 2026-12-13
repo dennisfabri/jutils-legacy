@@ -167,8 +167,9 @@ public final class WindowUtils {
     }
 
     public static void center(Window frame, Window parent) {
+        GraphicsConfiguration screen = targetScreen(frame, parent);
         if (parent == null) {
-            Rectangle r = getVirtualScreenBounds(frame);
+            Rectangle r = screen.getBounds();
 
             int x = (int) (r.getX() + Math.max(0, (r.getWidth() - frame.getWidth()) / 2));
             int y = (int) (r.getY() + Math.max(0, (r.getHeight() - frame.getHeight()) / 2));
@@ -177,11 +178,7 @@ public final class WindowUtils {
         } else {
             frame.setLocationRelativeTo(parent);
         }
-        fitToScreen(frame, targetScreen(frame, parent));
-    }
-
-    private static Rectangle getVirtualScreenBounds(Window w) {
-        return w.getGraphicsConfiguration().getDevice().getDefaultConfiguration().getBounds();
+        fitToScreen(frame, screen);
     }
 
     public static void safePack(Window window) {
@@ -248,7 +245,7 @@ public final class WindowUtils {
         return index < 0 ? null : devices[index].getDefaultConfiguration();
     }
 
-    private static Rectangle usableArea(GraphicsConfiguration screen) {
+    static Rectangle usableArea(GraphicsConfiguration screen) {
         return ScreenFit.usableArea(screen.getBounds(), Toolkit.getDefaultToolkit().getScreenInsets(screen));
     }
 
@@ -258,8 +255,18 @@ public final class WindowUtils {
      * its screen.
      */
     public static void setReferenceSize(Window w, int width, int height) {
+        setReferenceSize(w, null, width, height);
+    }
+
+    /**
+     * Like {@link #setReferenceSize(Window, int, int)}, but a window not shown yet is sized for the screen of the given
+     * parent, the window it will be centred on, instead of its owner's or the default screen.
+     *
+     * @param parent the window this window will be placed on, or null
+     */
+    public static void setReferenceSize(Window w, Window parent, int width, int height) {
         w.pack();
-        GraphicsConfiguration screen = targetScreen(w, null);
+        GraphicsConfiguration screen = targetScreen(w, parent);
         w.setSize(ScreenFit.referenceSize(w.getSize(), width, height, screen.getBounds()));
         fitToScreen(w, screen);
     }

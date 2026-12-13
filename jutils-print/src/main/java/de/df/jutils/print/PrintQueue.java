@@ -13,7 +13,7 @@ import de.df.jutils.i18n.util.JUtilsI18n;
 
 public final class PrintQueue {
 
-    private static Logger log = LoggerFactory.getLogger(PrintQueue.class);
+    private static final Logger log = LoggerFactory.getLogger(PrintQueue.class);
 
     private static PrintQueue instance;
 
@@ -241,18 +241,18 @@ public final class PrintQueue {
                 PageSetup.print(job);
             } catch (PrinterIOException e) {
                 notifyJobError(job.getJobName(), JUtilsI18n.get("de.dm.print.error.io.title"),
-                        JUtilsI18n.get("de.dm.print.error.io.text", e.getMessage()),
-                        JUtilsI18n.get("de.dm.print.error.io.note", e.getMessage()));
+                        JUtilsI18n.get("de.dm.print.error.io.text", PrintExecutor.errorMessage(e)),
+                        JUtilsI18n.get("de.dm.print.error.io.note", PrintExecutor.errorMessage(e)));
                 log.warn("Printing failed", e);
             } catch (PrinterAbortException e) {
                 notifyJobError(job.getJobName(), JUtilsI18n.get("de.dm.print.error.abort.title"),
-                        JUtilsI18n.get("de.dm.print.error.abort.text", e.getMessage()),
-                        JUtilsI18n.get("de.dm.print.error.abort.note", e.getMessage()));
+                        JUtilsI18n.get("de.dm.print.error.abort.text", PrintExecutor.errorMessage(e)),
+                        JUtilsI18n.get("de.dm.print.error.abort.note", PrintExecutor.errorMessage(e)));
                 log.warn("Printing failed", e);
             } catch (PrinterException e) {
                 notifyJobError(job.getJobName(), JUtilsI18n.get("de.dm.print.error.general.title"),
-                        JUtilsI18n.get("de.dm.print.error.general.text", e.getMessage()),
-                        JUtilsI18n.get("de.dm.print.error.general.note", e.getMessage()));
+                        JUtilsI18n.get("de.dm.print.error.general.text", PrintExecutor.errorMessage(e)),
+                        JUtilsI18n.get("de.dm.print.error.general.note", PrintExecutor.errorMessage(e)));
                 log.warn("Printing failed", e);
             }
         }

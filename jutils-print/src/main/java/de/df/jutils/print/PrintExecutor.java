@@ -29,7 +29,7 @@ import de.df.jutils.print.api.PrintableCreator;
 
 public final class PrintExecutor {
 
-    private static Logger log = LoggerFactory.getLogger(PrintExecutor.class);
+    private static final Logger log = LoggerFactory.getLogger(PrintExecutor.class);
 
     private PrintExecutor() {
     }

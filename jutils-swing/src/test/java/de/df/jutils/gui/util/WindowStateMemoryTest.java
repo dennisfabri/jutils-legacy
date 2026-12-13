@@ -128,6 +128,68 @@ class WindowStateMemoryTest {
         assertEquals(true, prefs.getBoolean("maximized", false));
     }
 
+    @Test
+    void aMaximizedFrameRemembersTheScreenItIsMaximizedOn() throws Exception {
+        assumeTrue(Toolkit.getDefaultToolkit().isFrameStateSupported(Frame.MAXIMIZED_BOTH));
+        SwingUtilities.invokeAndWait(() -> {
+            new WindowStateMemory(prefs).attach(frame);
+            frame.setVisible(true);
+            frame.setExtendedState(Frame.MAXIMIZED_BOTH);
+        });
+        assertTrue(WindowSettling.becomesStable(() -> frame.getExtendedState() == Frame.MAXIMIZED_BOTH));
+
+        SwingUtilities.invokeAndWait(frame::dispose);
+        processPendingEvents();
+
+        assertEquals(screen, storedScreen());
+    }
+
+    @Test
+    void normalBoundsOfAMaximizedFrameAreMovedOntoTheRememberedScreen() throws Exception {
+        storeBounds(new Rectangle(100000, 100000, 500, 350));
+        prefs.putBoolean("maximized", true);
+        storeScreen(screen);
+
+        SwingUtilities.invokeAndWait(() -> new WindowStateMemory(prefs).attach(frame));
+
+        Rectangle usable = onEdt(WindowUtilsFitToScreenTest::usableAreaOfDefaultScreen);
+        assertEquals(new Rectangle(usable.x + usable.width - 500, usable.y + usable.height - 350, 500, 350),
+                onEdt(frame::getBounds));
+    }
+
+    @Test
+    void aMaximizedFrameWithoutNormalBoundsIsCenteredOnTheRememberedScreen() throws Exception {
+        prefs.putBoolean("maximized", true);
+        storeScreen(screen);
+
+        SwingUtilities.invokeAndWait(() -> new WindowStateMemory(prefs).attach(frame));
+
+        Rectangle usable = onEdt(WindowUtilsFitToScreenTest::usableAreaOfDefaultScreen);
+        assertEquals(new Rectangle(usable.x + (usable.width - 400) / 2, usable.y + (usable.height - 300) / 2, 400, 300),
+                onEdt(frame::getBounds));
+    }
+
+    @Test
+    void withoutARememberedScreenTheNormalBoundsOfAMaximizedFrameAreKept() throws Exception {
+        storeBounds(new Rectangle(100000, 100000, 500, 350));
+        prefs.putBoolean("maximized", true);
+
+        SwingUtilities.invokeAndWait(() -> new WindowStateMemory(prefs).attach(frame));
+
+        assertEquals(new Rectangle(100000, 100000, 500, 350), onEdt(frame::getBounds));
+    }
+
+    @Test
+    void aRememberedScreenThatNoLongerExistsKeepsTheNormalBounds() throws Exception {
+        storeBounds(new Rectangle(100000, 100000, 500, 350));
+        prefs.putBoolean("maximized", true);
+        storeScreen(new Rectangle(200000, 200000, 1920, 1080));
+
+        SwingUtilities.invokeAndWait(() -> new WindowStateMemory(prefs).attach(frame));
+
+        assertEquals(new Rectangle(100000, 100000, 500, 350), onEdt(frame::getBounds));
+    }
+
     private static void processPendingEvents() throws Exception {
         SwingUtilities.invokeAndWait(() -> {
             // Window events of dispose() are queued before this runnable
@@ -139,6 +201,18 @@ class WindowStateMemoryTest {
         prefs.putInt("y", r.y);
         prefs.putInt("width", r.width);
         prefs.putInt("height", r.height);
+    }
+
+    private void storeScreen(Rectangle r) {
+        prefs.putInt("screenX", r.x);
+        prefs.putInt("screenY", r.y);
+        prefs.putInt("screenWidth", r.width);
+        prefs.putInt("screenHeight", r.height);
+    }
+
+    private Rectangle storedScreen() {
+        return new Rectangle(prefs.getInt("screenX", -1), prefs.getInt("screenY", -1),
+                prefs.getInt("screenWidth", -1), prefs.getInt("screenHeight", -1));
     }
 
     private Rectangle storedBounds() {

@@ -13,3 +13,4 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
 | [`createButtonsPanel` fails with a single button](jutils-issue-buttons-panel-single-button.md) | High | S | A column group with one column throws, so windows with a single button cannot open (JAuswertung `JBrokenTimelimitsFrame`). |
+| [Normal bounds of a maximized frame are lost](jutils-issue-maximized-normal-bounds-lost.md) | Medium | S | `WindowStateMemory` writes bounds only on close; bounds changed while un-maximized are lost if the frame is maximized again before closing. |
