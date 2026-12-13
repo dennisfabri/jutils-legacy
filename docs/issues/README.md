@@ -12,4 +12,3 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
-| [Windows larger than the screen](jutils-issue-window-scaling.md) | High | M | At 166–200 % display scaling, windows sized for old screens extend below the screen edge; buttons become unreachable. |

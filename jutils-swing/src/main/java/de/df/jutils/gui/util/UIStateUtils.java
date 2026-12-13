@@ -1,6 +1,7 @@
 package de.df.jutils.gui.util;
 
 import java.awt.Frame;
+import java.awt.GraphicsConfiguration;
 import java.awt.Window;
 import java.util.prefs.Preferences;
 
@@ -22,44 +23,25 @@ public final class UIStateUtils {
 
         @Override
         public void run() {
-            WindowUtils.checkMinimumSize(window);
+            restoreState(parent, window, node("windows", name));
+        }
+    }
+
+    static void restoreState(Window parent, Window window, Preferences prefs) {
+        WindowUtils.checkMinimumSize(window, WindowUtils.targetScreen(window, parent));
+        WindowUtils.center(window, parent);
+
+        new WindowStateMemory(prefs).attach(window);
+        GraphicsConfiguration screen = WindowUtils.screenHoldingMost(window.getBounds());
+        if (screen == null) {
+            WindowUtils.checkMinimumSize(window, WindowUtils.targetScreen(window, parent));
             WindowUtils.center(window, parent);
-
-            new WindowStateMemory(node("windows", name)).attach(window);
-            WindowUtils.checkMinimumSize(window);
-            if (!isOnScreen(window)) {
-                WindowUtils.center(window, parent);
-            }
-            if (window instanceof Frame frame) {
-                WindowUtils.refreshLocationWhenMaximized(frame);
-            }
+        } else {
+            WindowUtils.checkMinimumSize(window, screen);
         }
-    }
-
-    static boolean isOnScreen(Window window) {
-        java.awt.Rectangle windowSize = new java.awt.Rectangle(window.getX(), window.getY(), window.getWidth(),
-                window.getHeight());
-        for (java.awt.GraphicsDevice screen : java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment()
-                .getScreenDevices()) {
-            for (java.awt.GraphicsConfiguration configuration : screen.getConfigurations()) {
-                java.awt.Rectangle screenSize = configuration.getBounds();
-                if (intersect(screenSize, windowSize)) {
-                    return true;
-                }
-            }
+        if (window instanceof Frame frame) {
+            WindowUtils.refreshLocationWhenMaximized(frame);
         }
-        return false;
-    }
-
-    private static boolean intersect(java.awt.Rectangle rect1, java.awt.Rectangle rect2) {
-        return oneDimensionalIntersect(rect1.getX(), rect1.getX() + rect1.getWidth(), rect2.getX(),
-                rect2.getX() + rect2.getWidth())
-                && oneDimensionalIntersect(rect1.getY(), rect1.getY() + rect1.getHeight(), rect2.getY(),
-                        rect2.getY() + rect2.getHeight());
-    }
-
-    private static boolean oneDimensionalIntersect(double min1, double max1, double min2, double max2) {
-        return min2 <= max1 && min1 <= max2;
     }
 
     /**

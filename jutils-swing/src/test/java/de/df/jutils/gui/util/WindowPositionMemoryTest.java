@@ -66,6 +66,19 @@ class WindowPositionMemoryTest {
     }
 
     @Test
+    void storedPositionPartlyOffTheScreenMovesTheDialogOntoItWithoutResizing() throws Exception {
+        Rectangle usable = onEdt(WindowUtilsFitToScreenTest::usableAreaOfDefaultScreen);
+        prefs.putInt("x", usable.x + usable.width - 100);
+        prefs.putInt("y", usable.y + usable.height - 50);
+
+        SwingUtilities.invokeAndWait(() -> new WindowPositionMemory(prefs).attach(dialog, parent));
+
+        assertEquals(new Point(usable.x + usable.width - 300, usable.y + usable.height - 120),
+                onEdt(() -> dialog.getLocation()));
+        assertEquals(new Dimension(300, 120), onEdt(() -> dialog.getSize()));
+    }
+
+    @Test
     void storedSizeIsIgnored() throws Exception {
         Dimension computed = onEdt(() -> dialog.getSize());
         prefs.putInt("x", 120);

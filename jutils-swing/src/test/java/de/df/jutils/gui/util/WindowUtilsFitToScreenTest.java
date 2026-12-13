@@ -1,0 +1,171 @@
+package de.df.jutils.gui.util;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
+
+import java.awt.Dimension;
+import java.awt.GraphicsConfiguration;
+import java.awt.GraphicsEnvironment;
+import java.awt.Rectangle;
+import java.awt.Toolkit;
+
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.SwingUtilities;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class WindowUtilsFitToScreenTest {
+
+    private JDialog dialog;
+    private JFrame parent;
+    private Rectangle usable;
+
+    @BeforeEach
+    void createDialog() throws Exception {
+        assumeFalse(GraphicsEnvironment.isHeadless());
+        SwingUtilities.invokeAndWait(() -> {
+            dialog = new JDialog();
+            usable = usableAreaOfDefaultScreen();
+        });
+    }
+
+    @AfterEach
+    void dispose() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            if (dialog != null) {
+                dialog.dispose();
+            }
+            if (parent != null) {
+                parent.dispose();
+            }
+        });
+    }
+
+    @Test
+    void setSizeKeepsSizesThatFitTheScreen() throws Exception {
+        SwingUtilities.invokeAndWait(() -> WindowUtils.setSize(dialog, 300, 200));
+
+        assertEquals(new Dimension(300, 200), onEdt(() -> dialog.getSize()));
+    }
+
+    @Test
+    void setSizeNeverExceedsTheUsableScreenArea() throws Exception {
+        SwingUtilities.invokeAndWait(() -> WindowUtils.setSize(dialog, 5000, 4000));
+
+        assertInsideUsableArea();
+    }
+
+    @Test
+    void safePackFitsContentLargerThanTheScreen() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JLabel content = new JLabel("Content larger than the screen");
+            content.setPreferredSize(new Dimension(5000, 4000));
+            dialog.add(content);
+            WindowUtils.safePack(dialog);
+        });
+
+        assertInsideUsableArea();
+    }
+
+    @Test
+    void oversizedMinimumSizeIsLowered() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            dialog.setMinimumSize(new Dimension(5000, 4000));
+            WindowUtils.safePack(dialog);
+        });
+
+        Dimension minimum = onEdt(() -> dialog.getMinimumSize());
+        assertTrue(minimum.width <= usable.width && minimum.height <= usable.height, () -> "minimum " + minimum);
+        assertInsideUsableArea();
+    }
+
+    @Test
+    void checkMinimumSizeEnlargesOnlyUpToTheUsableScreenArea() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            JLabel content = new JLabel("Content with a large minimum size");
+            content.setMinimumSize(new Dimension(5000, 4000));
+            dialog.add(content);
+            dialog.setSize(100, 100);
+            WindowUtils.checkMinimumSize(dialog);
+        });
+
+        assertEquals(usable, onEdt(() -> dialog.getBounds()));
+    }
+
+    @Test
+    void centerFitsAWindowLargerThanTheScreen() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            dialog.setSize(5000, 4000);
+            WindowUtils.center(dialog);
+        });
+
+        assertInsideUsableArea();
+    }
+
+    @Test
+    void centerOnAParentFitsAWindowLargerThanTheScreen() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            parent = new JFrame();
+            parent.setBounds(usable.x + 50, usable.y + 50, 400, 300);
+            dialog.setSize(5000, 4000);
+            WindowUtils.center(dialog, parent);
+        });
+
+        assertInsideUsableArea();
+    }
+
+    @Test
+    void fitToScreenMovesAShownWindowCompletelyOntoTheScreen() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            dialog.setUndecorated(true);
+            dialog.setBounds(usable.x + usable.width - 100, usable.y + usable.height - 50, 300, 200);
+            dialog.setVisible(true);
+            WindowUtils.fitToScreen(dialog);
+        });
+
+        assertEquals(new Rectangle(usable.x + usable.width - 300, usable.y + usable.height - 200, 300, 200),
+                onEdt(() -> dialog.getBounds()));
+    }
+
+    @Test
+    void setReferenceSizeScalesFromFullHdAndFitsTheScreen() throws Exception {
+        Dimension[] packed = new Dimension[1];
+        Rectangle[] screen = new Rectangle[1];
+
+        SwingUtilities.invokeAndWait(() -> {
+            dialog.add(new JLabel("Small content"));
+            dialog.pack();
+            packed[0] = dialog.getSize();
+            screen[0] = dialog.getGraphicsConfiguration().getDevice().getDefaultConfiguration().getBounds();
+            WindowUtils.setReferenceSize(dialog, 300, 200);
+        });
+
+        Dimension expected = ScreenFit.limit(ScreenFit.referenceSize(packed[0], 300, 200, screen[0]), usable);
+        assertEquals(expected, onEdt(() -> dialog.getSize()));
+        assertInsideUsableArea();
+    }
+
+    private void assertInsideUsableArea() throws Exception {
+        Rectangle bounds = onEdt(() -> dialog.getBounds());
+        assertTrue(usable.contains(bounds), () -> "bounds " + bounds + " outside of " + usable);
+    }
+
+    static Rectangle usableAreaOfDefaultScreen() {
+        GraphicsConfiguration screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice()
+                .getDefaultConfiguration();
+        return ScreenFit.usableArea(screen.getBounds(), Toolkit.getDefaultToolkit().getScreenInsets(screen));
+    }
+
+    private static <T> T onEdt(java.util.function.Supplier<T> supplier) throws Exception {
+        Object[] result = new Object[1];
+        SwingUtilities.invokeAndWait(() -> result[0] = supplier.get());
+        @SuppressWarnings("unchecked")
+        T value = (T) result[0];
+        return value;
+    }
+}
