@@ -34,11 +34,6 @@
         </dependency>
 
         <dependency>
-            <groupId>org.lisasp.legacy</groupId>
-            <artifactId>uistate</artifactId>
-        </dependency>
-
-        <dependency>
             <groupId>com.formdev</groupId>
             <artifactId>flatlaf</artifactId>
         </dependency>
@@ -47,4 +42,17 @@
             <artifactId>jSystemThemeDetector</artifactId>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <java.util.prefs.userRoot>${project.build.directory}/prefs</java.util.prefs.userRoot>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

@@ -15,7 +15,6 @@ import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.lisasp.legacy.uistate.UIStateManager;
 
 class MaximizedLocationRefresherTest {
 
@@ -25,10 +24,7 @@ class MaximizedLocationRefresherTest {
     void createFrame() throws Exception {
         assumeFalse(GraphicsEnvironment.isHeadless());
         assumeTrue("sun.awt.X11.XToolkit".equals(Toolkit.getDefaultToolkit().getClass().getName()));
-        SwingUtilities.invokeAndWait(() -> {
-            frame = new JFrame();
-            UIStateManager.setParentPreferences(frame, new MemoryPreferences());
-        });
+        SwingUtilities.invokeAndWait(() -> frame = new JFrame());
     }
 
     @AfterEach
