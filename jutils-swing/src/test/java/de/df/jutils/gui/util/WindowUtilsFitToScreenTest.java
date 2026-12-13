@@ -3,9 +3,11 @@ package de.df.jutils.gui.util;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.awt.Dimension;
 import java.awt.GraphicsConfiguration;
+import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
@@ -162,6 +164,37 @@ class WindowUtilsFitToScreenTest {
         Dimension expected = ScreenFit.limit(ScreenFit.referenceSize(packed[0], 300, 200, screen[0]), usable);
         assertEquals(expected, onEdt(() -> dialog.getSize()));
         assertInsideUsableArea();
+    }
+
+    @Test
+    void setReferenceSizeUsesTheScreenOfTheParent() throws Exception {
+        GraphicsDevice other = otherScreenOfDifferentSize();
+        Dimension[] packed = new Dimension[1];
+        GraphicsConfiguration screen = other.getDefaultConfiguration();
+
+        SwingUtilities.invokeAndWait(() -> {
+            parent = new JFrame(screen);
+            dialog.add(new JLabel("Small content"));
+            dialog.pack();
+            packed[0] = dialog.getSize();
+            WindowUtils.setReferenceSize(dialog, parent, 300, 200);
+        });
+
+        Dimension expected = ScreenFit.limit(ScreenFit.referenceSize(packed[0], 300, 200, screen.getBounds()),
+                WindowUtils.usableArea(screen));
+        assertEquals(expected, onEdt(() -> dialog.getSize()));
+    }
+
+    private static GraphicsDevice otherScreenOfDifferentSize() {
+        GraphicsEnvironment environment = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        Rectangle defaultBounds = environment.getDefaultScreenDevice().getDefaultConfiguration().getBounds();
+        for (GraphicsDevice device : environment.getScreenDevices()) {
+            if (!device.getDefaultConfiguration().getBounds().getSize().equals(defaultBounds.getSize())) {
+                return device;
+            }
+        }
+        assumeTrue(false, "needs a second screen with a different size than the default screen");
+        return null;
     }
 
     private void assertInsideUsableArea() throws Exception {

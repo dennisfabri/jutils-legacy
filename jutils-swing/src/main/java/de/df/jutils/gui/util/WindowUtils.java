@@ -258,8 +258,18 @@ public final class WindowUtils {
      * its screen.
      */
     public static void setReferenceSize(Window w, int width, int height) {
+        setReferenceSize(w, null, width, height);
+    }
+
+    /**
+     * Like {@link #setReferenceSize(Window, int, int)}, but a window not shown yet is sized for the screen of the given
+     * parent, the window it will be centred on, instead of its owner's or the default screen.
+     *
+     * @param parent the window this window will be placed on, or null
+     */
+    public static void setReferenceSize(Window w, Window parent, int width, int height) {
         w.pack();
-        GraphicsConfiguration screen = targetScreen(w, null);
+        GraphicsConfiguration screen = targetScreen(w, parent);
         w.setSize(ScreenFit.referenceSize(w.getSize(), width, height, screen.getBounds()));
         fitToScreen(w, screen);
     }
