@@ -82,8 +82,9 @@ Listed bottom-up; the order in `<modules>` of the root `pom.xml` does not follow
 
 ## Documentation and Issues
 
-- `docs/issues/` tracks open findings from code work: one self-contained file per issue. When the issue is fixed and
-  verified, delete its file — the commit that fixes it is the record.
+- `docs/issues/` tracks open findings from code work: one self-contained file per issue, listed in
+  `docs/issues/README.md` with severity and size. When the issue is fixed and verified, delete its file and its row —
+  the commit that fixes it is the record.
 - A problem outside the scope of the current task becomes an issue there instead of being fixed in the same change.
 - `docs/chores/` tracks planned clean-ups that are not bugs, with the same rules: one file per chore, listed in
   `docs/chores/README.md` with severity and size, deleted once done.
