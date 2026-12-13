@@ -1,5 +1,6 @@
 package de.df.jutils.gui.util;
 
+import java.awt.GraphicsConfiguration;
 import java.awt.Window;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
@@ -28,8 +29,11 @@ final class WindowPositionMemory {
         int y = prefs.getInt(Y, Integer.MIN_VALUE);
         if (x != Integer.MIN_VALUE && y != Integer.MIN_VALUE) {
             window.setLocation(x, y);
-            if (!UIStateUtils.isOnScreen(window)) {
+            GraphicsConfiguration screen = WindowUtils.screenHoldingMost(window.getBounds());
+            if (screen == null) {
                 WindowUtils.center(window, parent);
+            } else {
+                WindowUtils.moveOntoScreen(window, screen);
             }
         }
         window.addComponentListener(new ComponentAdapter() {

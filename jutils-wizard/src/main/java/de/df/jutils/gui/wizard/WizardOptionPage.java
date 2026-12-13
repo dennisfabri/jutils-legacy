@@ -14,6 +14,8 @@ import javax.swing.SwingConstants;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
+import de.df.jutils.gui.util.UIUtils;
+
 public class WizardOptionPage extends AWizardPage implements UpdateListener {
 
     private final class JWizardPanel extends JPanel {
@@ -91,10 +93,11 @@ public class WizardOptionPage extends AWizardPage implements UpdateListener {
         } else {
             topdown.append(",4dlu:grow");
         }
-        panel.setLayout(new FormLayout("4dlu,fill:default:grow,4dlu", topdown.toString()));
+        JPanel content = new JPanel(new FormLayout("4dlu,fill:default:grow,4dlu", topdown.toString()));
+        panel.add(UIUtils.surroundWithScroller(content), BorderLayout.CENTER);
 
         if (explanation != null) {
-            panel.add(new JLabel(explanation), CC.xy(2, 2));
+            content.add(new JLabel(explanation), CC.xy(2, 2));
         }
 
         buttons = new JRadioButton[options.length];
@@ -104,7 +107,7 @@ public class WizardOptionPage extends AWizardPage implements UpdateListener {
             if (enabled != null) {
                 buttons[x].setEnabled(enabled[x]);
             }
-            panel.add(buttons[x], CC.xy(2, 3 + 3 + 2 * x));
+            content.add(buttons[x], CC.xy(2, 3 + 3 + 2 * x));
             buttons[x].addActionListener(arg0 -> {
                 notifyUpdate();
             });

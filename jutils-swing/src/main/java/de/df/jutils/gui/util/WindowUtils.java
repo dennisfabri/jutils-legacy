@@ -6,7 +6,9 @@ import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import javax.swing.AbstractAction;
@@ -175,29 +177,111 @@ public final class WindowUtils {
         } else {
             frame.setLocationRelativeTo(parent);
         }
+        fitToScreen(frame, targetScreen(frame, parent));
     }
 
     private static Rectangle getVirtualScreenBounds(Window w) {
         return w.getGraphicsConfiguration().getDevice().getDefaultConfiguration().getBounds();
     }
 
+    public static void safePack(Window window) {
+        window.pack();
+        fitToScreen(window);
+    }
+
+    /**
+     * Shrinks the window to the usable area of its screen (without taskbars and docks) and moves it completely onto
+     * it. A window not shown yet is fitted to the screen of its owner, or to the default screen.
+     */
+    public static void fitToScreen(Window window) {
+        fitToScreen(window, targetScreen(window, null));
+    }
+
+    static void fitToScreen(Window window, GraphicsConfiguration screen) {
+        Rectangle usable = usableArea(screen);
+        if (window.isMinimumSizeSet()) {
+            Dimension minimum = window.getMinimumSize();
+            Dimension limited = ScreenFit.limit(minimum, usable);
+            if (!limited.equals(minimum)) {
+                window.setMinimumSize(limited);
+            }
+        }
+        Rectangle bounds = window.getBounds();
+        Rectangle fitted = ScreenFit.fit(bounds, usable);
+        if (!fitted.equals(bounds)) {
+            window.setBounds(fitted);
+        }
+    }
+
+    static void moveOntoScreen(Window window, GraphicsConfiguration screen) {
+        window.setLocation(ScreenFit.moveInside(window.getBounds(), usableArea(screen)));
+    }
+
+    static GraphicsConfiguration targetScreen(Window window, Window parent) {
+        if (window.isShowing()) {
+            return screenOf(window);
+        }
+        Window reference = parent != null ? parent : window.getOwner();
+        if (reference != null) {
+            return screenOf(reference);
+        }
+        return GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDefaultConfiguration();
+    }
+
+    private static GraphicsConfiguration screenOf(Window window) {
+        if (window.isShowing()) {
+            GraphicsConfiguration screen = screenHoldingMost(window.getBounds());
+            if (screen != null) {
+                return screen;
+            }
+        }
+        return window.getGraphicsConfiguration();
+    }
+
+    static GraphicsConfiguration screenHoldingMost(Rectangle bounds) {
+        GraphicsDevice[] devices = GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices();
+        List<Rectangle> screens = new ArrayList<>();
+        for (GraphicsDevice device : devices) {
+            screens.add(device.getDefaultConfiguration().getBounds());
+        }
+        int index = ScreenFit.indexOfLargestOverlap(bounds, screens);
+        return index < 0 ? null : devices[index].getDefaultConfiguration();
+    }
+
+    private static Rectangle usableArea(GraphicsConfiguration screen) {
+        return ScreenFit.usableArea(screen.getBounds(), Toolkit.getDefaultToolkit().getScreenInsets(screen));
+    }
+
+    /**
+     * Sets a size meant for a Full HD screen (1920×1080 logical pixels): on larger screens it grows in proportion,
+     * on smaller ones it stays. The window never gets smaller than its packed size or larger than the usable area of
+     * its screen.
+     */
+    public static void setReferenceSize(Window w, int width, int height) {
+        w.pack();
+        GraphicsConfiguration screen = targetScreen(w, null);
+        w.setSize(ScreenFit.referenceSize(w.getSize(), width, height, screen.getBounds()));
+        fitToScreen(w, screen);
+    }
+
     public static void setSize(Window w, int width, int height) {
         w.pack();
         Dimension d = w.getSize();
         w.setSize(Math.max(width, d.width), Math.max(height, d.height));
+        fitToScreen(w);
     }
 
     public static void checkMinimumSize(Window w) {
-        int minWidth = w.getMinimumSize().width;
-        int minHeight = w.getMinimumSize().height;
+        checkMinimumSize(w, targetScreen(w, null));
+    }
+
+    static void checkMinimumSize(Window w, GraphicsConfiguration screen) {
+        Dimension minimum = ScreenFit.limit(w.getMinimumSize(), usableArea(screen));
         Dimension d = w.getSize();
-
-        int width = d.width;
-        int height = d.height;
-
-        if (width < minWidth || height < minHeight) {
-            w.setSize(Math.max(width, minWidth), Math.max(height, minHeight));
+        if (d.width < minimum.width || d.height < minimum.height) {
+            w.setSize(Math.max(d.width, minimum.width), Math.max(d.height, minimum.height));
         }
+        fitToScreen(w, screen);
     }
 
     public static void maximize(Frame f) {
