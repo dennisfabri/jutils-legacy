@@ -12,3 +12,4 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
+| [`createButtonsPanel` fails with a single button](jutils-issue-buttons-panel-single-button.md) | High | S | A column group with one column throws, so windows with a single button cannot open (JAuswertung `JBrokenTimelimitsFrame`). |
