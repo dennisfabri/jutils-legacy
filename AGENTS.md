@@ -50,8 +50,7 @@ Listed bottom-up; the order in `<modules>` of the root `pom.xml` does not follow
   every new key exists in both files.
 - A self-contained component may carry its own bundle next to its code, as `jutils-fontchooser` does
   (`fontchooser.properties` / `fontchooser_de.properties`). Both languages must have identical keys.
-- Never hardcode user-visible text in Java code. Properties files are UTF-8 without `\uXXXX` escapes;
-  `jutils.properties` and `jutils_de.properties` still have escapes until `docs/chores/properties-utf-8.md` is done.
+- Never hardcode user-visible text in Java code. Properties files are UTF-8 without `\uXXXX` escapes.
 
 ## Exceptions
 

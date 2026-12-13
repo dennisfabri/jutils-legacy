@@ -15,6 +15,9 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import de.df.jutils.gui.JInfiniteProgressDialog;
 import de.df.jutils.gui.util.AIconBundle;
 import de.df.jutils.gui.util.DialogUtils;
@@ -25,6 +28,8 @@ import de.df.jutils.i18n.util.JUtilsI18n;
 import de.df.jutils.print.api.PrintableCreator;
 
 public final class PrintExecutor {
+
+    private static Logger log = LoggerFactory.getLogger(PrintExecutor.class);
 
     private PrintExecutor() {
     }
@@ -71,17 +76,27 @@ public final class PrintExecutor {
                     Thread.currentThread().interrupt();
                     return;
                 } catch (ExecutionException e) {
-                    e.getCause().printStackTrace();
-                    printable = null;
+                    log.warn("Creating the printable failed", e.getCause());
+                    String message = errorMessage(e.getCause());
+                    DialogUtils.warn(parent, JUtilsI18n.get("de.dm.print.error.general.text", message),
+                            JUtilsI18n.get("de.dm.print.error.general.note", message));
+                    return;
                 }
                 if (printable == null) {
-                    DialogUtils.warn(parent, JUtilsI18n.get("de.dm.print.error.general.text"),
-                            JUtilsI18n.get("de.dm.print.error.general.note"));
+                    DialogUtils.warn(parent, JUtilsI18n.get("de.dm.print.error.general.text"), "");
                     return;
                 }
                 print(printable, jobname, showDialog, parent);
             }
         }.execute();
+    }
+
+    static String errorMessage(Throwable t) {
+        String message = t.getMessage();
+        if (message == null || message.isBlank()) {
+            return t.getClass().getName();
+        }
+        return message;
     }
 
     private static void setBusy(JFrame parent, boolean busy) {
@@ -105,14 +120,9 @@ public final class PrintExecutor {
 
         printable = new NotifyingPrintable(printable, new PrintResponder(idialog));
 
-        // wrap in a try/finally so table can be restored even if something
-        // fails
         try {
-            // EDTUtils.setEnabled(parent, false);
-
             PrinterJob job = null;
 
-            // display a print dialog
             if (showDialog) {
                 job = PageSetup.printDialog(jobname, printable);
                 if (job == null) {
@@ -122,23 +132,25 @@ public final class PrintExecutor {
             } else {
                 job = PageSetup.getPrinterJob(jobname, printable);
             }
-            // new Print(job, parent, idialog, cb).start();
             PrintQueue.getInstance().print(job);
             EDTUtils.setEnabled(parent, true);
         } catch (PrinterIOException e) {
-            DialogUtils.warn(parent, JUtilsI18n.get("de.dm.print.error.io.text"),
-                    JUtilsI18n.get("de.dm.print.error.io.note"));
-            e.printStackTrace();
+            log.warn("Printing failed", e);
+            String message = errorMessage(e);
+            DialogUtils.warn(parent, JUtilsI18n.get("de.dm.print.error.io.text", message),
+                    JUtilsI18n.get("de.dm.print.error.io.note", message));
             EDTUtils.setEnabled(parent, true);
         } catch (PrinterAbortException e) {
-            DialogUtils.warn(parent, JUtilsI18n.get("de.dm.print.error.abort.text"),
-                    JUtilsI18n.get("de.dm.print.error.abort.note"));
-            e.printStackTrace();
+            log.warn("Printing failed", e);
+            String message = errorMessage(e);
+            DialogUtils.warn(parent, JUtilsI18n.get("de.dm.print.error.abort.text", message),
+                    JUtilsI18n.get("de.dm.print.error.abort.note", message));
             EDTUtils.setEnabled(parent, true);
         } catch (PrinterException e) {
-            DialogUtils.warn(parent, JUtilsI18n.get("de.dm.print.error.general.text"),
-                    JUtilsI18n.get("de.dm.print.error.general.note"));
-            e.printStackTrace();
+            log.warn("Printing failed", e);
+            String message = errorMessage(e);
+            DialogUtils.warn(parent, JUtilsI18n.get("de.dm.print.error.general.text", message),
+                    JUtilsI18n.get("de.dm.print.error.general.note", message));
             EDTUtils.setEnabled(parent, true);
         }
     }
