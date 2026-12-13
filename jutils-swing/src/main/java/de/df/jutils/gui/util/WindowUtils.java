@@ -248,7 +248,7 @@ public final class WindowUtils {
         return index < 0 ? null : devices[index].getDefaultConfiguration();
     }
 
-    private static Rectangle usableArea(GraphicsConfiguration screen) {
+    static Rectangle usableArea(GraphicsConfiguration screen) {
         return ScreenFit.usableArea(screen.getBounds(), Toolkit.getDefaultToolkit().getScreenInsets(screen));
     }
 

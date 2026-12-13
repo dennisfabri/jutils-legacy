@@ -58,6 +58,27 @@ final class ScreenFit {
         return new Point(Math.max(x, usable.x), Math.max(y, usable.y));
     }
 
+    static int indexOfScreen(Rectangle remembered, List<Rectangle> screens) {
+        int index = screens.indexOf(remembered);
+        return index >= 0 ? index : indexOfLargestOverlap(remembered, screens);
+    }
+
+    static Rectangle moveToScreen(Rectangle window, List<Rectangle> screens, Rectangle target, Rectangle targetUsable) {
+        Rectangle moved = new Rectangle(window);
+        int source = indexOfLargestOverlap(window, screens);
+        if (source >= 0) {
+            Rectangle origin = screens.get(source);
+            moved.translate(target.x - origin.x, target.y - origin.y);
+        }
+        return fit(moved, targetUsable);
+    }
+
+    static Rectangle center(Dimension size, Rectangle usable) {
+        Rectangle centered = new Rectangle(usable.x + (usable.width - size.width) / 2,
+                usable.y + (usable.height - size.height) / 2, size.width, size.height);
+        return fit(centered, usable);
+    }
+
     static int indexOfLargestOverlap(Rectangle window, List<Rectangle> screens) {
         int index = -1;
         long largest = 0;

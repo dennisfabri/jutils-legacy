@@ -114,4 +114,53 @@ class ScreenFitTest {
         assertEquals(-1, ScreenFit.indexOfLargestOverlap(new Rectangle(5000, 5000, 300, 200), screens));
         assertEquals(-1, ScreenFit.indexOfLargestOverlap(new Rectangle(1920, 0, 300, 200), screens));
     }
+
+    private static final Rectangle LEFT = new Rectangle(-1920, 0, 1920, 1080);
+    private static final Rectangle RIGHT = new Rectangle(0, 0, 1920, 1080);
+    private static final Rectangle LEFT_USABLE = new Rectangle(-1920, 0, 1920, 1040);
+
+    @Test
+    void rememberedScreenIsFoundByItsBounds() {
+        List<Rectangle> screens = List.of(new Rectangle(0, 0, 3840, 2160), new Rectangle(0, 0, 1920, 1080));
+
+        assertEquals(1, ScreenFit.indexOfScreen(new Rectangle(0, 0, 1920, 1080), screens));
+    }
+
+    @Test
+    void rememberedScreenWithChangedBoundsIsTheOneHoldingMostOfIt() {
+        assertEquals(0, ScreenFit.indexOfScreen(new Rectangle(-1920, 0, 2560, 1440), List.of(LEFT, RIGHT)));
+    }
+
+    @Test
+    void rememberedScreenOverlappingNoScreenIsNotFound() {
+        assertEquals(-1, ScreenFit.indexOfScreen(new Rectangle(5000, 0, 1920, 1080), List.of(LEFT, RIGHT)));
+    }
+
+    @Test
+    void windowMovedToAnotherScreenKeepsItsPositionRelativeToTheScreen() {
+        assertEquals(new Rectangle(-1820, 100, 800, 600),
+                ScreenFit.moveToScreen(new Rectangle(100, 100, 800, 600), List.of(LEFT, RIGHT), LEFT, LEFT_USABLE));
+    }
+
+    @Test
+    void windowMovedToAnotherScreenIsFittedToItsUsableArea() {
+        assertEquals(new Rectangle(-800, 440, 800, 600),
+                ScreenFit.moveToScreen(new Rectangle(1500, 600, 800, 600), List.of(LEFT, RIGHT), LEFT, LEFT_USABLE));
+    }
+
+    @Test
+    void windowOnNoScreenIsFittedToTheTargetScreen() {
+        assertEquals(new Rectangle(-800, 440, 800, 600),
+                ScreenFit.moveToScreen(new Rectangle(9000, 9000, 800, 600), List.of(LEFT, RIGHT), LEFT, LEFT_USABLE));
+    }
+
+    @Test
+    void centeredWindowLiesInTheMiddleOfTheUsableArea() {
+        assertEquals(new Rectangle(-1360, 220, 800, 600), ScreenFit.center(new Dimension(800, 600), LEFT_USABLE));
+    }
+
+    @Test
+    void centeredWindowLargerThanTheUsableAreaIsReducedToIt() {
+        assertEquals(LEFT_USABLE, ScreenFit.center(new Dimension(5000, 4000), LEFT_USABLE));
+    }
 }
