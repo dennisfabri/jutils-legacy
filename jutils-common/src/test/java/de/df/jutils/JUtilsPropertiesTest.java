@@ -1,5 +1,6 @@
 package de.df.jutils;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -27,5 +28,22 @@ class JUtilsPropertiesTest {
     @Test
     void defaultPrintErrorTextIsEnglish() {
         assertEquals("The print job failed.", root.getString("de.dm.print.error.general.text"));
+    }
+
+    @Test
+    void printErrorTitlesExistInEnglish() {
+        assertAll(
+                () -> assertEquals("Printer communication error", root.getString("de.dm.print.error.io.title")),
+                () -> assertEquals("Print job cancelled", root.getString("de.dm.print.error.abort.title")),
+                () -> assertEquals("Print error", root.getString("de.dm.print.error.general.title")));
+    }
+
+    @Test
+    void printErrorTitlesExistInGerman() {
+        assertAll(
+                () -> assertEquals("Kommunikationsfehler mit dem Drucker",
+                        german.getString("de.dm.print.error.io.title")),
+                () -> assertEquals("Druckauftrag abgebrochen", german.getString("de.dm.print.error.abort.title")),
+                () -> assertEquals("Druckfehler", german.getString("de.dm.print.error.general.title")));
     }
 }
