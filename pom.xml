@@ -25,7 +25,6 @@
         <jgoodies-forms.version>1.9.0</jgoodies-forms.version>
         <l2fprod.version>7.4.0-SNAPSHOT</l2fprod.version>
         <filechooser.version>1.0.0-SNAPSHOT</filechooser.version>
-        <uistate.version>0.6.0-SNAPSHOT</uistate.version>
         <flatlaf.version>3.7.2</flatlaf.version>
         <jSystemThemeDetector.version>3.9</jSystemThemeDetector.version>
 
@@ -125,11 +124,6 @@
                 <groupId>org.lisasp.swing</groupId>
                 <artifactId>filechooser-core</artifactId>
                 <version>${filechooser.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.lisasp.legacy</groupId>
-                <artifactId>uistate</artifactId>
-                <version>${uistate.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.commons</groupId>

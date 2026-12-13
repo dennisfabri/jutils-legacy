@@ -2,18 +2,9 @@ package de.df.jutils.gui.util;
 
 import java.awt.Frame;
 import java.awt.Window;
-import java.io.PrintStream;
-import java.util.List;
-import java.util.ListIterator;
 import java.util.prefs.Preferences;
 
-import org.lisasp.legacy.uistate.UIStateHandler;
-import org.lisasp.legacy.uistate.UIStateManager;
-import org.lisasp.legacy.uistate.handlers.JListStateHandler;
-import org.lisasp.legacy.uistate.handlers.JTabbedPaneStateHandler;
-import org.lisasp.legacy.uistate.handlers.JTableStateHandler;
-import org.lisasp.legacy.uistate.handlers.JTreeStateHandler;
-import org.lisasp.legacy.uistate.handlers.JViewportStateHandler;
+import javax.swing.JSplitPane;
 
 public final class UIStateUtils {
 
@@ -34,7 +25,7 @@ public final class UIStateUtils {
             WindowUtils.checkMinimumSize(window);
             WindowUtils.center(window, parent);
 
-            UIStateManager.manage(window, name);
+            new WindowStateMemory(node("windows", name)).attach(window);
             WindowUtils.checkMinimumSize(window);
             if (!isOnScreen(window)) {
                 WindowUtils.center(window, parent);
@@ -76,11 +67,24 @@ public final class UIStateUtils {
      * stored position, the window is centered on its parent, or keeps its current position if there is no parent.
      */
     public static void managePosition(Window parent, Window w, String name) {
-        Preferences prefs = UIStateManager.getPreferences().node("positions").node(positionNodeName(name));
+        Preferences prefs = node("positions", name);
         EDTUtils.executeOnEDT(() -> new WindowPositionMemory(prefs).attach(w, parent));
     }
 
-    static String positionNodeName(String name) {
+    /**
+     * Remembers the divider location of a split pane. Call it after setting the default location; a remembered
+     * location replaces it when the split pane is shown.
+     */
+    public static void rememberDivider(JSplitPane split, String name) {
+        Preferences prefs = node("dividers", name);
+        EDTUtils.executeOnEDT(() -> new DividerLocationMemory(prefs).attach(split));
+    }
+
+    private static Preferences node(String kind, String name) {
+        return Preferences.userRoot().node("jauswertung/uistate").node(kind).node(nodeName(name));
+    }
+
+    static String nodeName(String name) {
         String plain = name.replace('/', '_');
         if (plain.length() <= Preferences.MAX_NAME_LENGTH) {
             return plain;
@@ -103,33 +107,6 @@ public final class UIStateUtils {
 
     public static void uistatemanage(Window w) {
         uistatemanage(null, w);
-    }
-
-    public static void initUIState() {
-        try {
-            UIStateManager.setPreferences(Preferences.userRoot().node("jauswertung/uistate"));
-            List<UIStateHandler> l = UIStateManager.getDefaultHandlers();
-            ListIterator<UIStateHandler> li = l.listIterator();
-            while (li.hasNext()) {
-                Object o = li.next();
-                if (o instanceof JTreeStateHandler || o instanceof JListStateHandler || o instanceof JTableStateHandler
-                        || o instanceof JViewportStateHandler || o instanceof JTabbedPaneStateHandler) {
-                    li.remove();
-                }
-            }
-            UIStateManager.setDefaultHandlers(l);
-            l = UIStateManager.getDefaultHandlers();
-            PrintStream err = System.err;
-            if (l.size() != 4) {
-                err.println("Changes in UIStateManager:");
-                li = l.listIterator();
-                while (li.hasNext()) {
-                    err.println("  " + li.next());
-                }
-            }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
     }
 
     private UIStateUtils() {
