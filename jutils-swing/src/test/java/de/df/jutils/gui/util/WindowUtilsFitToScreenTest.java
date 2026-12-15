@@ -136,8 +136,12 @@ class WindowUtilsFitToScreenTest {
         SwingUtilities.invokeAndWait(() -> WindowUtils.fitToScreen(dialog));
         assertTrue(WindowSettling.becomesStable(boundsUnchanged()));
 
-        assertEquals(new Rectangle(usable.x + usable.width - 300, usable.y + usable.height - 200, 300, 200),
-                onEdt(() -> dialog.getBounds()));
+        Rectangle bounds = onEdt(() -> dialog.getBounds());
+        assertEquals(new Dimension(300, 200), bounds.getSize());
+        assertEquals(usable.x + usable.width - 300, bounds.x);
+        // On X11 with several monitors AWT may report no insets for a screen whose panel the window manager still keeps
+        // free, so the window can end up above the bottom of the usable area
+        assertTrue(usable.contains(bounds), () -> "bounds " + bounds + " outside of " + usable);
     }
 
     private BooleanSupplier boundsUnchanged() {
