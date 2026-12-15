@@ -38,7 +38,7 @@ final class LabeledBorder extends AbstractBorder {
 
     @Override
     public void paintBorder(final Component c, final Graphics g, final int x1, final int y1, final int w, final int h) {
-        int h1 = Math.max(2 + 2 * vgap + getFontHeight(g), minheight);
+        int h1 = Math.max(2 + 2 * vgap + getFontHeight(c), minheight);
         Color start = ColorUtils.calculateColor(UIManager.getColor("Panel.background"), Color.BLACK, 0.1);
         Color end = UIManager.getColor("InternalFrame.activeTitleGradient");
         Color foreground = UIManager.getColor("InternalFrame.activeTitleForeground");
@@ -60,13 +60,12 @@ final class LabeledBorder extends AbstractBorder {
         }
         Color mix = paintGradient((Graphics2D) g, x1, y1, w, h1, start, end);
         foreground = ColorUtils.contrastColor(mix, foreground);
-        drawText((Graphics2D) g, x1, y1, w, h1, name, foreground);
+        drawText((Graphics2D) g, x1, y1, w, h1, name, foreground, getTitleFont(c));
     }
 
     @Override
     public Insets getBorderInsets(final Component c, final Insets insets) {
-        Graphics g = c.getGraphics();
-        int size = getFontHeight(g);
+        int size = getFontHeight(c);
         insets.top = Math.max(2 + 2 * vgap + size, minheight);
         insets.left = 0;
         insets.bottom = 0;
@@ -74,17 +73,18 @@ final class LabeledBorder extends AbstractBorder {
         return insets;
     }
 
-    private int getFontHeight(Graphics g) {
-        int size;
-        if (g != null) {
-            Font f = g.getFont();
-            Graphics2D g2d = (Graphics2D) g;
-            Rectangle2D r2d = f.getStringBounds(name, g2d.getFontRenderContext());
-            size = (int) Math.ceil(r2d.getHeight());
-        } else {
-            size = 12;
+    private int getFontHeight(Component c) {
+        Font f = getTitleFont(c);
+        if (f == null) {
+            return 12;
         }
-        return size;
+        Rectangle2D r2d = f.getStringBounds(name, c.getFontMetrics(f).getFontRenderContext());
+        return (int) Math.ceil(r2d.getHeight());
+    }
+
+    private static Font getTitleFont(Component c) {
+        Font f = UIManager.getFont("TitledBorder.font");
+        return f != null ? f : c.getFont();
     }
 
     @Override
@@ -128,22 +128,19 @@ final class LabeledBorder extends AbstractBorder {
         return minheight;
     }
 
-    private void drawText(Graphics2D g2, int x, int y, int width, int height, String text, Color foreground) {
-        // Draw the text (if any)
+    private void drawText(Graphics2D g2, int x, int y, int width, int height, String text, Color foreground,
+            Font font) {
         if (text != null) {
             if (DesignInit.ANTIALISED_TEXT) {
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             }
 
-            Font f = UIManager.getFont("TitledBorder.font");
-            g2.setFont(f);
-            if (foreground != null) {
-                g2.setColor(foreground);
-            }
-
             x += hgap;
 
             JLabel label = new JLabel(text);
+            if (font != null) {
+                label.setFont(font);
+            }
             label.setForeground(foreground);
             g2.translate(x, y);
             label.setBounds(0, 0, width, height);
