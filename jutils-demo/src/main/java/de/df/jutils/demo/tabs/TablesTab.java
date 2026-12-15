@@ -8,11 +8,9 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.TableColumnModel;
-import javax.swing.table.TableModel;
 
 import de.df.jutils.demo.DemoTab;
 import de.df.jutils.demo.DemoUtils;
-import de.df.jutils.gui.jtable.BasicTableModel;
 import de.df.jutils.gui.jtable.ColumnGroup;
 import de.df.jutils.gui.jtable.GroupableTableHeader;
 import de.df.jutils.gui.jtable.JFittingTable;
@@ -20,7 +18,6 @@ import de.df.jutils.gui.jtable.JGroupableTable;
 import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.jtable.SimpleTableModel;
-import de.df.jutils.gui.jtable.TableSorter;
 
 public final class TablesTab implements DemoTab {
 
@@ -37,7 +34,6 @@ public final class TablesTab implements DemoTab {
         panel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
         panel.add(DemoUtils.withDescription("JFittingTable + alternating rows + AlignmentCellRenderer", fitting()));
         panel.add(DemoUtils.withDescription("JGroupableTable with ColumnGroup", groupable()));
-        panel.add(DemoUtils.withDescription("TableSorter - click a header to sort", sortable()));
         panel.add(DemoUtils.withDescription("JPrintTable", printTable()));
         return panel;
     }
@@ -65,15 +61,6 @@ public final class TablesTab implements DemoTab {
         second.add(columns.getColumn(4));
         header.addColumnGroup(first);
         header.addColumnGroup(second);
-        return new JScrollPane(table);
-    }
-
-    private static JComponent sortable() {
-        TableModel model = new BasicTableModel(new Object[] { "Name", "Points", "Time" }, rows(),
-                new Class<?>[] { String.class, Integer.class, String.class });
-        JTable table = new JTable();
-        TableSorter sorter = new TableSorter(model, table.getTableHeader());
-        table.setModel(sorter);
         return new JScrollPane(table);
     }
 

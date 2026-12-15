@@ -117,11 +117,6 @@ public class JWarningTextField extends JTextField {
         }
     }
 
-    public void disableSpecialStrings() {
-        specials = null;
-        updateOk();
-    }
-
     private String[] forbidden;
 
     public boolean isForbiddenString() {

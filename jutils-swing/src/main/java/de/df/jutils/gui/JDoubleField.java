@@ -131,12 +131,6 @@ public class JDoubleField extends JWarningTextField {
         repaint();
     }
 
-    @Override
-    public void disableSpecialStrings() {
-        specials = null;
-        repaint();
-    }
-
     public boolean isValidDouble() {
         return isOk();
     }

@@ -85,7 +85,6 @@ class TipOfTheDayTest {
 
         tips.setCurrentIndex(7);
 
-        assertEquals(1, tips.getCurrentIndex());
         assertEquals("b", tips.getCurrentTip());
     }
 

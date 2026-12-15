@@ -26,10 +26,6 @@ public class TipOfTheDay {
         return tips.isEmpty();
     }
 
-    public int getCurrentIndex() {
-        return current;
-    }
-
     public void setCurrentIndex(int index) {
         current = tips.isEmpty() ? 0 : Math.floorMod(index, tips.size());
     }
