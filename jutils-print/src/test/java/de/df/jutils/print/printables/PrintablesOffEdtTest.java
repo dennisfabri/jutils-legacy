@@ -3,8 +3,10 @@ package de.df.jutils.print.printables;
 import static de.df.jutils.print.printables.SwingThreadRecorder.a4;
 import static de.df.jutils.print.printables.SwingThreadRecorder.graphics;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 import java.awt.Graphics;
+import java.awt.GraphicsEnvironment;
 import java.util.List;
 
 import javax.swing.JComponent;
@@ -76,6 +78,7 @@ class PrintablesOffEdtTest {
 
     @Test
     void textTablePrintableReadsAndPaintsTheTableOnTheEdt() throws Exception {
+        assumeFalse(GraphicsEnvironment.isHeadless());
         JTable[] table = new JTable[1];
         SwingUtilities.invokeAndWait(() -> table[0] = new RecordingTable());
         TextTablePrintable printable = new TextTablePrintable(table[0]);
