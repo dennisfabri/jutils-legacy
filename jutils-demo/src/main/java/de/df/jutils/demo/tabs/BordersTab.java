@@ -3,7 +3,6 @@ package de.df.jutils.demo.tabs;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.GridLayout;
-import java.awt.Polygon;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 
@@ -25,7 +24,6 @@ import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.border.IconBorder;
 import de.df.jutils.gui.border.InsetsBorder;
 import de.df.jutils.gui.border.ShadowBorder;
-import sl.shapes.RoundPolygon;
 
 public final class BordersTab implements DemoTab {
 
@@ -50,7 +48,6 @@ public final class BordersTab implements DemoTab {
         iconPanel.add(iconField);
         panel.add(iconPanel);
         panel.add(decorated());
-        panel.add(roundPolygon());
         panel.add(colors());
         return panel;
     }
@@ -80,24 +77,6 @@ public final class BordersTab implements DemoTab {
         JPanel panel = new JPanel(new java.awt.GridBagLayout());
         panel.add(field);
         return panel;
-    }
-
-    private static JComponent roundPolygon() {
-        return new JComponent() {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                int w = getWidth();
-                int h = getHeight();
-                Polygon polygon = new Polygon(new int[] { w / 6, w * 5 / 6, w / 2 }, new int[] { h * 5 / 6, h * 5 / 6, h / 6 }, 3);
-                g2.setColor(new Color(0x3A7BD5));
-                g2.fill(new RoundPolygon(polygon, 20));
-                g2.setColor(Color.WHITE);
-                g2.drawString("RoundPolygon", w / 2 - 36, h / 2 + 16);
-                g2.dispose();
-            }
-        };
     }
 
     private static JComponent colors() {

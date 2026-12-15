@@ -41,10 +41,6 @@ public class JSignal extends JComponent {
         repaint();
     }
 
-    public Color getBasecolor() {
-        return basecolor;
-    }
-
     public void setBasecolor(Color basecolor) {
         this.basecolor = basecolor;
         repaint();

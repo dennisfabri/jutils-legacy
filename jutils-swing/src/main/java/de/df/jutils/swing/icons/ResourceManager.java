@@ -28,27 +28,6 @@ public class ResourceManager {
                 ResourceManager.class.getClassLoader());
     }
 
-    public int readInteger(String key) {
-        int val = 0;
-        try {
-            val = Integer.parseInt(properties.getString(key));
-
-        } catch (Exception ex) {
-            // ignore
-        }
-        return val;
-    }
-
-    public int readInteger(String key, int radix) {
-        int val = 0;
-        try {
-            val = Integer.parseInt(properties.getString(key), radix);
-        } catch (Exception ex) {
-            System.err.println(ex.getMessage());
-        }
-        return val;
-    }
-
     public String readString(String key) {
         return properties.getString(key);
     }

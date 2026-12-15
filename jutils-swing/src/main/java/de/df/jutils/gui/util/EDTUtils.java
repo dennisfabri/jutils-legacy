@@ -66,10 +66,6 @@ public final class EDTUtils {
         executeOnEDT(new AddItemRunnable<T>(jbc, o));
     }
 
-    public static void setSelctedIndex(JComboBox<?> jbc, int i) {
-        executeOnEDT(new IndexSelectionRunnable(jbc, i));
-    }
-
     public static void setRowHeight(JTable t, int h) {
         executeOnEDT(new RowHeightRunnable(t, h, -1));
     }
@@ -300,22 +296,6 @@ public final class EDTUtils {
         @Override
         public void run() {
             w.addItem(o);
-        }
-    }
-
-    private static final class IndexSelectionRunnable implements Runnable {
-
-        private JComboBox<?> w;
-        private int i;
-
-        private IndexSelectionRunnable(JComboBox<?> w, int i) {
-            this.w = w;
-            this.i = i;
-        }
-
-        @Override
-        public void run() {
-            w.setSelectedIndex(i);
         }
     }
 

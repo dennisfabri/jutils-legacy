@@ -169,10 +169,6 @@ public class JOptionsFrame extends JFrame {
         listeners.addLast(listener);
     }
 
-    public void removeOptionsListener(OptionsListener listener) {
-        listeners.remove(listener);
-    }
-
     public static interface OptionsListener {
         void apply();
 

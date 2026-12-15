@@ -236,26 +236,6 @@ public abstract class AbstractComponentDecorator {
         return visible;
     }
 
-    /** Change the current decorated bounds. */
-    public void setDecorationBounds(int x, int y, int w, int h) {
-        if (this.bounds == null) {
-            this.bounds = new Rectangle(x, y, w, h);
-        } else {
-            this.bounds.setBounds(x, y, w, h);
-        }
-        synch();
-    }
-
-    /** Change the current decorated bounds. */
-    public void setDecorationBounds(Rectangle bounds) {
-        if (this.bounds == null) {
-            this.bounds = bounds;
-        } else {
-            this.bounds.setBounds(bounds);
-        }
-        synch();
-    }
-
     /**
      * Return the bounds, relative to the decorated component, of the decoration.
      * The default covers the entire component. Note that this method will be called

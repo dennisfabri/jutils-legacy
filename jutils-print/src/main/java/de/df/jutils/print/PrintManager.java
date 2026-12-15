@@ -212,10 +212,6 @@ public final class PrintManager {
         return hfp;
     }
 
-    public static String getDate() {
-        return date;
-    }
-
     public static void setDatum(String datum) {
         PrintManager.date = StringTools.firstLine(datum);
     }

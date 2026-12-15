@@ -121,13 +121,6 @@ public class JWizard extends JPanel {
         }
     }
 
-    public synchronized void removeListener(Object listener) {
-        if (listener == null) {
-            throw new NullPointerException();
-        }
-        listeners.remove(listener);
-    }
-
     public void notifyUpdate() {
         @SuppressWarnings("rawtypes")
         ListIterator li = listeners.listIterator();
