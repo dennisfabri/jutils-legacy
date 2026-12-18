@@ -12,6 +12,7 @@ import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
 import de.df.jutils.graphics.ColorUtils;
+import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.util.GraphicsUtils;
 
 public class JGradientLabel extends JPanel {
@@ -55,10 +56,9 @@ public class JGradientLabel extends JPanel {
     private void init() {
         setLayout(new BorderLayout());
         label.setBorder(new EmptyBorder(0, 5, 0, 5));
-        // label.setForeground(UIManager.getColor("textHighlightText"));
         add(label, BorderLayout.CENTER);
         setOpaque(true);
-        left = UIManager.getColor("textHighlight");
+        left = JTableUtils.getOddDefault();
         right = getBackground();
     }
 
