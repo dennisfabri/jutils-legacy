@@ -1,0 +1,25 @@
+# PluginManager holds two monitors while waiting for the EDT
+
+## Problem
+
+`PluginManager.sendDataUpdateEventInternal` (`jutils-plugin`, `PluginManager.java:297`) takes `synchronized (this)`
+for the loop over all plugins, and per plugin `synchronized (UPDATER)` (a static `DataUpdateRunnable`) around
+`EDTUtils.executeOnEDT`, which is `invokeAndWait` when called off the EDT.
+
+If a background thread sends an update event while the EDT sends one, the background thread holds `this` and waits for
+the EDT, and the EDT waits for `this`: the UI freezes. Re-entrancy is detected by walking the current thread's stack
+(`ThreadUtils.isRecursion`), which cannot see the other thread; `events.size()` is read without the lock.
+
+JAuswertung has 91 `sendDataUpdateEvent` call sites. No sender off the EDT was found, so the deadlock is latent, but
+nothing prevents one. Found by the architecture review of 2026-12-18.
+
+## Proposal
+
+Queue events and drain the queue on the EDT only: on the EDT dispatch directly (re-entrant sends append to the queue),
+off the EDT `invokeLater` the drain. No monitor is held while waiting for the EDT; the stack walk goes away. Log
+listener failures instead of printing them.
+
+## Acceptance criteria
+
+- A test sends events from the EDT and from a second thread at once without blocking.
+- Events still reach all plugins in order, and an event sent while dispatching is delivered after the current one.
