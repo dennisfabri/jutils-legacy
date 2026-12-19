@@ -8,6 +8,8 @@ import java.awt.print.PrinterException;
 import java.awt.print.PrinterJob;
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.print.PrintService;
 import javax.print.attribute.Size2DSyntax;
@@ -16,6 +18,7 @@ import javax.print.attribute.standard.MediaSize.ISO;
 import de.df.jutils.gui.util.DialogUtils;
 
 public final class PageSetup {
+    private static final Logger log = LoggerFactory.getLogger(PageSetup.class);
 
     public static final float DPI = 72;
 
@@ -106,7 +109,7 @@ public final class PageSetup {
             try {
                 pj.setPrintService(printService);
             } catch (PrinterException pe) {
-                pe.printStackTrace();
+                log.error("Could not select print service", pe);
             }
             PageFormat pf = getPageFormat(jobname);
             PageFormat pf2 = pj.pageDialog(pf);

@@ -5,10 +5,13 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.LinkedList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.imageio.ImageIO;
 
 class PageContainer implements AutoCloseable {
+    private static final Logger log = LoggerFactory.getLogger(PageContainer.class);
 
     private LinkedList<byte[]> files = new LinkedList<>();
 
@@ -29,9 +32,9 @@ class PageContainer implements AutoCloseable {
             ImageIO.write(img, "png", bos);
             files.add(bos.toByteArray());
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            log.error("Could not store page image", ioe);
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Could not store page image", re);
         }
     }
 
@@ -40,11 +43,9 @@ class PageContainer implements AutoCloseable {
             ByteArrayInputStream bis = new ByteArrayInputStream(files.get(index));
             return ImageIO.read(bis);
         } catch (IOException ioe) {
-            ioe.printStackTrace();
-            // Nothing to do
+            log.error("Could not read page image", ioe);
         } catch (RuntimeException re) {
-            re.printStackTrace();
-            // Nothing to do
+            log.error("Could not read page image", re);
         }
         return null;
     }

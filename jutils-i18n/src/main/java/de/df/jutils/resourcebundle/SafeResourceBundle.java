@@ -2,8 +2,11 @@ package de.df.jutils.resourcebundle;
 
 import java.util.Enumeration;
 import java.util.ResourceBundle;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class SafeResourceBundle extends ResourceBundle {
+    private static final Logger log = LoggerFactory.getLogger(SafeResourceBundle.class);
 
     private ResourceBundle parentBundle;
 
@@ -30,7 +33,7 @@ public final class SafeResourceBundle extends ResourceBundle {
             return parentBundle.getString(id);
         } catch (RuntimeException e) {
             if (isVerbose()) {
-                e.printStackTrace();
+                log.warn("Missing resource", e);
             }
         }
         return id;

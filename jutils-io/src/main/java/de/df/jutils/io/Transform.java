@@ -58,8 +58,7 @@ public final class Transform {
             Transform.transformDocument2XML(bos, null, doc);
             return bos.toByteArray();
         } catch (TransformerException e) {
-            e.printStackTrace();
-            throw new IOException();
+            throw new IOException("Could not serialise XML document", e);
         }
     }
 }

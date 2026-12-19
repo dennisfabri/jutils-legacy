@@ -1,6 +1,8 @@
 package de.df.jutils.gui.autocomplete;
 
 import java.io.File;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.swing.text.BadLocationException;
 import javax.swing.text.JTextComponent;
@@ -9,6 +11,7 @@ import javax.swing.text.JTextComponent;
  * Based on code by Santhosh Kumar: http://jroller.com/page/santhosh/20050620#file_path_autocompletion
  */
 public class FileAutoCompleter extends AutoCompleter {
+    private static final Logger log = LoggerFactory.getLogger(FileAutoCompleter.class);
 
     public FileAutoCompleter(JTextComponent comp) {
         super(comp);
@@ -56,7 +59,7 @@ public class FileAutoCompleter extends AutoCompleter {
         try {
             textComp.getDocument().insertString(textComp.getCaretPosition(), selected.substring(prefixlen), null);
         } catch (BadLocationException e) {
-            e.printStackTrace();
+            log.error("Could not insert autocomplete selection", e);
         }
     }
 

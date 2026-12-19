@@ -8,6 +8,8 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionListener;
 import java.util.LinkedList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.swing.Icon;
 import javax.swing.JButton;
@@ -28,6 +30,7 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.i18n.util.JUtilsI18n;
 
 public class JUndoButton<T> extends JPanel {
+    private static final Logger log = LoggerFactory.getLogger(JUndoButton.class);
 
     private static final long serialVersionUID = 4682235122685742658L;
 
@@ -142,7 +145,7 @@ public class JUndoButton<T> extends JPanel {
             try {
                 ul.undo(this, index);
             } catch (Exception t) {
-                t.printStackTrace();
+                log.error("Undo listener failed", t);
             }
         }
     }

@@ -1,6 +1,8 @@
 package org.jdesktop.swinghelper.debug;
 
 import java.lang.ref.WeakReference;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.swing.JComponent;
 import javax.swing.RepaintManager;
@@ -23,6 +25,7 @@ import javax.swing.SwingUtilities;
  * @author Scott Delap some improvements from Alexander Potochkin
  */
 public class CheckThreadViolationRepaintManager extends RepaintManager {
+    private static final Logger log = LoggerFactory.getLogger(CheckThreadViolationRepaintManager.class);
     private WeakReference<JComponent> lastComponent;
 
     @Override
@@ -59,12 +62,9 @@ public class CheckThreadViolationRepaintManager extends RepaintManager {
                 return;
             }
             lastComponent = new WeakReference<>(c);
-            System.err.println();
-            System.err.println("EDT violation detected");
-            System.err.println(c);
-            for (StackTraceElement st : stackTrace) {
-                System.err.println("\tat " + st);
-            }
+            IllegalStateException violation = new IllegalStateException("EDT violation");
+            violation.setStackTrace(stackTrace);
+            log.error("EDT violation detected: {}", c, violation);
         }
     }
 

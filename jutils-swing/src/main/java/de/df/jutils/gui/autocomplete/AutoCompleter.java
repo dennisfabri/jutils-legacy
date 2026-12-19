@@ -5,6 +5,8 @@ import java.awt.IllegalComponentStateException;
 import java.awt.event.ActionEvent;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.swing.AbstractAction;
 import javax.swing.Action;
@@ -26,6 +28,7 @@ import javax.swing.text.JTextComponent;
  * Based on code by Santhosh Kumar: http://jroller.com/page/santhosh/20050620#file_path_autocompletion
  */
 abstract class AutoCompleter {
+    private static final Logger log = LoggerFactory.getLogger(AutoCompleter.class);
 
     private Action acceptAction = new AcceptAction(AUTOCOMPLETER);
     private DocumentListener documentListener = new PopupDocumentListener();
@@ -103,7 +106,7 @@ abstract class AutoCompleter {
                     x = (int) Math.round(textComp.modelToView2D(pos).getX());
                 } catch (BadLocationException e) {
                     // this should never happen!!!
-                    e.printStackTrace();
+                    log.error("Could not position autocomplete popup", e);
                 }
                 popup.show(textComp, x, textComp.getHeight());
             } else {

@@ -8,6 +8,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import de.df.jutils.gui.awt.ProgressSplashWindow;
 import de.df.jutils.gui.util.DialogUtils;
@@ -24,6 +26,7 @@ import de.df.jutils.reflection.ReflectionUtils;
 import de.df.jutils.util.TimeMeasurement;
 
 public class PluginManager implements IPluginManager {
+    private static final Logger log = LoggerFactory.getLogger(PluginManager.class);
 
     private JPFrame gui;
 
@@ -162,8 +165,7 @@ public class PluginManager implements IPluginManager {
             plugin.setPlugin(api);
             return true;
         } catch (Exception e) {
-            System.err.println("Could not load Plugin: " + plugin.getName());
-            e.printStackTrace();
+            log.error("Could not load Plugin: {}", plugin.getName(), e);
         }
         return false;
     }
@@ -180,12 +182,12 @@ public class PluginManager implements IPluginManager {
         }
         try {
             String filename = path + File.separator + name;
-            System.out.println("Checking: " + filename);
+            log.debug("Reading plugin descriptor {}", filename);
             return PluginXMLReader.readPluginXML(filename);
         } catch (FormatErrorException e) {
-            e.printStackTrace();
+            log.error("Plugin descriptor is malformed", e);
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            log.error("Could not read plugin descriptor", e);
         }
         return null;
     }
@@ -199,7 +201,7 @@ public class PluginManager implements IPluginManager {
             return false;
         }
         if (features.containsKey(pluginData.getId())) {
-            System.err.println("Plugin with same id already present: " + pluginData.getId());
+            log.error("Plugin with same id already present: {}", pluginData.getId());
             return false;
         }
         pluginData.setUID(generateUID(pluginData.getPlugin().getClass()));
@@ -211,7 +213,7 @@ public class PluginManager implements IPluginManager {
         try {
             pluginData.getPlugin().setController(this, pluginData.getUID());
         } catch (Exception t) {
-            t.printStackTrace();
+            log.error("Plugin failed to connect to the controller", t);
         }
         return true;
     }
@@ -314,7 +316,7 @@ public class PluginManager implements IPluginManager {
                 events.removeFirst();
             }
             if (verbose) {
-                System.out.println(due.getTitle());
+                log.info("Data update: {}", due.getTitle());
             }
             synchronized (this) {
                 for (IFeature plugin : sortedPlugins) {
@@ -322,7 +324,7 @@ public class PluginManager implements IPluginManager {
                     sendDataUpdateEventToPlugin(plugin, due);
                     time = System.currentTimeMillis() - time;
                     if (verbose && (time > 0)) {
-                        System.out.println("  " + plugin.getClass().getName() + ": " + time);
+                        log.info("Plugin {} updated in {} ms", plugin.getClass().getName(), time);
                     }
                 }
             }
@@ -340,6 +342,7 @@ public class PluginManager implements IPluginManager {
     private static final DataUpdateRunnable UPDATER = new DataUpdateRunnable();
 
     static class DataUpdateRunnable implements Runnable {
+        private static final Logger log = LoggerFactory.getLogger(DataUpdateRunnable.class);
 
         private UpdateEvent due;
         private IFeature plugin;
@@ -354,7 +357,7 @@ public class PluginManager implements IPluginManager {
             try {
                 plugin.dataUpdated(due);
             } catch (Exception t) {
-                t.printStackTrace();
+                log.error("Plugin failed to process data update", t);
             }
         }
     }

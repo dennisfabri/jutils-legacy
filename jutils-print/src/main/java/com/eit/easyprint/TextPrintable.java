@@ -7,6 +7,8 @@ import java.awt.print.PageFormat;
 import java.awt.print.Printable;
 import java.awt.print.PrinterException;
 import java.io.StringReader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.swing.text.Document;
 import javax.swing.text.EditorKit;
@@ -15,6 +17,7 @@ import javax.swing.text.StyledEditorKit;
 import de.df.jutils.gui.util.EDTUtils;
 
 public class TextPrintable implements Printable {
+    private static final Logger log = LoggerFactory.getLogger(TextPrintable.class);
 
     private final String text;
     private final Font font;
@@ -74,7 +77,7 @@ public class TextPrintable implements Printable {
         try {
             editorKit.read(new StringReader(content), doc, 0);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Could not read text for printing", e);
         }
         component.setDocument(doc);
 
