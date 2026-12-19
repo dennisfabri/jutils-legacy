@@ -575,7 +575,6 @@ class JPrintPreview extends JInfiniteProgressFrame {
             imageIcon.setImage(bi);
             image.setIcon(imageIcon);
         } catch (RuntimeException re) {
-            // Nothing to do
             log.error("Could not update preview image", re);
         }
     }

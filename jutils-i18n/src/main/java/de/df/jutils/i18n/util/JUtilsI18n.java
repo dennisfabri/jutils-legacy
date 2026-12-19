@@ -29,7 +29,6 @@ public final class JUtilsI18n {
                         JUtilsI18n.class.getClassLoader());
                 rb.add(fileRB);
             } catch (RuntimeException re) {
-                // Nothing to do
                 log.error("Could not load resource bundle jutils", re);
             }
             rb.add(getFallbackResourceBundle());

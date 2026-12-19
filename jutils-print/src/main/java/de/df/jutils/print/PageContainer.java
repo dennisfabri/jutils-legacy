@@ -43,10 +43,8 @@ class PageContainer implements AutoCloseable {
             ByteArrayInputStream bis = new ByteArrayInputStream(files.get(index));
             return ImageIO.read(bis);
         } catch (IOException ioe) {
-            // Nothing to do
             log.error("Could not read page image", ioe);
         } catch (RuntimeException re) {
-            // Nothing to do
             log.error("Could not read page image", re);
         }
         return null;

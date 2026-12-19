@@ -102,7 +102,6 @@ public class RecentlyUsedFiles {
             try {
                 cl.changed();
             } catch (Exception t) {
-                // Safety
                 log.error("Listener for recently used files failed", t);
             }
         }
