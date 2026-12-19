@@ -12,7 +12,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Chore | Severity | Size | Summary |
 | --- | --- | --- | --- |
-| [`ResourceBundleUIProvider` prints stack traces](resource-bundle-ui-provider-stack-traces.md) | Low | S | Missing optional keys (e.g. wizard icons) print full stack traces via `printStackTrace()`. |
 | [AGENTS.md is out of date](agents-md-drift.md) | Low | S | `jutils-demo` has sources and a POM; `de.df.jutils.io` is split over two modules |
 | [Vendored third-party code is unowned](vendored-code.md) | Low | M | About 5.6k lines of copied SwingX, rabbithole, xswing, skt and easyprint code, mostly untested |
 | [PrintManager is global state with JAuswertung concepts](print-manager-global-state.md) | Low | L | 14 static fields and `setOrt`/`setDatum`/`registerAds` in a generic library |
