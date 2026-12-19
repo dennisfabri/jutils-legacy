@@ -3,7 +3,8 @@
 jutils-legacy is the collection of technical libraries behind JAuswertung (plugin framework, Swing, print and I/O
 utilities, i18n, wizard, font chooser). It is a Maven multi-module project (Java 25, root `pom.xml`, groupId
 `de.dennisfabri.jutils`, one shared version). Code lives under `de.df.jutils.*`; some packages are split across modules
-(e.g. `de.df.jutils.gui` in `jutils-swing`, `-wizard` and `-fontchooser`). There is no JPMS. The workspace guide
+(`de.df.jutils.gui` in `jutils-swing`, `-wizard` and `-fontchooser`; `de.df.jutils.io` and `de.df.jutils.io.csv` in
+`jutils-common` and `jutils-io`). There is no JPMS. The workspace guide
 (`../AGENTS.md`) describes how this project relates to the others.
 
 ## A Library, Not an Application
@@ -29,7 +30,7 @@ Listed bottom-up; the order in `<modules>` of the root `pom.xml` does not follow
 | `jutils-plugin` | Plugin framework (`IPlugin`, `APlugin`, `AFeature`, `PluginManager`, `UpdateEvent`) | swing |
 | `jutils-wizard` | Wizard dialogs | swing, io |
 | `jutils-fontchooser` | `JFontChooser`: filterable font list, styles, size, preview; German/English | i18n |
-| `jutils-demo` | Demo placeholder; currently without sources or POM | — |
+| `jutils-demo` | Demo application of the components (`exec-maven-plugin`); built and tested, never installed or deployed | swing, wizard, print, plugin, i18n |
 
 - Lower modules never depend on higher ones; avoid cycles. When two modules need to share something, move it down to
   the lowest module both already depend on.

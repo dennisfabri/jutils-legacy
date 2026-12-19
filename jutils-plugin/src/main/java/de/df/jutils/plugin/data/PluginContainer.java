@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import de.df.jutils.plugin.exception.MissingPluginDependencyException;
 import de.df.jutils.plugin.io.Dependency;
 import de.df.jutils.plugin.topsort.Node;
 import de.df.jutils.plugin.topsort.TopSort;
@@ -25,7 +26,7 @@ public class PluginContainer {
         plugins.add(plugin);
     }
 
-    private boolean checkAndCleanDependencies() {
+    private void checkAndCleanDependencies() {
         Set<String> keys = plugins.stream().map(p -> p.getId()).collect(Collectors.toSet());
 
         for (PluginData pd : plugins) {
@@ -35,15 +36,12 @@ public class PluginContainer {
                         log.info("Removing unsatisfied optional dependency {} for plugin {}.", aDep, pd.getId());
                         pd.removeDependency(aDep.getPluginname());
                     } else {
-                        log.warn("Unsatisfied dependency {} for plugin {}.", aDep, pd.getId());
-                        return false;
+                        throw new MissingPluginDependencyException(pd.getId(), aDep.getPluginname());
                     }
                 }
             }
         }
         log.info("Cleaned Plugindata");
-
-        return true;
     }
 
     public List<PluginData> topsort(TimeMeasurement tm) {

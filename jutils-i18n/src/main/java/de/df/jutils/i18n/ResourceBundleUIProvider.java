@@ -1,6 +1,7 @@
 package de.df.jutils.i18n;
 
 import java.awt.Toolkit;
+import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 
 import javax.swing.Icon;
@@ -13,8 +14,7 @@ public class ResourceBundleUIProvider implements UIElementsProvider {
     private static ResourceBundle getBundle(String name) {
         try {
             return ResourceBundle.getBundle(name);
-        } catch (RuntimeException re) {
-            re.printStackTrace();
+        } catch (MissingResourceException e) {
             return null;
         }
     }
@@ -29,21 +29,14 @@ public class ResourceBundleUIProvider implements UIElementsProvider {
 
     @Override
     public String getString(String id) {
-        try {
+        if (resource != null && resource.containsKey(id)) {
             return resource.getString(id);
-        } catch (RuntimeException re) {
-            re.printStackTrace();
-            return id.substring(id.lastIndexOf(".") + 1);
         }
+        return id.substring(id.lastIndexOf(".") + 1);
     }
 
     @Override
     public Icon getIcon(String id) {
-        try {
-            return new ImageIcon(Toolkit.getDefaultToolkit().getImage(getString(id + ".icon")));
-        } catch (RuntimeException re) {
-            re.printStackTrace();
-            return null;
-        }
+        return new ImageIcon(Toolkit.getDefaultToolkit().getImage(getString(id + ".icon")));
     }
 }
