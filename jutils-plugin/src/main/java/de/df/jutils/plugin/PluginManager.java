@@ -2,12 +2,12 @@ package de.df.jutils.plugin;
 
 import java.awt.Image;
 import java.io.File;
-import java.io.PrintStream;
 import java.util.Hashtable;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
+import java.util.function.Consumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -416,12 +416,12 @@ public class PluginManager implements IPluginManager {
         if (accept(JUtilsI18n.get("de.dm.plugin.QuitProgramTitle", name),
                 JUtilsI18n.get("de.dm.plugin.QuitProgram", name),
                 JUtilsI18n.get("de.dm.plugin.QuitProgram.Note", name))) {
-            PrintStream os = null;
+            Consumer<String> timings = null;
             if (new File("devel.properties").exists()) {
-                os = System.out;
+                timings = log::debug;
             }
-            TimeMeasurement tm = new TimeMeasurement(os, 5);
-            tm.start("\nShutdown in progress");
+            TimeMeasurement tm = new TimeMeasurement(timings, 5);
+            tm.start("Shutdown in progress");
 
             getWindow().setVisible(false);
             try {
