@@ -12,7 +12,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
-| [`createButtonsPanel` fails with a single button](jutils-issue-buttons-panel-single-button.md) | High | S | A column group with one column throws, so windows with a single button cannot open (JAuswertung `JBrokenTimelimitsFrame`). |
 | [Normal bounds of a maximized frame are lost](jutils-issue-maximized-normal-bounds-lost.md) | Medium | S | `WindowStateMemory` writes bounds only on close; bounds changed while un-maximized are lost if the frame is maximized again before closing. |
 | [PluginManager holds two monitors while waiting for the EDT](plugin-manager-deadlock.md) | Medium | M | Update events sent from the EDT and another thread at once freeze the UI; latent, no off-EDT sender found |
 | [EDT and print helpers swallow failures](print-helpers-swallow-failures.md) | Medium | M | A `PrinterException` becomes `NO_SUCH_PAGE`, so printouts end early without error; `executeOnEDT` failures are ignored |

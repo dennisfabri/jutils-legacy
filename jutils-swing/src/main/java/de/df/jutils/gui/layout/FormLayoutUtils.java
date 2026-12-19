@@ -199,7 +199,9 @@ public final class FormLayoutUtils {
             p.add(buttons[x], CC.xy(pos, 2));
             group[x] = pos;
         }
-        layout.setColumnGroups(new int[][] { group });
+        if (buttons.length > 1) {
+            layout.setColumnGroups(new int[][] { group });
+        }
         return p;
     }
 }
