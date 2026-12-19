@@ -79,7 +79,6 @@ public class JIcon extends JComponent {
         int iwidth = getWidth();
         int iheight = getHeight();
 
-        // System.out.println(width + "x" + height + " - " + iwidth + "x" + iheight);
 
         if ((width != iwidth) || (height != iheight)) {
             double wfactor = ((double) iwidth) / (double) width;
@@ -104,7 +103,6 @@ public class JIcon extends JComponent {
             g2d.translate(offsetx, offsety);
             g2d.scale(factor, factor);
 
-            // System.out.println(" ->" + factor + " -- " + offsetx + "/" + offsety);
         }
 
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);

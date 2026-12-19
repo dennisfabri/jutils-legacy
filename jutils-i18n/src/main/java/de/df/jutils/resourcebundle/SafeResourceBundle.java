@@ -33,7 +33,7 @@ public final class SafeResourceBundle extends ResourceBundle {
             return parentBundle.getString(id);
         } catch (RuntimeException e) {
             if (isVerbose()) {
-                log.warn("Missing resource", e);
+                log.warn("Missing resource {}", id);
             }
         }
         return id;

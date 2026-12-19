@@ -9,7 +9,7 @@ class PluginManagerTest {
     @Test
     @SuppressWarnings("unused")
     void test() {
-        PluginManager pm = new PluginManager("test", null, new TimeMeasurement(System.out, 10), null, false, false,
+        PluginManager pm = new PluginManager("test", null, new TimeMeasurement(null, 10), null, false, false,
                 "src/test/resources/plugins1");
     }
 }
