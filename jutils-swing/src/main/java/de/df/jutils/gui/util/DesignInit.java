@@ -5,6 +5,8 @@ import java.awt.Toolkit;
 import java.awt.Window;
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.swing.SwingUtilities;
 import javax.swing.UIDefaults;
@@ -20,6 +22,7 @@ import com.jthemedetecor.OsThemeDetector;
 import de.df.jutils.util.OSUtils;
 
 public final class DesignInit {
+    private static final Logger log = LoggerFactory.getLogger(DesignInit.class);
 
     private static boolean initialized;
 
@@ -160,6 +163,7 @@ public final class DesignInit {
     }
 
     private static final class Commands {
+        private static final Logger log = LoggerFactory.getLogger(Commands.class);
         private final List<Command> commands = new ArrayList<>();
 
         public Commands add(Command command) {
@@ -174,7 +178,7 @@ public final class DesignInit {
                         return;
                     }
                 } catch (Exception ex) {
-                    ex.printStackTrace();
+                    log.warn("Look and feel initialisation step failed", ex);
                 }
             }
         }
@@ -189,17 +193,17 @@ public final class DesignInit {
     }
 
     private static boolean setDefaultLaF() throws UnsupportedLookAndFeelException {
-        System.out.println("Initializing MetalLookAndFeel");
+        log.debug("Initializing MetalLookAndFeel");
         UIManager.setLookAndFeel(new MetalLookAndFeel());
         return true;
     }
 
     private static boolean initSystemLaF() throws ClassNotFoundException, InstantiationException,
                                                   IllegalAccessException, UnsupportedLookAndFeelException {
-        System.out.println("Initializing SystemLookAndFeel");
+        log.debug("Initializing SystemLookAndFeel");
         if (!UIManager.getSystemLookAndFeelClassName().toLowerCase().endsWith("metallookandfeel")) {
             String laf = UIManager.getSystemLookAndFeelClassName();
-            System.out.println(" with class " + laf);
+            log.debug("System look and feel class: {}", laf);
             UIManager.setLookAndFeel(laf);
             return true;
         }
@@ -243,7 +247,7 @@ public final class DesignInit {
                 SwingUtilities.updateComponentTreeUI(w);
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            log.error("Could not apply look and feel", ex);
         }
     }
 

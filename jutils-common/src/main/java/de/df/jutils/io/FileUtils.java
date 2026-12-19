@@ -8,8 +8,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.LinkedList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class FileUtils {
+    private static final Logger log = LoggerFactory.getLogger(FileUtils.class);
 
     private FileUtils() {
         // Hide constructor
@@ -37,7 +40,7 @@ public final class FileUtils {
             }
             return result.toArray(new String[result.size()]);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("Could not read text file", e);
             return null;
         } finally {
             if (br != null) {
@@ -77,7 +80,7 @@ public final class FileUtils {
             }
             return result.toArray(new String[result.size()]);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("Could not read text file", e);
             return null;
         } finally {
             if (br != null) {
@@ -114,7 +117,7 @@ public final class FileUtils {
             }
             return result.toArray(new String[result.size()]);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("Could not read text file", e);
             return null;
         }
     }

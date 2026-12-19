@@ -15,6 +15,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.swing.JButton;
 import javax.swing.JComponent;
@@ -36,6 +38,7 @@ import de.df.jutils.gui.layout.RowLayout;
 import de.df.jutils.gui.util.WindowUtils;
 
 public class JPFrame extends JGlassFrame {
+    private static final Logger log = LoggerFactory.getLogger(JPFrame.class);
 
     @Serial
     private static final long serialVersionUID = 3258125869083210547L;
@@ -99,7 +102,7 @@ public class JPFrame extends JGlassFrame {
                     if (menus[y] != null) {
                         menuinfos.addLast(menus[y]);
                     } else {
-                        System.err.println("Menu " + y + " in " + Arrays.toString(menus) + " is null.");
+                        log.error("Menu {} in {} is null.", y, Arrays.toString(menus));
                     }
                 }
             }
@@ -111,7 +114,7 @@ public class JPFrame extends JGlassFrame {
                     if (qbuttons[y] != null) {
                         buttoninfos.addLast(qbuttons[y]);
                     } else {
-                        System.err.println("Button " + y + " in " + Arrays.toString(qbuttons) + " is null.");
+                        log.error("Button {} in {} is null.", y, Arrays.toString(qbuttons));
                     }
                 }
                 quickButtonsNeeded = true;
@@ -127,7 +130,7 @@ public class JPFrame extends JGlassFrame {
                                 "action" + counter);
                         counter++;
                     } else {
-                        System.err.println("Key used twice: " + act.getKey() + " / " + act.getModifiers());
+                        log.error("Key used twice: {} / {}", act.getKey(), act.getModifiers());
 
                     }
                 }

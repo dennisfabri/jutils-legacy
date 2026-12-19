@@ -158,7 +158,7 @@ public final class PrintQueue {
                 try {
                     ipc.queueEmpty();
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log.error("Print callback failed", e);
                 }
             }
         }
@@ -174,7 +174,7 @@ public final class PrintQueue {
                 try {
                     ipc.jobStarted(job, size);
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log.error("Print callback failed", e);
                 }
             }
         }
@@ -190,7 +190,7 @@ public final class PrintQueue {
                 try {
                     ipc.jobAdded(job, size);
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log.error("Print callback failed", e);
                 }
             }
         }
@@ -206,7 +206,7 @@ public final class PrintQueue {
                 try {
                     ipc.jobFinished(job, size);
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log.error("Print callback failed", e);
                 }
             }
         }
@@ -222,7 +222,7 @@ public final class PrintQueue {
                 try {
                     ipc.jobError(job, size, title, message, note);
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log.error("Print callback failed", e);
                 }
             }
         }

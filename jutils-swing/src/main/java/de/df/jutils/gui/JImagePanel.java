@@ -19,7 +19,8 @@ import javax.swing.event.ChangeListener;
 
 import org.lisasp.swing.filechooser.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
@@ -29,6 +30,7 @@ import de.df.jutils.io.FileUtils;
 import de.df.jutils.util.StringTools;
 
 public class JImagePanel extends JPanel {
+    private static final Logger log = LoggerFactory.getLogger(JImagePanel.class);
 
     private static final long serialVersionUID = -7575410845373166492L;
 
@@ -98,7 +100,7 @@ public class JImagePanel extends JPanel {
             try {
                 cl.stateChanged(new ChangeEvent(this));
             } catch (RuntimeException re) {
-                re.printStackTrace();
+                log.error("Image change listener failed", re);
             }
         }
     }
@@ -179,7 +181,7 @@ public class JImagePanel extends JPanel {
                 DialogUtils.warn(SwingUtilities.getWindowAncestor(JImagePanel.this),
                         JUtilsI18n.get("de.dm.gui.imagepanel.ErrorText", name),
                         JUtilsI18n.get("de.dm.gui.imagepanel.ErrorText.Note", name));
-                io.printStackTrace();
+                log.error("Could not read image", io);
             }
         }
     }

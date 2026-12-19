@@ -31,11 +31,14 @@ import org.openpdf.text.pdf.PdfContentByte;
 import org.openpdf.text.pdf.PdfGraphics2D;
 import org.openpdf.text.pdf.PdfTemplate;
 import org.openpdf.text.pdf.PdfWriter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import de.df.jutils.i18n.util.JUtilsI18n;
 import de.df.jutils.util.Feedback;
 
 public final class PdfOutput {
+    private static final Logger log = LoggerFactory.getLogger(PdfOutput.class);
 
     private PdfOutput() {
     }
@@ -154,7 +157,7 @@ public final class PdfOutput {
                 pages++;
             }
         } catch (PrinterException | DocumentException e) {
-            e.printStackTrace();
+            log.error("Could not write page to PDF", e);
             return false;
         } finally {
             if (pages > 0) {
@@ -189,14 +192,14 @@ public final class PdfOutput {
             temp = null;
             return true;
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            log.error("Could not write PDF", ioe);
             return false;
         } finally {
             if (temp != null) {
                 try {
                     Files.deleteIfExists(temp);
                 } catch (IOException ioe) {
-                    ioe.printStackTrace();
+                    log.warn("Could not delete temporary PDF file", ioe);
                 }
             }
         }

@@ -9,10 +9,13 @@ import java.awt.print.PrinterException;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import de.df.jutils.gui.util.EDTUtils;
 
 public class MultiplePrintable implements Printable {
+    private static final Logger log = LoggerFactory.getLogger(MultiplePrintable.class);
 
     private int lastPage = -1;
     private int lastZeroPage = -1;
@@ -138,7 +141,7 @@ public class MultiplePrintable implements Printable {
             }
             return result;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Printing a page failed", e);
             return NO_SUCH_PAGE;
         }
     }

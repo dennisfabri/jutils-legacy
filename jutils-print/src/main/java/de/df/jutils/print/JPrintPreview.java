@@ -44,6 +44,8 @@ import javax.swing.WindowConstants;
 
 import org.lisasp.swing.filechooser.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.FileFilterPDF;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import de.df.jutils.gui.JInfiniteProgressFrame;
 import de.df.jutils.gui.JIntSpinner;
@@ -60,6 +62,7 @@ import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.util.Feedback;
 
 class JPrintPreview extends JInfiniteProgressFrame {
+    private static final Logger log = LoggerFactory.getLogger(JPrintPreview.class);
 
     private static final long serialVersionUID = 3258129163256084278L;
 
@@ -302,7 +305,7 @@ class JPrintPreview extends JInfiniteProgressFrame {
                     Thread.currentThread().interrupt();
                     setStatus(false);
                 } catch (ExecutionException | RuntimeException e) {
-                    e.printStackTrace();
+                    log.error("Could not create print preview", e);
                     setStatus(false);
                 }
             }
@@ -395,6 +398,7 @@ class JPrintPreview extends JInfiniteProgressFrame {
     }
 
     private final class SaveSwingWorker extends SwingWorker<Boolean, Object> {
+        private final Logger log = LoggerFactory.getLogger(SaveSwingWorker.class);
 
         private String filename;
 
@@ -426,7 +430,7 @@ class JPrintPreview extends JInfiniteProgressFrame {
                 Thread.currentThread().interrupt();
                 saved = false;
             } catch (ExecutionException e) {
-                e.getCause().printStackTrace();
+                log.error("Could not save print preview", e.getCause());
                 saved = false;
             }
             if (!saved) {
@@ -437,6 +441,7 @@ class JPrintPreview extends JInfiniteProgressFrame {
     }
 
     private class PrintableToImages extends Thread {
+        private final Logger log = LoggerFactory.getLogger(PrintableToImages.class);
 
         private Printable printer;
 
@@ -480,7 +485,7 @@ class JPrintPreview extends JInfiniteProgressFrame {
                         updateButtons();
                     }
                 } catch (OutOfMemoryError | PrinterException oome) {
-                    oome.printStackTrace();
+                    log.error("Could not render preview page", oome);
                     render = false;
                 }
                 synchronized (renderLock) {
@@ -570,8 +575,8 @@ class JPrintPreview extends JInfiniteProgressFrame {
             imageIcon.setImage(bi);
             image.setIcon(imageIcon);
         } catch (RuntimeException re) {
-            re.printStackTrace();
             // Nothing to do
+            log.error("Could not update preview image", re);
         }
     }
 

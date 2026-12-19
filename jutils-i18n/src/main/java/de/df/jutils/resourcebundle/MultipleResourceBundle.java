@@ -7,8 +7,11 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class MultipleResourceBundle extends ResourceBundle {
+    private static final Logger log = LoggerFactory.getLogger(MultipleResourceBundle.class);
 
     private LinkedList<ResourceBundle> resourceBundles = new LinkedList<>();
 
@@ -55,7 +58,7 @@ public final class MultipleResourceBundle extends ResourceBundle {
                 }
             } catch (RuntimeException re) {
                 if (verbose) {
-                    re.printStackTrace();
+                    log.warn("Missing resource", re);
                 }
             }
         }

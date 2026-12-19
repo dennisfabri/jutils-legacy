@@ -2,8 +2,11 @@ package de.df.jutils.util;
 
 import java.util.LinkedList;
 import java.util.prefs.Preferences;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class RecentlyUsedFiles {
+    private static final Logger log = LoggerFactory.getLogger(RecentlyUsedFiles.class);
 
     private String key;
     private String[] names;
@@ -100,7 +103,7 @@ public class RecentlyUsedFiles {
                 cl.changed();
             } catch (Exception t) {
                 // Safety
-                t.printStackTrace();
+                log.error("Listener for recently used files failed", t);
             }
         }
     }

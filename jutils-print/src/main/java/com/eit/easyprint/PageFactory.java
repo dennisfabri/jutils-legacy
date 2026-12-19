@@ -26,6 +26,8 @@ import java.awt.Insets;
 import java.awt.Shape;
 import java.awt.print.Book;
 import java.awt.print.PageFormat;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.swing.text.View;
 
@@ -36,6 +38,7 @@ import javax.swing.text.View;
  * @version 1.01
  */
 class PageFactory {
+    private static final Logger log = LoggerFactory.getLogger(PageFactory.class);
 
     /** Component to be split up */
     private PrintableTextPane component;
@@ -99,7 +102,7 @@ class PageFactory {
         try {
             splitView(component.getUI().getRootView(component), component.getBounds());
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Could not split view into pages", e);
             return;
         }
 

@@ -58,7 +58,8 @@ Listed bottom-up; the order in `<modules>` of the root `pom.xml` does not follow
 - Throw specific exceptions named after the concept and the problem rather than generic `RuntimeException`.
 - Exceptions carry data only; text the user sees is built by the dialog or wizard that shows them.
 - Do not swallow exceptions or end with `printStackTrace()`; handle the failure or propagate it. Do not add
-  `System.out`/`System.err` output.
+  `System.out`/`System.err` output; log with SLF4J (`private static final Logger log = LoggerFactory.getLogger(…)`).
+  The library brings only `slf4j-api`; the application chooses the binding.
 
 ## Build, Test, Run
 
