@@ -14,7 +14,7 @@ Found by the overall architecture review of 2026-12-19 (S6); see
 
 ## Suggested approach
 
-After the modules have moved into JAuswertung's reactor (`JAuswertung-Project/docs/chores/merge-jutils-into-jauswertung.md`),
+After the modules have moved into JAuswertung's reactor (`JAuswertung-Project/docs/architecture/merge-jutils-into-jauswertung.md`),
 reclassify the code into four parts:
 
 - **Application platform** (plugin framework, wizard, print pipeline): owned by JAuswertung, free to use its terms.
