@@ -57,10 +57,11 @@ public final class MultipleResourceBundle extends ResourceBundle {
                     return result;
                 }
             } catch (RuntimeException re) {
-                if (verbose) {
-                    log.warn("Missing resource", re);
-                }
+                // Try the next bundle
             }
+        }
+        if (verbose) {
+            log.warn("Missing resource {}", key);
         }
         return null;
     }
