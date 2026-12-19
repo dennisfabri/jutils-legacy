@@ -16,4 +16,3 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [PluginManager holds two monitors while waiting for the EDT](plugin-manager-deadlock.md) | Medium | M | Update events sent from the EDT and another thread at once freeze the UI; latent, no off-EDT sender found |
 | [EDT and print helpers swallow failures](print-helpers-swallow-failures.md) | Medium | M | A `PrinterException` becomes `NO_SUCH_PAGE`, so printouts end early without error; `executeOnEDT` failures are ignored |
 | [FileLock is not a lock on Linux and macOS](file-lock-not-a-lock-on-unix.md) | Medium | M | The lock file is deleted and reopened, so a second instance always gets the lock outside Windows |
-| [A missing plugin dependency ends in an unrelated NPE](missing-plugin-dependency-npe.md) | Low | S | `checkAndCleanDependencies` reports `false`, the caller goes on and `Node.addEdge(null)` throws |
