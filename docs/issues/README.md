@@ -13,4 +13,5 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
 | [PluginManager holds two monitors while waiting for the EDT](plugin-manager-deadlock.md) | Medium | M | Update events sent from the EDT and another thread at once freeze the UI; JAuswertung has five senders off the EDT |
+| [A window that was closed maximized gets lower with every start](restored-window-loses-height.md) | Medium | M | On GNOME with Wayland the restored height shrinks by one title bar per start |
 | [The status bar may keep showing a print job that has ended](print-job-added-after-end.md) | Low | S | `jobAdded` can reach a listener after the last `jobFinished` |
