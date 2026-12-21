@@ -35,7 +35,6 @@ public final class AtomicFileWriter {
 
     /**
      * Writes the content into a temporary file next to the target, forces it to disk and replaces the target with it.
-     * If the target is a symbolic link, the file it points to is replaced and the link stays.
      * If the content or the replace fails, the target keeps its previous content and the temporary file is deleted.
      *
      * @param target the file to write; its directory must exist
@@ -43,7 +42,7 @@ public final class AtomicFileWriter {
      * @throws IOException if writing or replacing fails
      */
     public static void write(Path target, Content content) throws IOException {
-        Path absolute = resolveLink(target.toAbsolutePath());
+        Path absolute = target.toAbsolutePath();
         Path temp = Files.createTempFile(absolute.getParent(), "." + absolute.getFileName(), ".tmp");
         try {
             try (FileChannel channel = FileChannel.open(temp, StandardOpenOption.WRITE)) {
@@ -56,10 +55,6 @@ public final class AtomicFileWriter {
         } finally {
             Files.deleteIfExists(temp);
         }
-    }
-
-    private static Path resolveLink(Path target) throws IOException {
-        return Files.isSymbolicLink(target) && Files.exists(target) ? target.toRealPath() : target;
     }
 
     private static void replace(Path temp, Path target) throws IOException {
