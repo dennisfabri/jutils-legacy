@@ -12,7 +12,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
-| [Normal bounds of a maximized frame are lost](jutils-issue-maximized-normal-bounds-lost.md) | Medium | S | `WindowStateMemory` writes bounds only on close; bounds changed while un-maximized are lost if the frame is maximized again before closing. |
 | [A plugin whose constructor fails is dropped, its dependents stay](plugin-constructor-failure-keeps-dependents.md) | Medium | S | Its dependents load anyway and fail later in `getFeature`; the user sees a half-working application |
 | [PluginManager holds two monitors while waiting for the EDT](plugin-manager-deadlock.md) | Medium | M | Update events sent from the EDT and another thread at once freeze the UI; latent, no off-EDT sender found |
 | [EDT and print helpers swallow failures](print-helpers-swallow-failures.md) | Medium | M | A `PrinterException` becomes `NO_SUCH_PAGE`, so printouts end early without error; `executeOnEDT` failures are ignored |

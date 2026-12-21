@@ -32,6 +32,7 @@ final class WindowStateMemory {
     private static final String SCREEN_HEIGHT = "screenHeight";
 
     private final Preferences prefs;
+    private final NormalBounds normalBounds = new NormalBounds();
 
     private boolean shown;
 
@@ -58,7 +59,18 @@ final class WindowStateMemory {
                 store(window);
             }
         });
+        // Not from windowStateChanged: a frame can already be NORMAL there while it still has its maximized size.
         window.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentMoved(ComponentEvent e) {
+                rememberNormalBounds(window);
+            }
+
+            @Override
+            public void componentResized(ComponentEvent e) {
+                rememberNormalBounds(window);
+            }
+
             @Override
             public void componentHidden(ComponentEvent e) {
                 store(window);
@@ -107,6 +119,12 @@ final class WindowStateMemory {
         }
     }
 
+    private void rememberNormalBounds(Window window) {
+        if (shown && window instanceof Frame frame && frame.getExtendedState() == Frame.NORMAL) {
+            normalBounds.add(frame.getBounds());
+        }
+    }
+
     private void store(Window window) {
         if (!shown) {
             return;
@@ -116,12 +134,17 @@ final class WindowStateMemory {
         prefs.putBoolean(MAXIMIZED, maximized);
         if (maximized) {
             storeScreen(window);
+            normalBounds.beforeMaximizing(window.getBounds()).ifPresent(this::storeBounds);
         } else {
-            prefs.putInt(X, window.getX());
-            prefs.putInt(Y, window.getY());
-            prefs.putInt(WIDTH, window.getWidth());
-            prefs.putInt(HEIGHT, window.getHeight());
+            storeBounds(window.getBounds());
         }
+    }
+
+    private void storeBounds(Rectangle bounds) {
+        prefs.putInt(X, bounds.x);
+        prefs.putInt(Y, bounds.y);
+        prefs.putInt(WIDTH, bounds.width);
+        prefs.putInt(HEIGHT, bounds.height);
     }
 
     private void storeScreen(Window window) {
