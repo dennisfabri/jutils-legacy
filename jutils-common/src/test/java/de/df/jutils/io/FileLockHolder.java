@@ -1,4 +1,4 @@
-package de.df.jutils.plugin.io;
+package de.df.jutils.io;
 
 import java.io.IOException;
 

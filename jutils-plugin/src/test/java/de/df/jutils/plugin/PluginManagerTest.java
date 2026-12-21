@@ -8,8 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 import de.df.jutils.i18n.util.JUtilsI18n;
+import de.df.jutils.io.FileLock;
 import de.df.jutils.plugin.exception.PluginLoadException;
-import de.df.jutils.plugin.io.FileLock;
 import de.df.jutils.util.TimeMeasurement;
 
 class PluginManagerTest {

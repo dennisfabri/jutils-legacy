@@ -1,13 +1,15 @@
-package de.df.jutils.plugin.io;
+package de.df.jutils.io;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -161,6 +163,67 @@ class FileLockTest {
         assertTrue(previous.waitFor(30, TimeUnit.SECONDS));
 
         assertTrue(Files.exists(lockFile()));
+    }
+
+    @Test
+    void aLockFileIsLockedWhereverItLies() throws IOException {
+        Path file = Files.createDirectory(directory.resolve("project")).resolve("a.lock");
+        FileLock lock = new FileLock(file);
+        locks.add(lock);
+
+        assertTrue(lock.acquire());
+
+        assertTrue(Files.exists(file));
+        lock.unlock();
+        assertFalse(Files.exists(file));
+    }
+
+    @Test
+    void anotherSpellingOfAHeldLockFileIsRefusedAndKeepsTheLock() throws IOException {
+        assertTrue(fileLock().lock());
+        Path other = Files.createDirectory(directory.resolve("sub")).resolve("..").resolve(NAME + ".lock");
+
+        assertFalse(new FileLock(other).acquire());
+        assertTrue(new FileLock(other).isHeld());
+
+        startHolder(FileLockHolder.REFUSED);
+    }
+
+    @Test
+    void acquiringTellsWhyTheLockFileCannotBeCreated() {
+        FileLock lock = new FileLock(directory.resolve("missing").resolve("a.lock"));
+
+        assertThrows(NoSuchFileException.class, lock::acquire);
+        assertFalse(lock.isHeld());
+    }
+
+    @Test
+    void checkingAFreeLockLeavesItFree() throws IOException {
+        Files.createFile(lockFile());
+
+        assertFalse(fileLock().isHeld());
+
+        startHolder(FileLockHolder.LOCKED);
+    }
+
+    @Test
+    void checkingTheOwnLockKeepsIt() throws IOException {
+        FileLock lock = fileLock();
+        assertTrue(lock.lock());
+
+        assertTrue(lock.isHeld());
+        assertTrue(fileLock().isHeld());
+
+        startHolder(FileLockHolder.REFUSED);
+    }
+
+    @Test
+    void checkingALockSeesAnotherProcessUntilItUnlocks() throws IOException {
+        Process holder = startHolder(FileLockHolder.LOCKED);
+        assertTrue(fileLock().isHeld());
+
+        unlock(holder);
+        assertFalse(fileLock().isHeld());
     }
 
     private static void unlock(Process holder) throws IOException {
