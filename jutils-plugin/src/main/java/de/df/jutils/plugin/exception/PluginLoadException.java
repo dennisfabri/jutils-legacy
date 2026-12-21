@@ -14,6 +14,9 @@ public class PluginLoadException extends RuntimeException {
         this.pluginId = pluginId;
     }
 
+    /**
+     * @return the file name of the descriptor if it is unreadable and the id therefore unknown
+     */
     public String getPluginId() {
         return pluginId;
     }

@@ -178,12 +178,9 @@ public class PluginManager implements IPluginManager {
             String filename = path + File.separator + name;
             log.debug("Reading plugin descriptor {}", filename);
             return PluginXMLReader.readPluginXML(filename);
-        } catch (FormatErrorException e) {
-            log.error("Plugin descriptor is malformed", e);
-        } catch (RuntimeException e) {
-            log.error("Could not read plugin descriptor", e);
+        } catch (FormatErrorException | RuntimeException e) {
+            throw new PluginLoadException(name, e);
         }
-        return null;
     }
 
     private static String generateUID(Class<?> klasse) {

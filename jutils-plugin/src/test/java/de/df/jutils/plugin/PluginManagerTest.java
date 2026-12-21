@@ -59,6 +59,20 @@ class PluginManagerTest {
     }
 
     @Test
+    void aMalformedDescriptorStopsLoadingAndIsNamedByItsFile() {
+        PluginLoadException e = assertThrows(PluginLoadException.class, () -> load("plugins-malformed-descriptor"));
+
+        assertEquals("broken.plugin", e.getPluginId());
+    }
+
+    @Test
+    void aDescriptorOfSomethingElseStopsLoadingAndIsNamedByItsFile() {
+        PluginLoadException e = assertThrows(PluginLoadException.class, () -> load("plugins-wrong-descriptor"));
+
+        assertEquals("broken.plugin", e.getPluginId());
+    }
+
+    @Test
     void aDuplicatePluginIdDoesNotStopLoading() {
         assertDoesNotThrow(() -> load("plugins-duplicate-id"));
     }
