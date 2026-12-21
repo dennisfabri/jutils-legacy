@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<plugin name="broken" description="" id="broken" classname="de.df.jutils.plugin.test.UnlinkablePlugin">
+</plugin>

@@ -12,7 +12,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
-| [A plugin whose constructor fails is dropped, its dependents stay](plugin-constructor-failure-keeps-dependents.md) | Medium | S | Its dependents load anyway and fail later in `getFeature`; the user sees a half-working application |
 | [PluginManager holds two monitors while waiting for the EDT](plugin-manager-deadlock.md) | Medium | M | Update events sent from the EDT and another thread at once freeze the UI; latent, no off-EDT sender found |
 | [EDT and print helpers swallow failures](print-helpers-swallow-failures.md) | Medium | M | A `PrinterException` becomes `NO_SUCH_PAGE`, so printouts end early without error; `executeOnEDT` failures are ignored |
 | [FileLock is not a lock on Linux and macOS](file-lock-not-a-lock-on-unix.md) | Medium | M | The lock file is deleted and reopened, so a second instance always gets the lock outside Windows |
