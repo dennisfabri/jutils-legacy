@@ -13,4 +13,3 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
 | [PluginManager holds two monitors while waiting for the EDT](plugin-manager-deadlock.md) | Medium | M | Update events sent from the EDT and another thread at once freeze the UI; latent, no off-EDT sender found |
-| [FileLock is not a lock on Linux and macOS](file-lock-not-a-lock-on-unix.md) | Medium | M | The lock file is deleted and reopened, so a second instance always gets the lock outside Windows |

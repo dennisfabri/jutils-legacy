@@ -2,7 +2,7 @@
 
 ## Finding
 
-36 `catch` blocks in the main sources are empty or hold only a comment, mostly "Nothing to do", so a failure there leaves
+34 `catch` blocks in the main sources are empty or hold only a comment, mostly "Nothing to do", so a failure there leaves
 no trace:
 
 | Module | File (below `src/main/java`) | Blocks |
@@ -12,7 +12,6 @@ no trace:
 | `jutils-i18n` | `de/df/jutils/resourcebundle/MultipleResourceBundle.java` | 1 |
 | `jutils-io` | `de/df/jutils/io/PdfOutput.java` | 1 |
 | `jutils-plugin` | `de/df/jutils/plugin/PluginManager.java` | 3 |
-| `jutils-plugin` | `de/df/jutils/plugin/io/FileLock.java` | 2 |
 | `jutils-print` | `de/df/jutils/print/JPrintPreview.java` | 1 |
 | `jutils-swing` | `com/blogspot/rabbithole/AbstractComponentDecorator.java` | 1 |
 | `jutils-swing` | `de/df/jutils/gui/JDoubleField.java` | 1 |

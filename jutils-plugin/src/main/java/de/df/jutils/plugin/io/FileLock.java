@@ -1,13 +1,31 @@
 package de.df.jutils.plugin.io;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.channels.FileChannel;
+import java.nio.channels.OverlappingFileLockException;
+import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.HashSet;
+import java.util.Set;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class FileLock {
 
-    private FileOutputStream lock;
-    private String filename;
+    private static final Logger log = LoggerFactory.getLogger(FileLock.class);
+
+    /**
+     * On Linux and macOS closing any handle of a file drops all locks this process has on it, so a lock file listed here
+     * must not be opened again.
+     */
+    private static final Set<String> HELD = new HashSet<>();
+
+    private final String filename;
+    private FileChannel lock;
 
     public FileLock(String name) {
         String tmp = System.getProperty("java.io.tmpdir");
@@ -18,46 +36,64 @@ public class FileLock {
     }
 
     public boolean lock() {
-        if (lock != null) {
-            return true;
-        }
-        File file = new File(filename);
-        if (file.exists()) {
-            boolean result = file.delete();
-            if (!result) {
+        synchronized (HELD) {
+            if (lock != null) {
+                return true;
+            }
+            if (HELD.contains(filename)) {
                 return false;
             }
+            lock = openLocked();
+            if (lock == null) {
+                return false;
+            }
+            HELD.add(filename);
+            return true;
         }
+    }
+
+    private FileChannel openLocked() {
+        FileChannel channel = null;
+        boolean locked = false;
         try {
-            lock = new FileOutputStream(filename);
-            // Make sure that the file is at least deleted on exit
-            file.deleteOnExit();
-        } catch (IOException e) {
-            return false;
+            channel = FileChannel.open(Path.of(filename), StandardOpenOption.CREATE, StandardOpenOption.WRITE);
+            locked = channel.tryLock() != null;
+        } catch (IOException | InvalidPathException | OverlappingFileLockException e) {
+            log.warn("Could not lock {}", filename, e);
+        } finally {
+            if (!locked) {
+                close(channel);
+            }
         }
-        return true;
+        return locked ? channel : null;
     }
 
     public void unlock() {
-        if (lock == null) {
+        synchronized (HELD) {
+            if (lock == null) {
+                return;
+            }
+            // Deleted while still locked, so that it cannot be the file of the next holder. Accepted gap: a program that
+            // opened the file just before can lock the deleted file while another one locks a new file of this name.
+            try {
+                Files.deleteIfExists(Path.of(filename));
+            } catch (IOException e) {
+                log.warn("Could not delete {}", filename, e);
+            }
+            close(lock);
+            lock = null;
+            HELD.remove(filename);
+        }
+    }
+
+    private void close(FileChannel channel) {
+        if (channel == null) {
             return;
         }
         try {
-            lock.close();
+            channel.close();
         } catch (IOException e) {
-            // Nothing to do
-        }
-        lock = null;
-        File file = new File(filename);
-        if (file.exists()) {
-            try {
-                boolean d = file.delete();
-                if (!d) {
-                    file.deleteOnExit();
-                }
-            } catch (SecurityException se) {
-                // Nothing to do
-            }
+            log.warn("Could not close {}", filename, e);
         }
     }
 }
