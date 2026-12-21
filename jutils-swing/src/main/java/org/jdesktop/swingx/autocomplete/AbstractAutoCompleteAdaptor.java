@@ -28,7 +28,6 @@ import javax.swing.text.JTextComponent;
  * selection model.
  *
  * @see ComboBoxAdaptor
- * @see ListAdaptor
  * @author Thomas Bierhance
  */
 abstract class AbstractAutoCompleteAdaptor {
