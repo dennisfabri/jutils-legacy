@@ -9,7 +9,6 @@ import de.df.jutils.exception.ParserException;
 
 abstract class ATextProcessor {
 
-    private static MessageFormat formatter = new MessageFormat("");
     private static Object[] none = new Object[0];
 
     private ResourceBundle bundle;
@@ -63,8 +62,7 @@ abstract class ATextProcessor {
 
     protected static String simpleProcess(String original, Object[] dynamicValues) throws ParserException {
         try {
-            formatter.applyPattern(original);
-            return formatter.format(dynamicValues);
+            return new MessageFormat(original).format(dynamicValues);
         } catch (Exception e) {
             throw new ParserException("MessageFormatter threw an Exception (" + original + ")", e);
         }
