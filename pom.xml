@@ -116,7 +116,7 @@
             </dependency>
             <dependency>
                 <groupId>org.lisasp.swing</groupId>
-                <artifactId>filechooser-core</artifactId>
+                <artifactId>filechooser-platform</artifactId>
                 <version>${filechooser.version}</version>
             </dependency>
             <dependency>
