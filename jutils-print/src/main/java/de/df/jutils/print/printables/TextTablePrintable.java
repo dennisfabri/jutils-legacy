@@ -24,16 +24,15 @@ import javax.swing.table.TableModel;
 import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.util.EDTUtils;
-import de.df.jutils.print.PrintManager;
 
 public class TextTablePrintable implements Printable {
 
     private JTable table;
     private Printable printable;
 
-    public TextTablePrintable(JTable table) {
+    public TextTablePrintable(JTable table, Font font) {
         this.table = table;
-        EDTUtils.executeOnEDT(this::init);
+        EDTUtils.executeOnEDT(() -> init(font));
     }
 
     @Override
@@ -64,8 +63,7 @@ public class TextTablePrintable implements Printable {
         return printable.print(g, pf, page);
     }
 
-    private void init() {
-        Font font = PrintManager.getFont();
+    private void init(Font font) {
         if (font != null) {
             table.getTableHeader().setFont(font);
             table.setFont(font);
@@ -78,7 +76,6 @@ public class TextTablePrintable implements Printable {
         table.setShowVerticalLines(false);
         table.setShowGrid(false);
 
-        // table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         JTableUtils.setPreferredCellSizes(table);
         table.setSize(table.getPreferredSize());
         Frame dummy = new Frame();
@@ -87,27 +84,27 @@ public class TextTablePrintable implements Printable {
         dummy.add(scr);
         EDTUtils.pack(dummy);
 
-        table.setFont(PrintManager.getFont());
+        table.setFont(font);
     }
 
-    public static JTable createTable(String[]... n) {
+    public static JTable createTable(Font font, String[]... n) {
         int length = n[0].length;
         for (String[] nx : n) {
             if (length != nx.length) {
                 throw new IllegalArgumentException("Length of all arrays must be identical.");
             }
         }
-        return EDTUtils.executeOnEDTwithReturn(() -> new JTextTable(n));
+        return EDTUtils.executeOnEDTwithReturn(() -> new JTextTable(font, n));
     }
 
     private static class JTextTable extends JTable {
 
         private static final long serialVersionUID = 1L;
 
-        public JTextTable(String[][] n) {
+        public JTextTable(Font font, String[][] n) {
             super(new DataModel(n));
 
-            TableCellRenderer tcr = new Renderer();
+            TableCellRenderer tcr = new Renderer(font);
             setDefaultRenderer(String.class, tcr);
             setDefaultRenderer(Object.class, tcr);
         }
@@ -117,9 +114,9 @@ public class TextTablePrintable implements Printable {
             DefaultTableCellRenderer dtcr = new DefaultTableCellRenderer();
             JTextArea area = new JTextArea();
 
-            public Renderer() {
-                if (PrintManager.getFont() != null) {
-                    area.setFont(PrintManager.getFont());
+            public Renderer(Font font) {
+                if (font != null) {
+                    area.setFont(font);
                 }
                 area.setForeground(Color.BLACK);
                 area.setBackground(Color.WHITE);

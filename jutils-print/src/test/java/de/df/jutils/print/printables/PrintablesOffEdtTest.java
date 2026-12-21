@@ -81,7 +81,7 @@ class PrintablesOffEdtTest {
         assumeFalse(GraphicsEnvironment.isHeadless());
         JTable[] table = new JTable[1];
         SwingUtilities.invokeAndWait(() -> table[0] = new RecordingTable());
-        TextTablePrintable printable = new TextTablePrintable(table[0]);
+        TextTablePrintable printable = new TextTablePrintable(table[0], null);
 
         printable.print(graphics(), a4(), 0);
 
