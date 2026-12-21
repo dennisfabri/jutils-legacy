@@ -17,7 +17,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import org.lisasp.swing.filechooser.FileChooserUtils;
+import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
