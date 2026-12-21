@@ -58,12 +58,13 @@ public class PluginManager implements IPluginManager {
 
         if (doLock) {
             lock = new FileLock(name);
-            if (!lock.lock()) {
+            FileLock.Outcome outcome = lock.tryLock();
+            if (outcome != FileLock.Outcome.LOCKED) {
                 if (splash != null) {
                     splash.setVisible(false);
                 }
                 DialogUtils.warn(null, JUtilsI18n.get("de.dm.plugin.AnotherInstanceAlreadyRunning", name),
-                        JUtilsI18n.get("de.dm.plugin.AnotherInstanceAlreadyRunning.Note", name));
+                        startAbortedNote(outcome, name));
                 EDTUtils.niceExit();
             }
         }
@@ -91,6 +92,13 @@ public class PluginManager implements IPluginManager {
         setSplashStatus(splash, JUtilsI18n.get("de.dm.plugin.InitGUI"));
         EDTUtils.executeOnEDT(new UIFrameCreator(title, icons, singleDisplayMode));
         tm.quit("GUI loaded");
+    }
+
+    static String startAbortedNote(FileLock.Outcome outcome, String name) {
+        if (outcome == FileLock.Outcome.UNAVAILABLE) {
+            return JUtilsI18n.get("de.dm.plugin.LockUnavailable.Note", System.getProperty("java.io.tmpdir"));
+        }
+        return JUtilsI18n.get("de.dm.plugin.AnotherInstanceAlreadyRunning.Note", name);
     }
 
     private class UIFrameCreator implements Runnable {

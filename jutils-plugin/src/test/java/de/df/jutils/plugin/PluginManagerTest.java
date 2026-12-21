@@ -3,10 +3,13 @@ package de.df.jutils.plugin;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
+import de.df.jutils.i18n.util.JUtilsI18n;
 import de.df.jutils.plugin.exception.PluginLoadException;
+import de.df.jutils.plugin.io.FileLock;
 import de.df.jutils.util.TimeMeasurement;
 
 class PluginManagerTest {
@@ -70,6 +73,19 @@ class PluginManagerTest {
         PluginLoadException e = assertThrows(PluginLoadException.class, () -> load("plugins-wrong-descriptor"));
 
         assertEquals("broken.plugin", e.getPluginId());
+    }
+
+    @Test
+    void aLockHeldElsewhereMeansAnotherInstance() {
+        assertEquals(JUtilsI18n.get("de.dm.plugin.AnotherInstanceAlreadyRunning.Note", "test"),
+                PluginManager.startAbortedNote(FileLock.Outcome.HELD_ELSEWHERE, "test"));
+    }
+
+    @Test
+    void anUnavailableLockNamesTheDirectoryInsteadOfAnotherInstance() {
+        String note = PluginManager.startAbortedNote(FileLock.Outcome.UNAVAILABLE, "test");
+
+        assertTrue(note.contains(System.getProperty("java.io.tmpdir")), note);
     }
 
     @Test
