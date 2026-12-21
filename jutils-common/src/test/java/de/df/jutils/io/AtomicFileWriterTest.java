@@ -3,6 +3,8 @@ package de.df.jutils.io;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.abort;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -56,6 +58,27 @@ class AtomicFileWriterTest {
 
         assertArrayEquals(NEW, Files.readAllBytes(target));
         assertEquals(List.of(target), filesIn(dir));
+    }
+
+    @Test
+    void writeThroughASymbolicLinkReplacesItsTargetAndKeepsTheLink(@TempDir Path dir) throws IOException {
+        Path target = Files.createDirectory(dir.resolve("real")).resolve("data.bin");
+        Files.write(target, OLD);
+        Path link = symbolicLink(dir.resolve("link.bin"), target);
+
+        AtomicFileWriter.write(link, out -> out.write(NEW));
+
+        assertTrue(Files.isSymbolicLink(link));
+        assertArrayEquals(NEW, Files.readAllBytes(target));
+        assertEquals(List.of(target), filesIn(target.getParent()));
+    }
+
+    private static Path symbolicLink(Path link, Path target) {
+        try {
+            return Files.createSymbolicLink(link, target);
+        } catch (IOException | UnsupportedOperationException e) {
+            return abort("Symbolic links are not permitted here: " + e);
+        }
     }
 
     @Test
