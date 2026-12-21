@@ -5,12 +5,8 @@ import java.awt.print.PageFormat;
 import java.awt.print.Printable;
 import java.awt.print.PrinterException;
 import java.util.LinkedList;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 class NotifyingPrintable implements Printable {
-    private static final Logger log = LoggerFactory.getLogger(NotifyingPrintable.class);
-
     private Printable printable;
     private LinkedList<PrintListener> listeners = new LinkedList<>();
 
@@ -22,12 +18,11 @@ class NotifyingPrintable implements Printable {
     @Override
     public int print(Graphics graphics, PageFormat pageFormat, int pageIndex) throws PrinterException {
         firePage(pageIndex);
-        int result = 0;
+        int result;
         try {
             result = printable.print(graphics, pageFormat, pageIndex);
-        } catch (Exception e) {
-            log.error("Printing a page failed", e);
-            result = NO_SUCH_PAGE;
+        } catch (RuntimeException e) {
+            throw new PageFailedException(e);
         }
         fireResult(pageIndex, result);
         return result;

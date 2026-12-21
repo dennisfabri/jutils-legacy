@@ -5,6 +5,7 @@ import java.awt.print.PrinterException;
 import java.awt.print.PrinterIOException;
 import java.awt.print.PrinterJob;
 import java.util.LinkedList;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,30 +29,38 @@ public final class PrintQueue {
 
     private LinkedList<PrintQueueElement> jobs = new LinkedList<>();
     private JobPrinter printer;
-    private LinkedList<IPrintCallback> ipcs = new LinkedList<>();
+    // Callbacks run without any lock: they may wait for the EDT while the EDT adds a job
+    private final CopyOnWriteArrayList<IPrintCallback> ipcs = new CopyOnWriteArrayList<>();
 
     private void runPrinter(JobPrinter parent) {
         while (true) {
-            PrintQueueElement pqe = null;
-            synchronized (PrintQueue.class) {
-                if (!jobs.isEmpty()) {
-                    pqe = jobs.removeFirst();
-                }
-                if (pqe == null) {
-                    synchronized (this) {
-                        printer = null;
-                        notifyNoJobs();
-                        parent.setCurrentJob(null);
-                    }
+            PrintQueueElement pqe = nextJob(parent);
+            if (pqe == null) {
+                notifyNoJobs();
+                if (endIfEmpty()) {
                     return;
                 }
+                continue;
             }
             PrinterJob current = pqe.getJob();
-            parent.setCurrentJob(current);
             notifyJobStart(current.getJobName());
             pqe.print();
             notifyJobEnd(current.getJobName());
         }
+    }
+
+    private synchronized PrintQueueElement nextJob(JobPrinter parent) {
+        PrintQueueElement pqe = jobs.pollFirst();
+        parent.setCurrentJob(pqe == null ? null : pqe.getJob());
+        return pqe;
+    }
+
+    private synchronized boolean endIfEmpty() {
+        if (!jobs.isEmpty()) {
+            return false;
+        }
+        printer = null;
+        return true;
     }
 
     private final class JobPrinter extends Thread {
@@ -90,7 +99,7 @@ public final class PrintQueue {
         void queueEmpty();
     }
 
-    public boolean isEmpty() {
+    public synchronized boolean isEmpty() {
         return jobs.isEmpty();
     }
 
@@ -122,18 +131,11 @@ public final class PrintQueue {
     }
 
     public void addPrintCallback(IPrintCallback ipc) {
-        synchronized (ipcs) {
-            if (ipcs.contains(ipc)) {
-                return;
-            }
-            ipcs.addLast(ipc);
-        }
+        ipcs.addIfAbsent(ipc);
     }
 
     public boolean removePrintCallback(IPrintCallback ipc) {
-        synchronized (ipcs) {
-            return ipcs.remove(ipc);
-        }
+        return ipcs.remove(ipc);
     }
 
     private PrintQueue() {
@@ -141,25 +143,26 @@ public final class PrintQueue {
     }
 
     void print(PrinterJob job) {
+        String current;
         synchronized (this) {
             jobs.addLast(new PrintQueueElement(job));
             if (printer == null) {
                 printer = new JobPrinter();
                 printer.start();
-            } else {
-                notifyJobAdded(printer.getCurrentJob().getJobName());
+                return;
             }
+            PrinterJob currentJob = printer.getCurrentJob();
+            current = (currentJob == null ? jobs.getFirst().getJob() : currentJob).getJobName();
         }
+        notifyJobAdded(current);
     }
 
     private void notifyNoJobs() {
-        synchronized (ipcs) {
-            for (IPrintCallback ipc : ipcs) {
-                try {
-                    ipc.queueEmpty();
-                } catch (Exception e) {
-                    log.error("Print callback failed", e);
-                }
+        for (IPrintCallback ipc : ipcs) {
+            try {
+                ipc.queueEmpty();
+            } catch (Exception e) {
+                log.error("Print callback failed", e);
             }
         }
     }
@@ -169,13 +172,11 @@ public final class PrintQueue {
         synchronized (this) {
             size = jobs.size();
         }
-        synchronized (ipcs) {
-            for (IPrintCallback ipc : ipcs) {
-                try {
-                    ipc.jobStarted(job, size);
-                } catch (Exception e) {
-                    log.error("Print callback failed", e);
-                }
+        for (IPrintCallback ipc : ipcs) {
+            try {
+                ipc.jobStarted(job, size);
+            } catch (Exception e) {
+                log.error("Print callback failed", e);
             }
         }
     }
@@ -185,13 +186,11 @@ public final class PrintQueue {
         synchronized (this) {
             size = jobs.size();
         }
-        synchronized (ipcs) {
-            for (IPrintCallback ipc : ipcs) {
-                try {
-                    ipc.jobAdded(job, size);
-                } catch (Exception e) {
-                    log.error("Print callback failed", e);
-                }
+        for (IPrintCallback ipc : ipcs) {
+            try {
+                ipc.jobAdded(job, size);
+            } catch (Exception e) {
+                log.error("Print callback failed", e);
             }
         }
     }
@@ -201,13 +200,11 @@ public final class PrintQueue {
         synchronized (this) {
             size = jobs.size();
         }
-        synchronized (ipcs) {
-            for (IPrintCallback ipc : ipcs) {
-                try {
-                    ipc.jobFinished(job, size);
-                } catch (Exception e) {
-                    log.error("Print callback failed", e);
-                }
+        for (IPrintCallback ipc : ipcs) {
+            try {
+                ipc.jobFinished(job, size);
+            } catch (Exception e) {
+                log.error("Print callback failed", e);
             }
         }
     }
@@ -217,13 +214,11 @@ public final class PrintQueue {
         synchronized (this) {
             size = jobs.size();
         }
-        synchronized (ipcs) {
-            for (IPrintCallback ipc : ipcs) {
-                try {
-                    ipc.jobError(job, size, title, message, note);
-                } catch (Exception e) {
-                    log.error("Print callback failed", e);
-                }
+        for (IPrintCallback ipc : ipcs) {
+            try {
+                ipc.jobError(job, size, title, message, note);
+            } catch (Exception e) {
+                log.error("Print callback failed", e);
             }
         }
     }
@@ -250,11 +245,18 @@ public final class PrintQueue {
                         JUtilsI18n.get("de.dm.print.error.abort.note", PrintExecutor.errorMessage(e)));
                 log.warn("Printing failed", e);
             } catch (PrinterException e) {
-                notifyJobError(job.getJobName(), JUtilsI18n.get("de.dm.print.error.general.title"),
-                        JUtilsI18n.get("de.dm.print.error.general.text", PrintExecutor.errorMessage(e)),
-                        JUtilsI18n.get("de.dm.print.error.general.note", PrintExecutor.errorMessage(e)));
+                notifyGeneralError(PrintExecutor.errorMessage(e));
+                log.warn("Printing failed", e);
+            } catch (RuntimeException e) {
+                notifyGeneralError(PrintExecutor.causeMessage(e));
                 log.warn("Printing failed", e);
             }
+        }
+
+        private void notifyGeneralError(String message) {
+            notifyJobError(job.getJobName(), JUtilsI18n.get("de.dm.print.error.general.title"),
+                    JUtilsI18n.get("de.dm.print.error.general.text", message),
+                    JUtilsI18n.get("de.dm.print.error.general.note", message));
         }
 
         public PrinterJob getJob() {

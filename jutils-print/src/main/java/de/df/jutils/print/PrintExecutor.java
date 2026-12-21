@@ -99,6 +99,13 @@ public final class PrintExecutor {
         return message;
     }
 
+    /**
+     * EDTUtils.executeOnEDT wraps a failure on the EDT, so the cause is what went wrong.
+     */
+    static String causeMessage(RuntimeException e) {
+        return errorMessage(e.getCause() == null ? e : e.getCause());
+    }
+
     private static void setBusy(JFrame parent, boolean busy) {
         if (parent == null) {
             return;

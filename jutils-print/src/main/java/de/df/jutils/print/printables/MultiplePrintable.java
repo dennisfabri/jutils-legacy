@@ -9,14 +9,11 @@ import java.awt.print.PrinterException;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.ListIterator;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import de.df.jutils.gui.util.EDTUtils;
+import de.df.jutils.print.PageFailedException;
 
 public class MultiplePrintable implements Printable {
-    private static final Logger log = LoggerFactory.getLogger(MultiplePrintable.class);
-
     private int lastPage = -1;
     private int lastZeroPage = -1;
     private LinkedList<Printable> printables = new LinkedList<>();
@@ -66,10 +63,14 @@ public class MultiplePrintable implements Printable {
             lastPage = -1;
             printable = null;
         }
-        if (pageIndex == lastPage) {
-            return printLastPage(g, pf, pageIndex);
+        try {
+            if (pageIndex == lastPage) {
+                return printLastPage(g, pf, pageIndex);
+            }
+            return printNewPage(g, pf, pageIndex);
+        } catch (RuntimeException e) {
+            throw new PageFailedException(e);
         }
-        return printNewPage(g, pf, pageIndex);
     }
 
     private int printLastPage(Graphics g, PageFormat pf, int pageIndex) throws PrinterException {
@@ -126,23 +127,18 @@ public class MultiplePrintable implements Printable {
             lastZeroPage = 0;
         }
 
-        try {
-            int result = printable.print(g, pf, pageIndex - lastZeroPage);
-            if (result == NO_SUCH_PAGE) {
-                lastZeroPage = pageIndex;
-                do {
-                    if (iterator.hasNext()) {
-                        printable = iterator.next();
-                        result = printable.print(g, pf, pageIndex - lastZeroPage);
-                    } else {
-                        return NO_SUCH_PAGE;
-                    }
-                } while (result == NO_SUCH_PAGE);
-            }
-            return result;
-        } catch (Exception e) {
-            log.error("Printing a page failed", e);
-            return NO_SUCH_PAGE;
+        int result = printable.print(g, pf, pageIndex - lastZeroPage);
+        if (result == NO_SUCH_PAGE) {
+            lastZeroPage = pageIndex;
+            do {
+                if (iterator.hasNext()) {
+                    printable = iterator.next();
+                    result = printable.print(g, pf, pageIndex - lastZeroPage);
+                } else {
+                    return NO_SUCH_PAGE;
+                }
+            } while (result == NO_SUCH_PAGE);
         }
+        return result;
     }
 }

@@ -1,6 +1,7 @@
 package de.df.jutils.io;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -10,9 +11,14 @@ import java.awt.Insets;
 import java.awt.print.Printable;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.openpdf.text.pdf.PdfReader;
 import org.openpdf.text.pdf.parser.PdfTextExtractor;
 
@@ -41,6 +47,34 @@ class PdfOutputTests {
 
         try (PdfReader reader = new PdfReader(out.toByteArray())) {
             assertEquals(NAMES, new PdfTextExtractor(reader).getTextFromPage(1).strip());
+        }
+    }
+
+    @Test
+    void pageThatFailsWithARuntimeExceptionFailsTheExport() {
+        Printable printable = (g, pf, index) -> {
+            if (index == 1) {
+                throw new IllegalStateException("Page 2 is broken");
+            }
+            return Printable.PAGE_EXISTS;
+        };
+
+        assertFalse(PdfOutput.write(new ByteArrayOutputStream(), printable, true, new Insets(30, 30, 30, 30),
+                new NullFeedback()));
+    }
+
+    @Test
+    void failedExportKeepsTheExistingFile(@TempDir Path directory) throws IOException {
+        Path target = Files.writeString(directory.resolve("results.pdf"), "previous");
+        Printable printable = (g, pf, index) -> {
+            throw new IllegalStateException("Page 1 is broken");
+        };
+
+        assertFalse(PdfOutput.write(target.toString(), printable, true, new NullFeedback()));
+
+        assertEquals("previous", Files.readString(target));
+        try (Stream<Path> files = Files.list(directory)) {
+            assertEquals(List.of(target), files.toList());
         }
     }
 }

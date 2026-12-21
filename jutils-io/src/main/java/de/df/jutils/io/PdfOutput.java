@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.openpdf.text.Document;
-import org.openpdf.text.DocumentException;
 import org.openpdf.text.FontFactory;
 import org.openpdf.text.PageSize;
 import org.openpdf.text.Rectangle;
@@ -156,7 +155,7 @@ public final class PdfOutput {
                 cb.addTemplate(page, 0, 0);
                 pages++;
             }
-        } catch (PrinterException | DocumentException e) {
+        } catch (PrinterException | RuntimeException e) {
             log.error("Could not write page to PDF", e);
             return false;
         } finally {

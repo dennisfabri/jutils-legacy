@@ -41,7 +41,7 @@ public final class EDTUtils {
         SwingUtilities.invokeLater(new RepaintRunnable(w));
     }
 
-    public static int print(Printable p, Graphics g, PageFormat pF, int pageIndex) {
+    public static int print(Printable p, Graphics g, PageFormat pF, int pageIndex) throws PrinterException {
         PrintRunnable pr = new PrintRunnable(p, g, pF, pageIndex);
         executeOnEDT(pr);
         sleep();
@@ -141,7 +141,7 @@ public final class EDTUtils {
         public void run() {
             try {
                 r.run();
-            } catch (Exception re) {
+            } catch (Throwable re) {
                 t = re;
             }
         }
@@ -328,6 +328,7 @@ public final class EDTUtils {
         private PageFormat pF;
         private int pageIndex;
         private int result;
+        private PrinterException failure;
 
         private PrintRunnable(Printable p, Graphics g, PageFormat pF, int pageIndex) {
             this.p = p;
@@ -342,11 +343,14 @@ public final class EDTUtils {
             try {
                 result = p.print(g, pF, pageIndex);
             } catch (PrinterException e) {
-                // Nothing to do
+                failure = e;
             }
         }
 
-        public int getResult() {
+        public int getResult() throws PrinterException {
+            if (failure != null) {
+                throw failure;
+            }
             return result;
         }
     }

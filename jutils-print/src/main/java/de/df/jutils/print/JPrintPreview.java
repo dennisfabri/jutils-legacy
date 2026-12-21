@@ -484,8 +484,8 @@ class JPrintPreview extends JInfiniteProgressFrame {
                         pageIndex++;
                         updateButtons();
                     }
-                } catch (OutOfMemoryError | PrinterException oome) {
-                    log.error("Could not render preview page", oome);
+                } catch (OutOfMemoryError | PrinterException | RuntimeException e) {
+                    log.error("Could not render preview page", e);
                     render = false;
                 }
                 synchronized (renderLock) {
