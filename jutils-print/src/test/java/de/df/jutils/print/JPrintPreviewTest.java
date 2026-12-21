@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
+import java.awt.Dialog;
 import java.awt.GraphicsEnvironment;
 import java.awt.Image;
 import java.awt.Window;
@@ -27,6 +28,7 @@ import org.junit.jupiter.api.Test;
 import de.df.jutils.gui.util.AIconBundle;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.i18n.util.JUtilsI18n;
+import de.df.jutils.print.api.PrintableCreator;
 
 class JPrintPreviewTest {
 
@@ -56,7 +58,7 @@ class JPrintPreviewTest {
     }
 
     @Test
-    void runtimeExceptionWhileRenderingEndsTheBusyState() throws Exception {
+    void aFailedPageIsShownAndEndsTheBusyState() throws Exception {
         CountDownLatch goOn = new CountDownLatch(1);
         Printable printable = (g, pf, page) -> {
             if (page == 1) {
@@ -65,20 +67,49 @@ class JPrintPreviewTest {
             }
             return Printable.PAGE_EXISTS;
         };
-        SwingUtilities.invokeAndWait(() -> {
-            parent = new JFrame();
-            preview = new JPrintPreview((Window) parent, () -> printable, "test", new Icons(), (List<Image>) null);
-        });
-        assertNotEquals(JUtilsI18n.get("de.dm.print.AllPagesReady"), statusText());
+        open(() -> printable);
+        assertNotEquals(JUtilsI18n.get("de.dm.print.PreviewIncomplete"), statusText());
 
         goOn.countDown();
 
+        closeFailureDialog();
+        assertEquals(JUtilsI18n.get("de.dm.print.PreviewIncomplete"), statusText());
+        assertEquals(1, preview.pages1.size());
+    }
+
+    @Test
+    void aPrintableThatCannotBeCreatedIsShown() throws Exception {
+        open(() -> {
+            throw new IllegalStateException("No data");
+        });
+
+        closeFailureDialog();
+        assertEquals(JUtilsI18n.get("de.dm.print.PreviewIncomplete"), statusText());
+    }
+
+    private void open(PrintableCreator creator) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            parent = new JFrame();
+            preview = new JPrintPreview((Window) parent, creator, "test", new Icons(), (List<Image>) null);
+        });
+    }
+
+    private void closeFailureDialog() throws Exception {
         long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
-        while (!JUtilsI18n.get("de.dm.print.AllPagesReady").equals(statusText())) {
-            assertTrue(System.nanoTime() < end, "preview is still busy");
+        while (!EDTUtils.executeOnEDTwithReturn(this::disposeVisibleDialog)) {
+            assertTrue(System.nanoTime() < end, "the failure is not shown");
             Thread.sleep(10);
         }
-        assertEquals(1, preview.pages1.size());
+    }
+
+    private boolean disposeVisibleDialog() {
+        for (Window window : preview.getOwnedWindows()) {
+            if (window instanceof Dialog && window.isVisible()) {
+                window.dispose();
+                return true;
+            }
+        }
+        return false;
     }
 
     private String statusText() {

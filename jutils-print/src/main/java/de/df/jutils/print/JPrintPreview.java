@@ -304,9 +304,12 @@ class JPrintPreview extends JInfiniteProgressFrame {
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                     setStatus(false);
-                } catch (ExecutionException | RuntimeException e) {
+                } catch (ExecutionException e) {
                     log.error("Could not create print preview", e);
-                    setStatus(false);
+                    showFailure(e.getCause());
+                } catch (RuntimeException e) {
+                    log.error("Could not create print preview", e);
+                    showFailure(e);
                 }
             }
         };
@@ -459,6 +462,7 @@ class JPrintPreview extends JInfiniteProgressFrame {
         public void run() {
             PageFormat pF = PageSetup.getPageFormat(name);
             int pageIndex = 0;
+            Throwable failure = null;
             while (render) {
                 setStatus(true);
                 try {
@@ -486,6 +490,7 @@ class JPrintPreview extends JInfiniteProgressFrame {
                     }
                 } catch (OutOfMemoryError | PrinterException | RuntimeException e) {
                     log.error("Could not render preview page", e);
+                    failure = e;
                     render = false;
                 }
                 synchronized (renderLock) {
@@ -499,8 +504,25 @@ class JPrintPreview extends JInfiniteProgressFrame {
                     }
                 }
             }
-            setStatus(false);
+            if (failure == null) {
+                setStatus(false);
+            } else {
+                Throwable cause = failure;
+                EDTUtils.executeOnEDTAsync(() -> {
+                    // Superseded by a newer call to startRendering
+                    if (!closed && renderer == this) {
+                        showFailure(cause);
+                    }
+                });
+            }
         }
+    }
+
+    private void showFailure(Throwable failure) {
+        status.setToolTipText(JUtilsI18n.get("de.dm.print.PreviewIncomplete"));
+        status.setIcon(null);
+        DialogUtils.warn(this, JUtilsI18n.get("de.dm.print.PreviewIncomplete"),
+                JUtilsI18n.get("de.dm.print.PreviewIncomplete.Note", PrintExecutor.causeMessage(failure)));
     }
 
     private void addActions() {
