@@ -6,13 +6,15 @@ import java.awt.print.PageFormat;
 import java.awt.print.Paper;
 import java.awt.print.Printable;
 import java.awt.print.PrinterException;
-import java.io.ByteArrayOutputStream;
+import java.io.BufferedOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.List;
@@ -166,19 +168,39 @@ public final class PdfOutput {
     }
 
     /**
-     * An existing file is only replaced when the new one has been written completely.
+     * Writes into a temporary file first so that an existing file is only
+     * replaced when the new one has been written completely.
      */
     public static boolean write(String filename, Printable printable, boolean portrait, Feedback fb) {
-        ByteArrayOutputStream pdf = new ByteArrayOutputStream();
-        if (!write(pdf, printable, portrait, fb)) {
-            return false;
-        }
+        Path target = Path.of(filename).toAbsolutePath();
+        Path temp = null;
         try {
-            AtomicFileWriter.write(Path.of(filename), pdf::writeTo);
+            temp = Files.createTempFile(target.getParent(), "." + target.getFileName(), ".tmp");
+            boolean result;
+            try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(temp))) {
+                result = write(out, printable, portrait, fb);
+            }
+            if (!result) {
+                return false;
+            }
+            try {
+                Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
+            }
+            temp = null;
             return true;
         } catch (IOException ioe) {
             log.error("Could not write PDF", ioe);
             return false;
+        } finally {
+            if (temp != null) {
+                try {
+                    Files.deleteIfExists(temp);
+                } catch (IOException ioe) {
+                    log.warn("Could not delete temporary PDF file", ioe);
+                }
+            }
         }
     }
 

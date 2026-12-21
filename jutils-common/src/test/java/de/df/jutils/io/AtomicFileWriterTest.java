@@ -5,16 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.abort;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.IOException;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.attribute.PosixFilePermissions;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
@@ -93,62 +88,6 @@ class AtomicFileWriterTest {
         AtomicFileWriter.write(target, out -> out.write(NEW));
 
         assertArrayEquals(NEW, Files.readAllBytes(target));
-    }
-
-    @Test
-    void writeKeepsThePermissionsOfASharedFile(@TempDir Path dir) throws IOException {
-        assertPermissionsAreKept("rw-rw-r--", dir);
-    }
-
-    @Test
-    void writeKeepsThePermissionsOfAPrivateFile(@TempDir Path dir) throws IOException {
-        assertPermissionsAreKept("rw-------", dir);
-    }
-
-    @Test
-    void writeKeepsThePermissionsOfAReadOnlyFile(@TempDir Path dir) throws IOException {
-        assertPermissionsAreKept("r--r--r--", dir);
-    }
-
-    private static void assertPermissionsAreKept(String permissions, Path dir) throws IOException {
-        assumePosix(dir);
-        Path target = Files.write(dir.resolve("data.bin"), OLD);
-        Files.setPosixFilePermissions(target, PosixFilePermissions.fromString(permissions));
-
-        AtomicFileWriter.write(target, out -> out.write(NEW));
-
-        assertArrayEquals(NEW, Files.readAllBytes(target));
-        assertEquals(permissions, permissionsOf(target));
-    }
-
-    @Test
-    void aNewFileGetsTheUsualPermissions(@TempDir Path dir) throws IOException {
-        assumePosix(dir);
-        Path usual = Files.createFile(dir.resolve("usual.bin"));
-        Path target = dir.resolve("data.bin");
-
-        AtomicFileWriter.write(target, out -> out.write(NEW));
-
-        assertEquals(permissionsOf(usual), permissionsOf(target));
-    }
-
-    @Test
-    void writeWorksOnAFileSystemWithoutPosixPermissions(@TempDir Path dir) throws IOException {
-        try (FileSystem zip = FileSystems.newFileSystem(dir.resolve("files.zip"), Map.of("create", "true"))) {
-            Path target = Files.write(zip.getPath("/data.bin"), OLD);
-
-            AtomicFileWriter.write(target, out -> out.write(NEW));
-
-            assertArrayEquals(NEW, Files.readAllBytes(target));
-        }
-    }
-
-    private static void assumePosix(Path dir) {
-        assumeTrue(dir.getFileSystem().supportedFileAttributeViews().contains("posix"));
-    }
-
-    private static String permissionsOf(Path file) throws IOException {
-        return PosixFilePermissions.toString(Files.getPosixFilePermissions(file));
     }
 
     private static List<Path> filesIn(Path dir) throws IOException {

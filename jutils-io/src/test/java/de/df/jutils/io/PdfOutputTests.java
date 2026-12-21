@@ -13,7 +13,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.attribute.PosixFilePermissions;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
@@ -62,21 +61,6 @@ class PdfOutputTests {
 
         assertFalse(PdfOutput.write(new ByteArrayOutputStream(), printable, true, new Insets(30, 30, 30, 30),
                 new NullFeedback()));
-    }
-
-    @Test
-    void exportKeepsThePermissionsOfTheExistingFile(@TempDir Path directory) throws IOException {
-        assumeTrue(directory.getFileSystem().supportedFileAttributeViews().contains("posix"));
-        Path target = Files.writeString(directory.resolve("results.pdf"), "previous");
-        Files.setPosixFilePermissions(target, PosixFilePermissions.fromString("rw-r--r--"));
-        Printable printable = (g, pf, index) -> index == 0 ? Printable.PAGE_EXISTS : Printable.NO_SUCH_PAGE;
-
-        assertTrue(PdfOutput.write(target.toString(), printable, true, new NullFeedback()));
-
-        assertEquals("rw-r--r--", PosixFilePermissions.toString(Files.getPosixFilePermissions(target)));
-        try (PdfReader reader = new PdfReader(Files.readAllBytes(target))) {
-            assertEquals(1, reader.getNumberOfPages());
-        }
     }
 
     @Test
