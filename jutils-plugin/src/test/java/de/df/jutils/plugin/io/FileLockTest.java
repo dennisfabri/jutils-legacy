@@ -72,6 +72,29 @@ class FileLockTest {
     }
 
     @Test
+    void theOutcomeTellsALockHeldInTheSameProgram() {
+        assertEquals(FileLock.Outcome.LOCKED, fileLock().tryLock());
+
+        assertEquals(FileLock.Outcome.HELD_ELSEWHERE, fileLock().tryLock());
+    }
+
+    @Test
+    void theOutcomeTellsALockHeldByAnotherProcess() throws IOException {
+        startHolder(FileLockHolder.LOCKED);
+
+        assertEquals(FileLock.Outcome.HELD_ELSEWHERE, fileLock().tryLock());
+    }
+
+    @Test
+    void aLockFileThatCannotBeCreatedIsNotReportedAsHeld() {
+        System.setProperty("java.io.tmpdir", directory.resolve("missing").toString());
+        FileLock lock = fileLock();
+
+        assertEquals(FileLock.Outcome.UNAVAILABLE, lock.tryLock());
+        assertFalse(lock.lock());
+    }
+
+    @Test
     void lockingAgainWhileHoldingSucceeds() {
         FileLock lock = fileLock();
         assertTrue(lock.lock());

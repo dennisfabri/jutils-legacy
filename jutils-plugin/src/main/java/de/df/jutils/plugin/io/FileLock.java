@@ -24,6 +24,13 @@ public class FileLock {
      */
     private static final Set<String> HELD = new HashSet<>();
 
+    public enum Outcome {
+        LOCKED,
+        HELD_ELSEWHERE,
+        /** The lock file could not be created or locked, so nothing is known about other holders. */
+        UNAVAILABLE
+    }
+
     private final String filename;
     private FileChannel lock;
 
@@ -36,36 +43,43 @@ public class FileLock {
     }
 
     public boolean lock() {
+        return tryLock() == Outcome.LOCKED;
+    }
+
+    public Outcome tryLock() {
         synchronized (HELD) {
             if (lock != null) {
-                return true;
+                return Outcome.LOCKED;
             }
             if (HELD.contains(filename)) {
-                return false;
+                return Outcome.HELD_ELSEWHERE;
             }
-            lock = openLocked();
-            if (lock == null) {
-                return false;
+            Outcome outcome = openLocked();
+            if (outcome == Outcome.LOCKED) {
+                HELD.add(filename);
             }
-            HELD.add(filename);
-            return true;
+            return outcome;
         }
     }
 
-    private FileChannel openLocked() {
+    private Outcome openLocked() {
         FileChannel channel = null;
-        boolean locked = false;
+        Outcome outcome = Outcome.UNAVAILABLE;
         try {
             channel = FileChannel.open(Path.of(filename), StandardOpenOption.CREATE, StandardOpenOption.WRITE);
-            locked = channel.tryLock() != null;
-        } catch (IOException | InvalidPathException | OverlappingFileLockException e) {
+            outcome = channel.tryLock() == null ? Outcome.HELD_ELSEWHERE : Outcome.LOCKED;
+        } catch (OverlappingFileLockException e) {
+            outcome = Outcome.HELD_ELSEWHERE;
+        } catch (IOException | InvalidPathException e) {
             log.warn("Could not lock {}", filename, e);
         } finally {
-            if (!locked) {
+            if (outcome == Outcome.LOCKED) {
+                lock = channel;
+            } else {
                 close(channel);
             }
         }
-        return locked ? channel : null;
+        return outcome;
     }
 
     public void unlock() {
