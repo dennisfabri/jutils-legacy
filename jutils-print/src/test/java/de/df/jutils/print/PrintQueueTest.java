@@ -105,6 +105,21 @@ class PrintQueueTest {
     }
 
     @Test
+    void jobThatFailsWithAnErrorIsReportedAndTheNextJobIsPrinted() throws Exception {
+        CompletableFuture<String> note = errorNoteOf("too big");
+        CountDownLatch printed = new CountDownLatch(1);
+
+        queue.print(new FakePrinterJob("too big", () -> {
+            throw new OutOfMemoryError("Page is too big");
+        }));
+        String text = note.get(10, TimeUnit.SECONDS);
+        queue.print(signalling("next", printed));
+
+        assertTrue(text.contains("Page is too big"), () -> "note: " + text);
+        assertPrinted(printed);
+    }
+
+    @Test
     void jobAddedWhileThePrinterThreadEndsIsPrinted() throws Exception {
         CompletableFuture<Thread> finishing = new CompletableFuture<>();
         CountDownLatch goOn = new CountDownLatch(1);

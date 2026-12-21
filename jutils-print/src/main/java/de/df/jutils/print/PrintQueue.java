@@ -247,7 +247,7 @@ public final class PrintQueue {
             } catch (PrinterException e) {
                 notifyGeneralError(PrintExecutor.errorMessage(e));
                 log.warn("Printing failed", e);
-            } catch (RuntimeException e) {
+            } catch (RuntimeException | Error e) {
                 notifyGeneralError(PrintExecutor.causeMessage(e));
                 log.warn("Printing failed", e);
             }
