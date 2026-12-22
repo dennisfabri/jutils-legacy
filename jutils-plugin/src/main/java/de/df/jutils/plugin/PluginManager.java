@@ -2,6 +2,7 @@ package de.df.jutils.plugin;
 
 import java.awt.Image;
 import java.io.File;
+import java.lang.reflect.InvocationTargetException;
 import java.util.Hashtable;
 import java.util.LinkedList;
 import java.util.List;
@@ -17,10 +18,11 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.util.ThreadUtils;
 import de.df.jutils.gui.window.JProgressDialog;
 import de.df.jutils.i18n.util.JUtilsI18n;
+import de.df.jutils.io.FileLock;
 import de.df.jutils.plugin.data.PluginContainer;
 import de.df.jutils.plugin.data.PluginData;
 import de.df.jutils.plugin.exception.FormatErrorException;
-import de.df.jutils.plugin.io.FileLock;
+import de.df.jutils.plugin.exception.PluginLoadException;
 import de.df.jutils.plugin.io.PluginXMLReader;
 import de.df.jutils.reflection.ReflectionUtils;
 import de.df.jutils.util.TimeMeasurement;
@@ -56,12 +58,13 @@ public class PluginManager implements IPluginManager {
 
         if (doLock) {
             lock = new FileLock(name);
-            if (!lock.lock()) {
+            FileLock.Outcome outcome = lock.tryLock();
+            if (outcome != FileLock.Outcome.LOCKED) {
                 if (splash != null) {
                     splash.setVisible(false);
                 }
                 DialogUtils.warn(null, JUtilsI18n.get("de.dm.plugin.AnotherInstanceAlreadyRunning", name),
-                        JUtilsI18n.get("de.dm.plugin.AnotherInstanceAlreadyRunning.Note", name));
+                        startAbortedNote(outcome, name));
                 EDTUtils.niceExit();
             }
         }
@@ -89,6 +92,13 @@ public class PluginManager implements IPluginManager {
         setSplashStatus(splash, JUtilsI18n.get("de.dm.plugin.InitGUI"));
         EDTUtils.executeOnEDT(new UIFrameCreator(title, icons, singleDisplayMode));
         tm.quit("GUI loaded");
+    }
+
+    static String startAbortedNote(FileLock.Outcome outcome, String name) {
+        if (outcome == FileLock.Outcome.UNAVAILABLE) {
+            return JUtilsI18n.get("de.dm.plugin.LockUnavailable.Note", System.getProperty("java.io.tmpdir"));
+        }
+        return JUtilsI18n.get("de.dm.plugin.AnotherInstanceAlreadyRunning.Note", name);
     }
 
     private class UIFrameCreator implements Runnable {
@@ -141,14 +151,9 @@ public class PluginManager implements IPluginManager {
         ListIterator<PluginData> iter = nodeList.listIterator();
         while (iter.hasNext()) {
             PluginData pd = iter.next();
-            boolean ok = loadPlugIn(pd);
-            if (ok) {
-                if (addPlugin(pd)) {
-                    tm.finish("Loaded " + pd.getName());
-                } else {
-                    tm.finish("Load " + pd.getName() + " failed!");
-                    iter.remove();
-                }
+            loadPlugIn(pd);
+            if (addPlugin(pd)) {
+                tm.finish("Loaded " + pd.getName());
             } else {
                 tm.finish("Load " + pd.getName() + " failed!");
                 iter.remove();
@@ -156,18 +161,15 @@ public class PluginManager implements IPluginManager {
         }
     }
 
-    private static boolean loadPlugIn(PluginData plugin) {
-        if (plugin == null) {
-            return false;
-        }
+    private static void loadPlugIn(PluginData plugin) {
         try {
             IFeature api = (IFeature) ReflectionUtils.executeConstructor(plugin.getClassname());
             plugin.setPlugin(api);
-            return true;
-        } catch (Exception e) {
-            log.error("Could not load Plugin: {}", plugin.getName(), e);
+        } catch (InvocationTargetException e) {
+            throw new PluginLoadException(plugin.getId(), e.getCause());
+        } catch (Exception | LinkageError e) {
+            throw new PluginLoadException(plugin.getId(), e);
         }
-        return false;
     }
 
     private static PluginData loadPluginData(String path, String name) {
@@ -184,12 +186,9 @@ public class PluginManager implements IPluginManager {
             String filename = path + File.separator + name;
             log.debug("Reading plugin descriptor {}", filename);
             return PluginXMLReader.readPluginXML(filename);
-        } catch (FormatErrorException e) {
-            log.error("Plugin descriptor is malformed", e);
-        } catch (RuntimeException e) {
-            log.error("Could not read plugin descriptor", e);
+        } catch (FormatErrorException | RuntimeException e) {
+            throw new PluginLoadException(name, e);
         }
-        return null;
     }
 
     private static String generateUID(Class<?> klasse) {
@@ -197,9 +196,6 @@ public class PluginManager implements IPluginManager {
     }
 
     private boolean addPlugin(PluginData pluginData) {
-        if (pluginData.getPlugin() == null) {
-            return false;
-        }
         if (features.containsKey(pluginData.getId())) {
             log.error("Plugin with same id already present: {}", pluginData.getId());
             return false;
@@ -212,8 +208,8 @@ public class PluginManager implements IPluginManager {
         }
         try {
             pluginData.getPlugin().setController(this, pluginData.getUID());
-        } catch (Exception t) {
-            log.error("Plugin failed to connect to the controller", t);
+        } catch (Throwable t) {
+            throw new PluginLoadException(pluginData.getId(), t);
         }
         return true;
     }

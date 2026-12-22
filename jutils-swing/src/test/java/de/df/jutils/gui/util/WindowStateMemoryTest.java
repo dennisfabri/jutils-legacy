@@ -129,6 +129,31 @@ class WindowStateMemoryTest {
     }
 
     @Test
+    void boundsChangedBetweenTwoMaximizedPhasesAreStored() throws Exception {
+        assumeTrue(Toolkit.getDefaultToolkit().isFrameStateSupported(Frame.MAXIMIZED_BOTH));
+        storeBounds(new Rectangle(screen.x + 120, screen.y + 80, 500, 350));
+        prefs.putBoolean("maximized", true);
+        SwingUtilities.invokeAndWait(() -> {
+            new WindowStateMemory(prefs).attach(frame);
+            frame.setVisible(true);
+        });
+        assertTrue(WindowSettling.becomesStable(() -> frame.getExtendedState() == Frame.MAXIMIZED_BOTH));
+        SwingUtilities.invokeAndWait(() -> frame.setExtendedState(Frame.NORMAL));
+        assertTrue(WindowSettling.becomesStable(() -> frame.getExtendedState() == Frame.NORMAL));
+        Rectangle chosen = new Rectangle(screen.x + 200, screen.y + 150, 450, 320);
+        SwingUtilities.invokeAndWait(() -> frame.setBounds(chosen));
+        assertTrue(WindowSettling.becomesStable(() -> frame.getBounds().equals(chosen)));
+        SwingUtilities.invokeAndWait(() -> frame.setExtendedState(Frame.MAXIMIZED_BOTH));
+        assertTrue(WindowSettling.becomesStable(() -> frame.getExtendedState() == Frame.MAXIMIZED_BOTH));
+
+        SwingUtilities.invokeAndWait(frame::dispose);
+        processPendingEvents();
+
+        assertEquals(chosen, storedBounds());
+        assertEquals(true, prefs.getBoolean("maximized", false));
+    }
+
+    @Test
     void aMaximizedFrameRemembersTheScreenItIsMaximizedOn() throws Exception {
         assumeTrue(Toolkit.getDefaultToolkit().isFrameStateSupported(Frame.MAXIMIZED_BOTH));
         SwingUtilities.invokeAndWait(() -> {

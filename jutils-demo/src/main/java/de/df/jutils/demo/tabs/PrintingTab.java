@@ -66,9 +66,10 @@ public final class PrintingTab implements DemoTab {
     }
 
     private static Printable textTable() {
-        return new TextTablePrintable(TextTablePrintable.createTable(new String[] { "Label", "Value" },
+        Font font = new Font(Font.SANS_SERIF, Font.PLAIN, 10);
+        return new TextTablePrintable(TextTablePrintable.createTable(font, new String[] { "Label", "Value" },
                 new String[] { "Name", "jutils" }, new String[] { "Version", "18.0.2" },
-                new String[] { "Purpose", "Swing and print utilities" }));
+                new String[] { "Purpose", "Swing and print utilities" }), font);
     }
 
     private static Printable headerFooter() {

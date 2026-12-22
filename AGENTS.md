@@ -26,7 +26,7 @@ Listed bottom-up; the order in `<modules>` of the root `pom.xml` does not follow
 | `jutils-i18n` | Resource bundle helpers (`JUtilsI18n`, `SafeTextProcessor`, `IdentityResourceBundle`, …) | — |
 | `jutils-swing` | Swing components and utilities (`de.df.jutils.gui`, `graphics`, `swing`), vendored SwingX helpers | common, i18n |
 | `jutils-io` | File and stream utilities | common, swing |
-| `jutils-print` | Printing infrastructure (`PrintManager`, `PrintExecutor`) | swing, io |
+| `jutils-print` | Printing infrastructure (`PrintExecutor`, `PrintQueue`) | swing, io |
 | `jutils-plugin` | Plugin framework (`IPlugin`, `APlugin`, `AFeature`, `PluginManager`, `UpdateEvent`) | swing |
 | `jutils-wizard` | Wizard dialogs | swing, io |
 | `jutils-fontchooser` | `JFontChooser`: filterable font list, styles, size, preview; German/English | i18n |

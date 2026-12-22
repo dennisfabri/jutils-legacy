@@ -27,15 +27,12 @@ import javax.swing.Action;
 import javax.swing.ActionMap;
 import javax.swing.InputMap;
 import javax.swing.JComboBox;
-import javax.swing.JList;
 import javax.swing.KeyStroke;
 import javax.swing.UIManager;
-import javax.swing.event.ListSelectionListener;
 import javax.swing.plaf.UIResource;
 import javax.swing.text.DefaultEditorKit;
 import javax.swing.text.Document;
 import javax.swing.text.JTextComponent;
-import javax.swing.text.StyledDocument;
 import javax.swing.text.TextAction;
 
 import org.jdesktop.swingx.autocomplete.workarounds.MacOSXPopupLocationFix;
@@ -53,14 +50,6 @@ import org.jdesktop.swingx.util.ComboBoxUtil;
  * <code>
  * JComboBox comboBox = [...];
  * AutoCompleteDecorator.<b>decorate</b>(comboBox);
- * 
- * List items = [...];
- * JTextField textField = [...];
- * AutoCompleteDecorator.<b>decorate</b>(textField, items);
- * 
- * JList list = [...];
- * JTextField textField = [...];
- * AutoCompleteDecorator.<b>decorate</b>(list, textField);
  * </code>
  * </pre>
  * </p>
@@ -113,10 +102,6 @@ public final class AutoCompleteDecorator {
 
     static AutoCompleteDocument createAutoCompleteDocument(AbstractAutoCompleteAdaptor adaptor, boolean strictMatching,
             ObjectToStringConverter stringConverter, Document delegate) {
-        if (delegate instanceof StyledDocument) {
-            return new AutoCompleteStyledDocument(adaptor, strictMatching, stringConverter, (StyledDocument) delegate);
-        }
-
         return new AutoCompleteDocument(adaptor, strictMatching, stringConverter, delegate);
     }
 
@@ -240,55 +225,6 @@ public final class AutoCompleteDecorator {
 
             // TODO reset editibility
         }
-    }
-
-    /**
-     * Enables automatic completion for the given JTextComponent based on the items
-     * contained in the given JList. The two components will be synchronized. The
-     * automatic completion will always be strict.
-     * 
-     * @param list            a <tt>JList</tt> containing the items for automatic
-     *                        completion
-     * @param textComponent   the text component that will be used for automatic
-     *                        completion
-     * @param stringConverter the converter used to transform items to strings
-     */
-    private static <T> void decorate(JList<T> list, JTextComponent textComponent,
-            ObjectToStringConverter stringConverter) {
-        undecorate(list);
-
-        AbstractAutoCompleteAdaptor adaptor = new ListAdaptor<T>(list, textComponent, stringConverter);
-        AutoCompleteDocument document = createAutoCompleteDocument(adaptor, true, stringConverter,
-                textComponent.getDocument());
-        decorate(textComponent, document, adaptor);
-    }
-
-    private static void undecorate(JList<?> list) {
-        for (ListSelectionListener l : list.getListSelectionListeners()) {
-            if (l instanceof ListAdaptor) {
-                list.removeListSelectionListener(l);
-                break;
-            }
-        }
-    }
-
-    /**
-     * Enables automatic completion for the given JTextComponent based on the items
-     * contained in the given <tt>List</tt>.
-     * 
-     * @param items           contains the items that are used for autocompletion
-     * @param textComponent   the text component that will be used for automatic
-     *                        completion.
-     * @param strictMatching  <tt>true</tt>, if only given items should be allowed
-     *                        to be entered
-     * @param stringConverter the converter used to transform items to strings
-     */
-    private static <T> void decorate(JTextComponent textComponent, List<T> items, boolean strictMatching,
-            ObjectToStringConverter stringConverter) {
-        AbstractAutoCompleteAdaptor adaptor = new TextComponentAdaptor(textComponent, items);
-        AutoCompleteDocument document = createAutoCompleteDocument(adaptor, strictMatching, stringConverter,
-                textComponent.getDocument());
-        decorate(textComponent, document, adaptor);
     }
 
     /**
