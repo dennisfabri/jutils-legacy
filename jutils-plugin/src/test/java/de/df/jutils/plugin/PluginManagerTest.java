@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
+
+import java.awt.GraphicsEnvironment;
 
 import org.junit.jupiter.api.Test;
 
@@ -28,6 +31,7 @@ class PluginManagerTest {
 
     @Test
     void test() {
+        assumeFalse(GraphicsEnvironment.isHeadless());
         load("plugins1");
     }
 
@@ -90,6 +94,7 @@ class PluginManagerTest {
 
     @Test
     void aDuplicatePluginIdDoesNotStopLoading() {
+        assumeFalse(GraphicsEnvironment.isHeadless());
         assertDoesNotThrow(() -> load("plugins-duplicate-id"));
     }
 }
